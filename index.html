@@ -277,7 +277,7 @@ a{color:inherit}
 #msg{font-size:14px}
 </style>
 <main id="brew" hidden>
-  <div id="bar"><i class="tb"></i><h1 id="name"></h1><span class="num" id="tend"></span><span id="sub" class="ab"></span><span id="tset"></span><span id="tmini"></span></div>
+  <div id="bar"><i class="tb"><b><span id="tabn"></span></b></i><h1 id="name"></h1><span class="num" id="tend"></span><span id="sub" class="ab"></span><span id="tset"></span><span id="tmini"></span></div>
   <div id="stage">
     <button id="back" aria-label="Zpět na výběr kávy"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
     <button id="snd" aria-pressed="true" aria-label="Zvuk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="on" d="M16.500 8.500a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/><path id="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
@@ -600,15 +600,20 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 /* záložky kartotéky: ouško nahoře, u každé další karty o kus vedle */
 :is(#cards button,#bar){position:relative;isolation:isolate;background:none;align-content:start}
 .tb{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(0 -1px 1.5px rgba(28,20,18,.28))}
-.tb::before{content:'';position:absolute;inset:14px 0 0;background:var(--c);border-radius:20px 20px 0 0}
-.tb::after{content:'';position:absolute;top:0;height:22px;width:27%;left:calc(7% + var(--t,0)*29.500%);background:var(--c);border-radius:9px 9px 0 0;transform:perspective(40px) rotateX(16deg);transform-origin:bottom}
+.tb::before{content:'';position:absolute;inset:25px 0 0;background:var(--c);border-radius:14px 14px 0 0}
+/* ouško se zpracováním: šikmé boky s vyhnutou patou jako u papírových desek */
+.tb b{position:absolute;top:0;left:calc(38px + (100% - 76px)*var(--t,0)/2);transform:translateX(calc(var(--t,0)*-50%));box-sizing:border-box;height:26px;min-width:64px;max-width:min(100% - 76px,340px);padding:6px 3px 0;background:var(--c);font:700 15px/18px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.07em;text-transform:uppercase;text-align:center;white-space:nowrap}
+.tb b>span{display:block;overflow:hidden;text-overflow:ellipsis}
+.tb b::before,.tb b::after{content:'';position:absolute;top:0;width:24px;height:26px;background:var(--c);clip-path:path('M0 26C6 26 7.500 23 9 19L14 6C15.500 2 18 0 22 0H24V26Z')}
+.tb b::before{right:calc(100% - 1.500px)}.tb b::after{left:calc(100% - 1.500px);transform:scaleX(-1)}
+:is(#cards,#bar) .ab .pr{display:none}:is(#cards,#bar) .ab .pr+.fl{padding-top:6px;margin-top:3px}
 #demo .tb{display:none}.layer.cover .tb{filter:none}
-#cards button{border-radius:0;margin-top:-36px;padding:27px 20px 45px;min-height:136px}
+#cards button{border-radius:0;margin-top:-42px;padding:40px 20px 54px;min-height:144px}
 #cards button:not(:last-child){max-height:190px}
-#bar{border-radius:0;padding:27px 20px 14px!important}#bar::before{top:18px}
+#bar{border-radius:0;padding:44px 20px 14px!important}#bar::before{top:34px}#bar .tb{top:4px}
 #cards{padding-top:2px}
-@media(min-width:700px) and (min-height:600px){#cards button{min-height:158px;padding:30px 28px 48px}#cards button:not(:last-child){max-height:230px}#bar{padding:30px 28px 16px!important}}
-@media(min-width:600px) and (max-height:500px) and (orientation:landscape){#cards button{min-height:124px}#bar{padding:25px 20px 8px!important}#cards button{padding-top:25px}}
+@media(min-width:700px) and (min-height:600px){#cards button{min-height:166px;padding:43px 28px 58px}#cards button:not(:last-child){max-height:230px}#bar{padding:47px 28px 16px!important}}
+@media(min-width:600px) and (max-height:500px) and (orientation:landscape){#cards button{min-height:130px}#bar{padding:41px 20px 8px!important}#bar::before{top:33px}#cards button{padding-top:37px}}
 @media(min-width:600px) and (max-height:500px) and (orientation:landscape){#prep .art{height:88px}}
 @media(min-width:600px) and (orientation:landscape){#cards{padding-top:8px}#cards button:last-child{padding-bottom:18px}}
 /* obrázek přípravy se šálky a hladinou */
@@ -1301,7 +1306,7 @@ const WORD=['Nepitelná','Hodně špatná','Špatná','Slabá','Podprůměrná',
 function headline(){ // záhlaví vypadá stejně jako karta v seznamu
   if(!r||!open)return;if(!tabs.length&&R.length)tabs=tools().map(x=>x.id);$('bar').style.setProperty('--t',Math.max(0,tabs.indexOf(r.id))%3);const g=cfg(r);
   $('name').textContent=cname(r);$('tend').textContent=mm(r.end);$('sub').innerHTML=about(r);
-  $('tset').innerHTML=esc(deg(g.temp))+'<br>'+esc(kl(g.clk));$('tmini').innerHTML=mini(isDemo()?8:rated(r.id));
+  $('tabn').textContent=pname(r);$('tset').innerHTML=esc(deg(g.temp))+'<br>'+esc(kl(g.clk));$('tmini').innerHTML=mini(isDemo()?8:rated(r.id));
 }
 // Popis kávy jako na kartotéčním lístku: zpracování, linka a pod ní chutě
 function about(x){
@@ -1360,7 +1365,7 @@ $('empty').hidden=!!R.length||CL.wait;$('load').hidden=!CL.wait||!!R.length;
   const V=tools();
   $('cards').hidden=!V.length;$('none').hidden=!R.length||!!V.length;
   const card=(x,i=0)=>{const g=cfg(x),live=r===x&&st==='run';
-    return `<button data-id="${esc(x.id)}" style="--c:${x.c};--t:${i%3}"><i class="tb"></i><h2>${esc(cname(x))}</h2><span class="num">${live?T('Běží'):mm(x.end)}</span><span class="ab">${about(x)}</span><span>${deg(g.temp)}<br>${kl(g.clk)}</span>${mini(rated(x.id))}</button>`};
+    return `<button data-id="${esc(x.id)}" style="--c:${x.c};--t:${i%3}"><i class="tb"><b><span>${esc(pname(x))}</span></b></i><h2>${esc(cname(x))}</h2><span class="num">${live?T('Běží'):mm(x.end)}</span><span class="ab">${about(x)}</span><span>${deg(g.temp)}<br>${kl(g.clk)}</span>${mini(rated(x.id))}</button>`};
   $('cards').innerHTML=V.map(card).join('');tabs=V.map(x=>x.id);
   $('demo').innerHTML=R.length?'':'<i>'+T('Vzor, vyzkoušej si ho')+'</i>'+card(DEMO,0).replace('</button>',mini(8)+'</button>');
 }
@@ -1633,7 +1638,7 @@ function openCard(p){
   const b=$('brew'),from=`translateY(${p.top}px)`,o={duration:MS,easing:EASE,fill:'both'};
   b.style.position='relative';b.style.zIndex=50;
   const A=[b.animate([{transform:from,clipPath:cut(p.sd)},{transform:'none',clipPath:cut()}],o),
-    p.cv.animate([{transform:from,...at4(p.sd)},{transform:'none',...at4(side($('bar')))}],o),
+    p.cv.animate([{transform:from,...at4(p.sd)},{transform:'translateY(4px)',...at4(side($('bar')))}],o),
     p.cv.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0,offset:.85},{opacity:0}],{duration:MS,fill:'both'}),
     p.front.animate([{transform:'none'},{transform:'none',offset:.22},{transform:'translateY(100%)'}],{duration:MS,easing:'cubic-bezier(.5,0,.6,1)',fill:'both'})];
   Promise.allSettled(A.map(a=>a.finished)).then(()=>{A.forEach(a=>a.cancel());clear(p.all);b.style.position=b.style.zIndex=''});
@@ -1645,7 +1650,7 @@ function closeCard(p){ const bar=p.bar; // zasunutí zpět mezi ostatní
   if(q.top<0||q.top>innerHeight-140){scrollTo(0,Math.max(0,scrollY+q.top-innerHeight*.35));q=all[i].getBoundingClientRect()}
   const demo=!!all[i].closest('#demo'),front=frontOf(scrollY,demo?1e9:i),cv=cover(all[i],p.c),sd=side(all[i]),to=`translateY(${q.top}px)`,st=`translateY(${p.from||0}px)`,o={duration:MS-120,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
   const A=[p.sheet.animate([{transform:st,clipPath:cut()},{transform:to,clipPath:cut(sd)}],o),
-    cv.animate([{transform:st,right:'auto',...at4(bar||sd)},{transform:to,right:'auto',...at4(sd)}],o),
+    cv.animate([{transform:`translateY(${(p.from||0)+4}px)`,right:'auto',...at4(bar||sd)},{transform:to,right:'auto',...at4(sd)}],o),
     cv.animate([{opacity:0},{opacity:1,offset:.4},{opacity:1}],{duration:MS-120,fill:'both'}),
     front.animate([{transform:'translateY(100%)'},{transform:'none',offset:.85},{transform:'none'}],{duration:MS-120,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})];
   Promise.allSettled(A.map(a=>a.finished)).then(()=>clear([p.sheet,cv,front]));
