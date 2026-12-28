@@ -26,12 +26,16 @@
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+100-113, U+116-12B, U+12D-130, U+133-137, U+139-13E, U+140-148, U+14A-14D, U+14F-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1D4, U+1E5, U+1E7, U+1E9, U+1EF, U+1FF, U+218-21B, U+21F, U+228-229, U+237, U+259, U+292, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1EF2-1EF9, U+2020, U+20A3, U+20BA, U+20BD, U+2113}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
 </style>
+<script>try{if(JSON.parse(localStorage.getItem('v60-moje')||'{}').theme==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
-:root{color-scheme:light;--ink:#1c1412;--c:#f3b548}
+:root{color-scheme:light;--ink:#1c1412;--inv:#fff;--page:#fff;--paper:#fff;--bar:#1c1412;--on:#1c1412;--mix:#fff;--tint:24%;--wet:var(--c);--sun:#ff9a4a;--sky:#8fcbe0;--track:#fff;--c:#f3b548}
+/* tmavý režim: světlý text na tmavém, barvy kaváren zůstávají na kartách */
+:root[data-theme=dark]{color-scheme:dark;--ink:#f6ede4;--inv:#17110f;--page:#17110f;--paper:#2d2422;--bar:#0a0605;--mix:#17110f;--tint:15%;--wet:color-mix(in srgb,var(--c) 40%,#17110f);--sun:color-mix(in srgb,#ff9a4a 20%,#17110f);--sky:color-mix(in srgb,#8fcbe0 20%,#17110f);--track:rgba(246,237,228,.2)}
+html{background:var(--page)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 html{scroll-padding-bottom:96px}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1;margin:0}
 .num{font-variant-numeric:tabular-nums}
 p{margin:0}
@@ -57,7 +61,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="0 0 24 24"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--fill)" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M2.500 22h15" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path d="M7.500 6.500c-1.200-1.300 1.200-2.200 0-4M12.500 6.500c-1.200-1.300 1.200-2.200 0-4" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" opacity="var(--steam)"/></symbol>
 <symbol id="gear" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round" fill-rule="evenodd" transform="translate(0 -.900)" d="M10.300 2.500h3.400l.5 2.600 1.900.8 2.200-1.500 2.400 2.400-1.500 2.200.8 1.900 2.600.5v3.400l-2.600.5-.8 1.900 1.500 2.200-2.400 2.400-2.200-1.500-1.900.8-.5 2.600h-3.400l-.5-2.600-1.900-.8-2.200 1.500-2.400-2.400 1.500-2.200-.8-1.900-2.600-.5v-3.400l2.600-.5.8-1.900-1.500-2.200 2.400-2.400 2.200 1.500 1.900-.8zM12 9.300a3.600 3.600 0 100 7.200 3.600 3.600 0 000-7.200z"/></symbol>
-<symbol id="v60" viewBox="0 0 120 132"><g stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M35 72h50l9 44a8 8 0 01-8 10H34a8 8 0 01-8-10z" fill="#fff"/><path d="M29.500 100h61l3.500 17a7 7 0 01-7 8H33a7 7 0 01-7-8z" fill="var(--c)"/><path d="M35 72h50l9 44a8 8 0 01-8 10H34a8 8 0 01-8-10z" fill="none"/><path d="M60 76v14" stroke="var(--c)" stroke-width="4"/><path d="M88 22h9a11 11 0 010 22H82" fill="none"/><path d="M22 12h76L72 60H48z" fill="#fff"/><path d="M31.500 28h57L72 60H48z" fill="var(--c)"/><path d="M22 12h76L72 60H48z" fill="none"/><path d="M45 20l9 32M60 20v32M75 20l-9 32" fill="none" stroke-width="2" opacity=".45"/><path d="M32 66h56" stroke-width="7"/><path d="M50 2c-2.500 2 2.500 4 0 7M64 2c-2.500 2 2.500 4 0 7" transform="translate(3 -1)" fill="none" stroke-width="2.200"/></g></symbol></svg>
+<symbol id="v60" viewBox="0 0 120 132"><g stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M35 72h50l9 44a8 8 0 01-8 10H34a8 8 0 01-8-10z" fill="var(--paper)"/><path d="M29.500 100h61l3.500 17a7 7 0 01-7 8H33a7 7 0 01-7-8z" fill="var(--c)"/><path d="M35 72h50l9 44a8 8 0 01-8 10H34a8 8 0 01-8-10z" fill="none"/><path d="M60 76v14" stroke="var(--c)" stroke-width="4"/><path d="M88 22h9a11 11 0 010 22H82" fill="none"/><path d="M22 12h76L72 60H48z" fill="var(--paper)"/><path d="M31.500 28h57L72 60H48z" fill="var(--c)"/><path d="M22 12h76L72 60H48z" fill="none"/><path d="M45 20l9 32M60 20v32M75 20l-9 32" fill="none" stroke-width="2" opacity=".45"/><path d="M32 66h56" stroke-width="7"/><path d="M50 2c-2.500 2 2.500 4 0 7M64 2c-2.500 2 2.500 4 0 7" transform="translate(3 -1)" fill="none" stroke-width="2.200"/></g></symbol></svg>
 <main id="list">
   <header><button id="tomill"><svg viewBox="0 0 76 100" aria-hidden="true"><g class="crank"><path d="M38 22V12h27" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="60" y="2" width="13" height="19" rx="6" fill="currentColor"/></g><path d="M24 29a9 9 0 019-9h10a9 9 0 019 9v37H24z" fill="currentColor"/><path d="M24 71h28v18a9 9 0 01-9 9H33a9 9 0 01-9-9z" fill="currentColor"/></svg></button><div id="logo"><h1>COFFILES</h1></div><button id="toset" aria-label="Nastavení"><svg aria-hidden="true"><use href="#gear"/></svg></button></header>
   <div id="tools" hidden>
@@ -85,35 +89,35 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .rate .val{font-size:52px}
 .rate .word{font-size:17px;font-weight:500}
 .rate .bars{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;align-items:center;min-height:48px}
-.rate .bars svg{width:100%;aspect-ratio:1;--fill:#fff;--steam:0}
+.rate .bars svg{width:100%;aspect-ratio:1;--fill:var(--paper);--steam:0}
 .rate .bars svg.on{--fill:var(--c);--steam:1}
 #prep .rate{padding-right:14px}
 .rate input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:pointer;touch-action:pan-y}
 .rate .bars:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
 .rate .ends{display:flex;justify-content:space-between;align-items:center;font-size:15px}
 .rate .ends button{padding:0 4px;font-size:15px;text-decoration:underline}
-#add{background:var(--ink);color:#fff;min-height:66px;font-size:21px;padding-bottom:max(12px,env(safe-area-inset-bottom));padding-top:12px}
-#add:focus-visible{outline-color:#fff}
-#empty{flex:1;background:#ff9a4a;padding:32px 18px;display:grid;gap:12px;align-content:center}
+#add{background:var(--ink);color:var(--inv);min-height:66px;font-size:21px;padding-bottom:max(12px,env(safe-area-inset-bottom));padding-top:12px}
+#add:focus-visible{outline-color:var(--inv)}
+#empty{flex:1;background:var(--sun);padding:32px 18px;display:grid;gap:12px;align-content:center}
 #empty h2{font-size:clamp(52px,15vw,84px);max-width:9ch}
 #empty p{font-size:18px;max-width:34ch}
 .page{min-height:100%;display:flex;flex-direction:column}
-.page header{display:flex;align-items:center;gap:6px;padding:8px 16px 8px 6px;background:var(--ink);color:#fff;min-height:60px}
+.page header{display:flex;align-items:center;gap:6px;padding:8px 16px 8px 6px;background:var(--bar);color:#fff;min-height:60px}
 .page header button{width:44px;display:grid;place-items:center}
 .page h1{font-size:26px}
 .page h2{font-size:26px}
 .page section{padding:20px 18px 24px}
 .in{max-width:640px;display:grid;gap:14px}
 label{display:grid;gap:4px;font-size:15px;font-weight:500}
-input,select,textarea{font:400 17px/1.3 Barlow,system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0;padding:10px 12px;width:100%;min-height:48px}
+input,select,textarea{font:400 17px/1.3 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;padding:10px 12px;width:100%;min-height:48px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 textarea{min-height:88px;resize:vertical}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
-.dark{background:var(--ink);color:#fff;padding:12px 18px;min-height:54px}
+.dark{background:var(--ink);color:var(--inv);padding:12px 18px;min-height:54px}
 .dark:disabled{opacity:.5}
-.line{border:2px solid var(--ink);padding:10px 16px;background:#fff}
-#src{background:#ff9a4a}
-.opt{background:#fff;padding:16px;display:grid;gap:12px}
+.line{border:2px solid var(--ink);padding:10px 16px;background:var(--paper)}
+#src{background:var(--sun)}
+.opt{background:var(--paper);padding:16px;display:grid;gap:12px}
 .or{display:flex;align-items:center;gap:14px;font:700 30px/1 'Barlow Condensed','Arial Narrow',sans-serif}
 .or::before,.or::after{content:'';flex:1;border-top:3px solid var(--ink)}
 #say,#setmsg{font-weight:500}
@@ -180,7 +184,9 @@ a{color:inherit}
   <header><button class="home" aria-label="Zpět"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><h1>Nastavení</h1><span></span></header>
   <section><div class="in">
     <h2>Jazyk / Language</h2>
-    <div id="lang" class="two" role="group" aria-label="Jazyk / Language"><button data-l="cs"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v10H0z"/><path fill="#d7141a" d="M0 10h30v10H0z"/><path fill="#11457e" d="M0 0l15 10L0 20z"/></svg>Čeština</button><button data-l="en"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.600"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6.600"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="4"/></svg>English</button></div>
+    <div id="lang" class="two" role="group" aria-label="Jazyk / Language"><button data-l="cs"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#ffffff" d="M0 0h30v10H0z"/><path fill="#d7141a" d="M0 10h30v10H0z"/><path fill="#11457e" d="M0 0l15 10L0 20z"/></svg>Čeština</button><button data-l="en"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.600"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6.600"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="4"/></svg>English</button></div>
+    <h2>Vzhled</h2>
+    <div id="theme" class="two" role="group" aria-label="Vzhled"><button data-v="light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 100 9 4.500 4.500 0 000-9zM12 1.800v2.400M12 19.800v2.400M1.800 12h2.400M19.800 12h2.400M4.800 4.800l1.700 1.700M17.500 17.500l1.700 1.700M4.800 19.200l1.700-1.700M17.500 6.500l1.700-1.700"/></svg><span>Světlý</span></button><button data-v="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.200A8.800 8.800 0 119.800 3.500a7 7 0 0010.700 10.700z"/></svg><span>Tmavý</span></button></div>
     <button id="toinst" class="line" hidden></button>
     <button id="tagain" class="line">Spustit průvodce aplikací</button>
     <div id="pkb" class="in"><h2>Hotové kávy</h2>
@@ -210,7 +216,7 @@ a{color:inherit}
 
 <main id="mled" class="page" hidden>
   <header><button class="home" aria-label="Zpět"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><h1 id="mt">Přidat mlýnek</h1><span></span></header>
-  <section style="background:#8fcbe0"><div class="in">
+  <section style="background:var(--sky)"><div class="in">
     <p style="font-size:18px;font-weight:600">Vyber si jeden způsob, stačí PDF, nebo text. Můžeš je i přeskočit a údaje zadat ručně níž.</p>
     <div class="opt"><h2>Nahrát PDF</h2>
     <label>Návod nebo stránka mlýnku v PDF<input id="g-pdf" type="file" accept="application/pdf,.pdf"></label></div>
@@ -238,9 +244,9 @@ a{color:inherit}
 </main>
 
 <style>
-#brew{min-height:100%;display:flex;flex-direction:column;background:color-mix(in srgb,var(--c) 24%,#fff)}
+#brew{min-height:100%;display:flex;flex-direction:column;background:color-mix(in srgb,var(--c) var(--tint),var(--mix))}
 #stage{flex:1;position:relative;display:flex;overflow:hidden;min-height:430px}
-#water{position:absolute;inset:auto 0 0;height:0;background:var(--c);transition:height .25s linear}
+#water{position:absolute;inset:auto 0 0;height:0;background:var(--wet);transition:height .25s linear}
 #left{position:relative;flex:1;padding:20px 0 20px 18px;display:flex;flex-direction:column;gap:16px}
 #marks{position:relative;width:104px;flex:none}
 #marks button{position:absolute;right:0;width:104px;transform:translateY(-1px);border-top:3px solid var(--ink);padding:5px 14px 0 0;text-align:right;display:block;line-height:1.1;font-weight:500;font-size:15px}
@@ -249,8 +255,8 @@ a{color:inherit}
 .set{display:grid;gap:12px}
 .set>div>span{font-size:15px}
 .step{display:flex;align-items:center;gap:4px}
-.step button{width:46px;height:46px;background:var(--ink);color:#fff;font-size:24px}
-.step button:focus-visible{outline-color:#fff}
+.step button{width:46px;height:46px;background:var(--ink);color:var(--inv);font-size:24px}
+.step button:focus-visible{outline-color:var(--inv)}
 .step .num{font-size:34px;min-width:88px;text-align:center;white-space:nowrap}
 #prep ol{margin:0;padding-left:20px;display:grid;gap:4px}
 #prep{display:grid;gap:18px}
@@ -260,10 +266,10 @@ a{color:inherit}
 #how{font-size:17px;min-height:24px;margin-top:4px}
 #now{font-size:60px}
 #next{font-size:17px;font-weight:500;margin-top:auto}
-#ctl{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:10px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--ink);color:#fff}
+#ctl{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:10px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--bar);color:#fff}
 #ctl button{min-height:58px;padding:0 16px}
 #ctl button:focus-visible{outline-color:#fff}
-#go,#again{background:var(--c);color:var(--ink);font-size:21px!important;grid-column:auto}
+#go,#again{background:var(--c);color:var(--on);font-size:21px!important;grid-column:auto}
 #ctl button:disabled{opacity:.45;cursor:default}
 #ctl.one{grid-template-columns:minmax(0,1fr)}
 #msg{font-size:14px}
@@ -273,15 +279,15 @@ a{color:inherit}
   <div id="stage">
     <button id="back" aria-label="Zpět na výběr kávy"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
     <button id="snd" aria-pressed="true" aria-label="Zvuk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="on" d="M16.500 8.500a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/><path id="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
-    <div id="water" hidden><svg viewBox="0 0 800 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10C50 0 50 0 100 10S150 20 200 10 250 0 300 10 350 20 400 10 450 0 500 10 550 20 600 10 650 0 700 10 750 20 800 10V20H0z" fill="var(--c)"/></svg></div>
+    <div id="water" hidden><svg viewBox="0 0 800 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10C50 0 50 0 100 10S150 20 200 10 250 0 300 10 350 20 400 10 450 0 500 10 550 20 600 10 650 0 700 10 750 20 800 10V20H0z" fill="var(--wet)"/></svg></div>
     <div id="left">
       <section id="prep"><div class="col">
         <svg class="art" id="brewart" viewBox="-70 0 260 132" aria-hidden="true"><defs><clipPath id="cserv"><path d="M35 72h50l9 44a8 8 0 01-8 10H34a8 8 0 01-8-10z"/></clipPath><clipPath id="ccup"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z"/></clipPath></defs><g><g stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M35 72h50l9 44a8 8 0 01-8 10H34a8 8 0 01-8-10z" fill="#fff"/><path id="a-drip" d="M60 74v50" stroke="var(--c)" stroke-width="4"/>
+<path d="M35 72h50l9 44a8 8 0 01-8 10H34a8 8 0 01-8-10z" fill="var(--paper)"/><path id="a-drip" d="M60 74v50" stroke="var(--c)" stroke-width="4"/>
 <g clip-path="url(#cserv)" stroke="none"><g id="a-lvl"><path class="wv" d="M-20 0q10-3.500 20 0t20 0 20 0 20 0 20 0 20 0 20 0V70H-20z" fill="var(--c)"/><path class="wv" d="M-20 0q10-3.500 20 0t20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="currentColor" stroke-width="2.500"/></g></g>
 <path d="M35 72h50l9 44a8 8 0 01-8 10H34a8 8 0 01-8-10z" fill="none"/><path d="M80.500 90h4M82.500 100h4M84.500 110h4" stroke-width="2" opacity=".55"/>
-<path d="M88 22h9a11 11 0 010 22H82" fill="none"/><path d="M22 12h76L72 60H48z" fill="#fff"/><path d="M31.500 28h57L72 60H48z" fill="var(--c)"/><path d="M22 12h76L72 60H48z" fill="none"/><path d="M45 20l9 32M60 20v32M75 20l-9 32" fill="none" stroke-width="2" opacity=".45"/><path d="M32 66h56" stroke-width="7"/><path d="M50 2c-2.500 2 2.500 4 0 7M64 2c-2.500 2 2.500 4 0 7" transform="translate(3 -1)" fill="none" stroke-width="2.200"/></g>
-<g transform="translate(96 79.800) scale(2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="#fff"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(24 79.800) scale(-2.1 2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="#fff"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(140 79.800) scale(2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="#fff"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(-20 79.800) scale(-2.1 2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="#fff"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></svg>
+<path d="M88 22h9a11 11 0 010 22H82" fill="none"/><path d="M22 12h76L72 60H48z" fill="var(--paper)"/><path d="M31.500 28h57L72 60H48z" fill="var(--c)"/><path d="M22 12h76L72 60H48z" fill="none"/><path d="M45 20l9 32M60 20v32M75 20l-9 32" fill="none" stroke-width="2" opacity=".45"/><path d="M32 66h56" stroke-width="7"/><path d="M50 2c-2.500 2 2.500 4 0 7M64 2c-2.500 2 2.500 4 0 7" transform="translate(3 -1)" fill="none" stroke-width="2.200"/></g>
+<g transform="translate(96 79.800) scale(2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(24 79.800) scale(-2.1 2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(140 79.800) scale(2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(-20 79.800) scale(-2.1 2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></svg>
         <div id="cups"><span id="cupl">Počet šálků</span><div role="group" aria-labelledby="cupl"><button data-m="1">1</button><button data-m="2">2</button><button data-m="3">3</button><button data-m="4">4</button></div></div>
         <div class="set">
           <div><span>Káva</span><b class="num" id="dose"></b><div class="step"><button data-s="dose" data-d="-1" aria-label="Méně kávy">−</button><button data-s="dose" data-d="1" aria-label="Více kávy">+</button></div></div>
@@ -315,8 +321,8 @@ a{color:inherit}
 #done{display:grid;gap:18px;padding-right:18px;align-content:start}
 #res{font-size:92px}
 #taste{display:flex;flex-wrap:wrap;gap:8px}
-#taste button{border:2px solid var(--ink);padding:8px 14px;font-size:16px;background:#fff}
-#taste button[aria-pressed=true]{background:var(--ink);color:#fff}
+#taste button{border:2px solid var(--ink);padding:8px 14px;font-size:16px;background:var(--paper)}
+#taste button[aria-pressed=true]{background:var(--ink);color:var(--inv)}
 #adv{font-size:20px;line-height:1.35;font-weight:500;max-width:34ch}
 #done h2{font-size:26px;margin-bottom:8px}
 #hist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
@@ -335,7 +341,7 @@ a{color:inherit}
     </div>
   </div>
 <style>
-:root{--r:16px;--soft:color-mix(in srgb,var(--c) 24%,#fff)}
+:root{--r:16px;--soft:color-mix(in srgb,var(--c) var(--tint),var(--mix))}
 button,input,select,textarea,.opt,.card{border-radius:var(--r)}
 button{transition:transform .12s}button:active:not(:disabled){transform:scale(.97)}
 .link{padding:0 6px;text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px}
@@ -366,7 +372,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #empty>p{font-size:17px;text-wrap:balance}
 #demo{position:relative;width:100%;max-width:460px;margin-top:14px}
 #demo button{width:100%;border-radius:24px;border:3px dashed var(--ink);padding:18px 18px 14px;font-weight:400}
-#demo i{position:absolute;z-index:1;top:-13px;left:22px;background:var(--ink);color:#fff;font-style:normal;font-weight:600;font-size:14px;line-height:1;padding:7px 14px;border-radius:999px}
+#demo i{position:absolute;z-index:1;top:-13px;left:22px;background:var(--bar);color:#fff;font-style:normal;font-weight:600;font-size:14px;line-height:1;padding:7px 14px;border-radius:999px}
 #load{flex:1;display:grid;place-items:center;font-size:18px;font-weight:500;min-height:240px;animation:wait 1.2s ease-in-out infinite alternate}@keyframes wait{to{opacity:.35}}
 #none{justify-items:center;text-align:center;padding-bottom:50px}
 /* zahlavi */
@@ -379,32 +385,32 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #src .in>p,.in p{text-wrap:pretty}#sett .in p,#mills .in p{text-align:center}#sett .two,#mills .two{display:flex;flex-wrap:wrap;justify-content:center}#sett .two button,#mills .two button{padding:12px 22px}
 #cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 #cols button{aspect-ratio:1;min-height:0;border:2px solid transparent;border-radius:50%;padding:0;display:grid;place-items:center}
-#cols svg{width:58%;height:58%;visibility:hidden;--fill:var(--ink);--steam:1}
+#cols svg{width:58%;height:58%;visibility:hidden;color:var(--on);--fill:var(--on);--steam:1}
 #cols button[aria-pressed=true]{border-color:var(--ink)}#cols button[aria-pressed=true] svg{visibility:visible}
 #lang{gap:0!important;width:100%;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
-#lang svg{width:33px;height:22px;border-radius:4px;box-shadow:0 0 0 1.5px var(--ink);flex:none}#lang button[aria-pressed=true] svg{box-shadow:0 0 0 1.5px #fff}
-#lang button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px!important;flex:1;border-radius:0;min-height:52px}#lang button[aria-pressed=true]{background:var(--ink);color:#fff}
-#brew{background:linear-gradient(transparent 44px,color-mix(in srgb,var(--c) 24%,#fff) 44px)}
-#bar{border-radius:26px 26px 0 0;padding:16px 20px 14px!important;color:var(--ink)!important;gap:2px 14px!important;align-items:stretch;line-height:1.2}
+#lang svg{width:33px;height:22px;border-radius:4px;box-shadow:0 0 0 1.5px var(--ink);flex:none}#lang button[aria-pressed=true] svg{box-shadow:0 0 0 1.5px var(--inv)}
+#lang button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px!important;flex:1;border-radius:0;min-height:52px}#lang button[aria-pressed=true]{background:var(--ink);color:var(--inv)}
+#brew{background:linear-gradient(transparent 44px,color-mix(in srgb,var(--c) var(--tint),var(--mix)) 44px)}
+#bar{border-radius:26px 26px 0 0;padding:16px 20px 14px!important;color:var(--on)!important;gap:2px 14px!important;align-items:stretch;line-height:1.2}
 #bar #name{font-size:27px}#bar .num{font-size:27px}
 #tset{text-align:right}#tmini:empty{display:none}#tmini{grid-column:1/-1}
 #brew.run #sub,#brew.run #tset,#brew.run #tmini{display:none}
-#back,#snd{position:absolute;top:14px;z-index:3;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:0}
+#back,#snd{position:absolute;top:14px;z-index:3;width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center;padding:0}
 /* Zpět se jde klepnutím nebo tažením záhlaví, tlačítko zůstává jen pro klávesnici a čtečku */
 #back{left:14px}#back:not(:focus-visible){width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}#snd{right:14px}
 #dial{width:min(68vw,35vh,340px)}
 .layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:none}
-.layer.back{z-index:40;background:#fff}.layer.front{z-index:60}.layer.sheet{z-index:50}
+.layer.back{z-index:40;background:var(--page)}.layer.front{z-index:60}.layer.sheet{z-index:50}
 .layer.front #list>*:not(#cards):not(#add),.layer.front .off{visibility:hidden}
 .layer.cover{z-index:55;background:linear-gradient(transparent 44px,var(--c) 44px);overflow:visible}
 #bar{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #bar::before{content:'';position:absolute;top:6px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:4px;background:var(--ink);opacity:.35}
-.layer.out{z-index:70;background:#fff}
+.layer.out{z-index:70;background:var(--page)}
 .crank{transform-origin:38px 0;transform-box:view-box}
 .note{gap:10px;font-size:26px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1;text-align:center}
 .note textarea{font:400 17px/1.4 Barlow,system-ui,sans-serif;min-height:76px;resize:none;text-align:left}
 #ctl{grid-template-columns:minmax(72px,auto) minmax(0,1fr) minmax(72px,auto)}
-#fin{background:var(--c);color:var(--ink);font-size:21px!important}#brew.run #go{background:none;color:#fff;font-size:17px!important}
+#fin{background:var(--c);color:var(--on);font-size:21px!important}#brew.run #go{background:none;color:#fff;font-size:17px!important}
 #ctl button{transition:transform .12s,background .25s,opacity .25s}
 #marks button,.plan button{transition:background .25s,color .25s}
 /* kava */
@@ -413,22 +419,22 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #prep{gap:20px;justify-items:stretch}
 #prep h2,#done h2{font-size:26px;margin:0 0 10px}
 .set{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.set>div{background:#fff;border-radius:var(--r);padding:12px 4px;display:grid;gap:8px;justify-items:center;align-content:start}
+.set>div{background:var(--paper);border-radius:var(--r);padding:12px 4px;display:grid;gap:8px;justify-items:center;align-content:start}
 .set>div>span{font-size:14px;font-weight:500}
 .set b{font-size:36px}.set em{font-style:normal;font-size:14px;min-height:44px;display:flex;align-items:center}
 .step{gap:6px}.step button{width:44px;height:44px;border-radius:50%}
 #orig{justify-self:center}
-.card{background:#fff;padding:16px 18px}
+.card{background:var(--paper);padding:16px 18px}
 #prep ol{display:inline-grid;text-align:left;gap:6px}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 .plan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
-.plan button{border:2px solid var(--ink);background:#fff;padding:8px 2px;font-weight:500;font-size:15px;line-height:1.15;min-height:58px;color:var(--ink)}
+.plan button{border:2px solid var(--ink);background:var(--paper);padding:8px 2px;font-weight:500;font-size:15px;line-height:1.15;min-height:58px;color:var(--ink)}
 .plan button:disabled{cursor:default}
 .plan .num{display:block;font-size:24px}
 #marks{position:static;width:100%}
 #marks button{position:static;width:auto;transform:none;text-align:center;border:2px solid var(--ink);padding:8px 2px}
 #marks button.past{opacity:1;background:transparent;border-style:dashed}
-#marks button.now{background:var(--ink);color:#fff}
+#marks button.now{background:var(--ink);color:var(--inv)}
 .rate{max-width:360px;margin:0 auto;width:100%}
 #prep .rate{padding:0}
 .rate .top{justify-content:center}.rate .ends{justify-content:center;gap:22px}
@@ -442,7 +448,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #dial svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 #dial circle{fill:none;stroke:var(--ink);stroke-width:9}
 #dial.wait #clock{font-size:clamp(84px,27vw,124px);line-height:.95}
-#dial .tr{stroke:#fff}
+#dial .tr{stroke:var(--track)}
 #pours circle{stroke-width:4}
 #clock{font-size:clamp(66px,min(22vw,11vh),108px)}
 #do{font-size:clamp(25px,7.400vw,32px);margin-top:4px}
@@ -454,7 +460,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #done{padding:0;justify-items:center;gap:24px}
 #done .col>div{width:100%}#res{font-size:104px}
 #taste{justify-content:center}#taste button{border-radius:999px;padding:8px 18px}
-#adv:empty{display:none}#adv{background:#fff;border-radius:var(--r);padding:14px 18px}
+#adv:empty{display:none}#adv{background:var(--paper);border-radius:var(--r);padding:14px 18px}
 #hist{justify-items:center}
 #ctl{margin-top:-26px;border-radius:26px 26px 0 0;padding:12px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
 @media(max-height:640px){#now{font-size:48px}#left{padding-block:12px 36px}#run{gap:6px}}
@@ -481,14 +487,14 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
   <div id="t-btn"><button id="t-lang" class="line"></button><button id="t-back" class="line">Zpět</button><button id="t-next" class="dark"></button></div>
 </div></div>
 <style>
-#ask{width:min(380px,calc(100% - 32px));box-sizing:border-box;margin:auto;border:0;border-radius:24px;padding:24px 18px 18px;background:#fff;color:var(--ink);text-align:center}
+#ask{width:min(380px,calc(100% - 32px));box-sizing:border-box;margin:auto;border:0;border-radius:24px;padding:24px 18px 18px;background:var(--paper);color:var(--ink);text-align:center}
 #ask::backdrop{background:rgba(28,20,18,.74)}
 #ask-h{font-size:30px;margin:0}#ask-p{font-size:17px;margin:12px 0 18px;text-wrap:pretty}
 #ask div{display:flex;gap:8px}#ask button{flex:1;min-height:52px}
 #tour{position:fixed;inset:0;z-index:90;--c:#ff9a4a}
 #dim{position:absolute;inset:0;background:rgba(28,20,18,.74)}
 #ring{position:absolute;box-sizing:border-box;border-radius:22px;border:3px solid #fff}#ring.none{display:none}
-#tip{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:#fff;border-radius:24px;padding:12px 18px 18px;display:grid;gap:12px;text-align:center;outline:0;max-height:calc(100% - 24px);overflow:auto}
+#tip{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--paper);border-radius:24px;padding:12px 18px 18px;display:grid;gap:12px;text-align:center;outline:0;max-height:calc(100% - 24px);overflow:auto}
 #t-top{display:flex;justify-content:space-between;align-items:center;margin-right:-6px}
 #t-dots{display:flex;gap:5px}#t-dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}#t-dots i.on{background:var(--ink)}
 #t-h{font-size:30px}#t-p{font-size:17px;text-wrap:pretty}
@@ -507,9 +513,9 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 .plan .num,.set b{white-space:nowrap}
 @media(max-width:350px){#res{font-size:84px!important}.plan .num{font-size:18px}.set b{font-size:30px}.set{gap:6px}.step{gap:2px}}
 /* šálky, dávka a kroky */
-#cups{background:#fff;border-radius:var(--r);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:500}
-#cups>div{display:flex;gap:6px}#cups button{width:48px;border:2px solid var(--ink);background:#fff;font:700 24px/1 'Barlow Condensed','Arial Narrow',sans-serif;padding:0;transition:background .2s,color .2s}
-#cups button[aria-pressed=true]{background:var(--ink);color:#fff}#cups button:disabled{opacity:.35}
+#cups{background:var(--paper);border-radius:var(--r);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:500}
+#cups>div{display:flex;gap:6px}#cups button{width:48px;border:2px solid var(--ink);background:var(--paper);font:700 24px/1 'Barlow Condensed','Arial Narrow',sans-serif;padding:0;transition:background .2s,color .2s}
+#cups button[aria-pressed=true]{background:var(--ink);color:var(--inv)}#cups button:disabled{opacity:.35}
 .set{grid-template-columns:repeat(2,minmax(0,1fr))}
 .set>div{grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px 0;padding:8px}
 .set>div>span{grid-column:1/-1}.set .step{display:contents}.set b{grid-row:2;grid-column:2;justify-self:center;font-size:25px;white-space:nowrap}.set .step button{grid-row:2}.set .step button:first-child{grid-column:1}.set .step button:last-child{grid-column:3}
@@ -524,10 +530,10 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #marks.many{position:relative;grid-auto-columns:82px;overflow-x:auto;justify-content:safe center;scrollbar-width:none;overscroll-behavior-x:contain}#marks.many::-webkit-scrollbar{display:none}
 #stp{display:grid;gap:14px;scroll-margin-top:16px}#stp h2{text-align:center;font-size:30px;margin-top:10px}#stp>p{text-align:center;text-wrap:pretty}
 #s-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-#s-list li{border:2px solid var(--ink);border-radius:var(--r);padding:10px;display:grid;gap:10px;background:#fff}
+#s-list li{border:2px solid var(--ink);border-radius:var(--r);padding:10px;display:grid;gap:10px;background:var(--paper)}
 .s1,.s2{display:flex;gap:8px;align-items:end}.s1 input,.s2 label{flex:1}.s1 input{font-weight:600}
 #s-list button{width:48px;height:48px;flex:none;padding:0;display:grid;place-items:center}#s-list button:disabled{opacity:.25}
-#s-list [data-a=pick]{background:var(--ink);color:#fff}
+#s-list [data-a=pick]{background:var(--ink);color:var(--inv)}
 .s3{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px}.s3 label{grid-column:1/-1}#s-list .s3 button{width:100%;border:2px solid transparent}#s-list .s3 button[aria-pressed=true]{border-color:var(--ink)}
 #s-more{display:grid;gap:10px;justify-items:center}#s-al{font-weight:600}#s-add{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#s-add button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;font-size:16px}
 @media(max-width:400px){.set>div{grid-template-columns:40px minmax(0,1fr) 40px;padding:8px 6px}.set .step button{width:40px;height:40px}.set b{font-size:23px}.set b.big{font-size:19px!important}}
@@ -619,7 +625,13 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 @media(max-width:350px){.set b.big{font-size:15px!important}#cups>span{font-size:15px;line-height:1.15}#cups{gap:6px;padding-inline:8px}#cups button{width:40px;flex:none}#cups>div{gap:4px}}
 #sett:not([hidden]){display:flex;flex-direction:column;min-height:calc(100*var(--vh))}
 #made{margin-top:auto;padding:20px 18px 28px;display:grid;justify-items:center;gap:6px;text-align:center;font-size:15px}#made svg{width:30px;height:30px;--fill:#ff9a4a;--steam:1}#made p{margin:0}#made b{font-weight:700}
-#inst{width:min(400px,calc(100% - 32px));box-sizing:border-box;margin:auto;border:0;border-radius:24px;padding:22px 20px 18px;background:#fff;color:var(--ink);text-align:center;max-height:calc(100% - 24px);overflow:auto}
+:is(#cards button,#demo button,#bar){--ink:var(--on);--paper:#fff;color:var(--on)}
+#theme{gap:0!important;width:100%;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
+#theme button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px!important;flex:1;border-radius:0;min-height:52px}#theme button[aria-pressed=true]{background:var(--ink);color:var(--inv)}
+#theme svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#theme button[aria-pressed=true] svg{fill:var(--sunmoon,#ff9a4a)}
+[data-theme=dark] #ctl{box-shadow:inset 0 2px 0 rgba(246,237,228,.14)}[data-theme=dark] .page header{border-bottom:2px solid rgba(246,237,228,.14)}[data-theme=dark] :is(#ask,#tip){box-shadow:0 0 0 2px rgba(246,237,228,.16)}
+[data-theme=dark] .tb{filter:drop-shadow(0 -1px 2px rgba(0,0,0,.55))}
+#inst{width:min(400px,calc(100% - 32px));box-sizing:border-box;margin:auto;border:0;border-radius:24px;padding:22px 20px 18px;background:var(--paper);color:var(--ink);text-align:center;max-height:calc(100% - 24px);overflow:auto}
 #inst::backdrop{background:rgba(28,20,18,.74)}#inst img{border-radius:20px;display:block;margin:0 auto 12px}
 #in-h{font-size:30px}#in-p{margin:10px 0 12px;text-wrap:pretty}#in-l{margin:0 0 16px;padding-left:22px;text-align:left;display:grid;gap:8px;font-weight:500}#inst div{display:grid;gap:8px}#inst button{min-height:52px}
 /* velký monitor */
@@ -635,7 +647,8 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 <script>
 {
 const $=i=>document.getElementById(i);
-const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Zálohu si občas zkopíruj do poznámek, vložíš ji i v jiném telefonu.": "Coffees, notes and grinders are stored only on this device. Copy the backup to your notes now and then, you can also paste it on another phone.", "Tady přepneš jazyk, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle zařízení.": "Switch the language, load ready-made coffees, copy a backup and replay this guide here. Back up now and then, your data is only on this device.", "Přidej si COFFILES na plochu": "Add COFFILES to your Home Screen", "Z ikony na ploše se otevře jako aplikace, funguje bez internetu a kávy v ní vydrží. Udělej to hned na začátku, aplikace na ploše má vlastní uložené kávy.": "From its icon it opens like an app, works offline and keeps your coffees. Do it first, the app on the Home Screen keeps its own coffees.", "Otevři tuhle stránku v Safari.": "Open this page in Safari.", "Klepni na Sdílet (čtvereček se šipkou). Když ho nevidíš, je pod třemi tečkami.": "Tap Share (the square with an arrow). If you do not see it, look under the three dots.", "Vyber Přidat na plochu a potvrď Přidat.": "Choose Add to Home Screen and confirm Add.", "Otevři COFFILES z nové ikony.": "Open COFFILES from the new icon.", "V nabídce prohlížeče vyber Instalovat aplikaci nebo Přidat na plochu.": "In the browser menu choose Install app or Add to Home screen.", "Nainstalovat": "Install", "Pokračovat v prohlížeči": "Continue in the browser", "Zavřít": "Close", "Přidat na plochu": "Add to Home Screen",
+const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Zálohu si občas zkopíruj do poznámek, vložíš ji i v jiném telefonu.": "Coffees, notes and grinders are stored only on this device. Copy the backup to your notes now and then, you can also paste it on another phone.", "Tady přepneš jazyk i vzhled, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle zařízení.": "Switch the language and appearance, load ready-made coffees, copy a backup and replay this guide here. Back up now and then, your data is only on this device.", "Přidej si COFFILES na plochu": "Add COFFILES to your Home Screen", "Z ikony na ploše se otevře jako aplikace, funguje bez internetu a kávy v ní vydrží. Udělej to hned na začátku, aplikace na ploše má vlastní uložené kávy.": "From its icon it opens like an app, works offline and keeps your coffees. Do it first, the app on the Home Screen keeps its own coffees.", "Otevři tuhle stránku v Safari.": "Open this page in Safari.", "Klepni na Sdílet (čtvereček se šipkou). Když ho nevidíš, je pod třemi tečkami.": "Tap Share (the square with an arrow). If you do not see it, look under the three dots.", "Vyber Přidat na plochu a potvrď Přidat.": "Choose Add to Home Screen and confirm Add.", "Otevři COFFILES z nové ikony.": "Open COFFILES from the new icon.", "V nabídce prohlížeče vyber Instalovat aplikaci nebo Přidat na plochu.": "In the browser menu choose Install app or Add to Home screen.", "Nainstalovat": "Install", "Pokračovat v prohlížeči": "Continue in the browser", "Zavřít": "Close", "Přidat na plochu": "Add to Home Screen",
+"Vzhled":"Appearance","Světlý":"Light","Tmavý":"Dark",
 "Párkrát jemně zakruž dripperem, ať se vše namočí":"Swirl the dripper gently a few times to wet all the coffee",
 "Vytvořil {0} s pomocí {1}":"Created by {0} with help from {1}",
 "Dál už to měnit nejde, jsi na kraji rozsahu. Zkus jiné množství kávy.":"It cannot go any further, you are at the end of the range. Try a different amount of coffee.",
@@ -650,8 +663,8 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Ohodnoť kávu od 0 do 10 a napiš si, co příště zkusit jinak. Podle hodnocení pak můžeš kávy řadit.": "Rate the coffee from 0 to 10 and write down what to try next time. You can then sort your coffees by rating.",
 "Zasuň kartu zpátky": "File the card back",
 "Klepni na záhlaví nebo ho stáhni dolů a karta se vrátí do kartotéky.": "Tap the header or pull it down and the card goes back into the box.",
-"Tady přepneš jazyk, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle prohlížeči.": "Switch the language, load ready-made coffees, copy a backup and replay this guide here. Back up now and then, your data is only in this browser.",
-"Tady přepneš jazyk, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Všechno se samo ukládá k tvému účtu Claude.": "Switch the language, load ready-made coffees, copy a backup and replay this guide here. Everything is saved to your Claude account automatically.",
+"Tady přepneš jazyk i vzhled, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle prohlížeči.": "Switch the language and appearance, load ready-made coffees, copy a backup and replay this guide here. Back up now and then, your data is only in this browser.",
+"Tady přepneš jazyk i vzhled, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Všechno se samo ukládá k tvému účtu Claude.": "Switch the language and appearance, load ready-made coffees, copy a backup and replay this guide here. Everything is saved to your Claude account automatically.",
 "Nejdřív dokonči nebo zruš rozběhnutou přípravu.": "Finish or cancel the running brew first.",
 "Ukládání a záloha": "Saving and backup",
 "Načítám tvoje kávy": "Loading your coffees",
@@ -659,7 +672,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Ukládám k tvému účtu Claude.": "Saving to your Claude account.",
 "K účtu Claude se teď nejde připojit. Změny jsou zatím v tomhle prohlížeči a uloží se, jakmile to půjde.": "Your Claude account cannot be reached right now. Changes are kept in this browser and will be saved as soon as possible.",
 "Kávy a mlýnky jsou uložené jen v tomhle prohlížeči a telefon je může smazat. Zálohu si zkopíruj do poznámek.": "Coffees and grinders are stored only in this browser and your phone may delete them. Copy the backup to your notes.",
-"Tady přepneš jazyk, načteš hotové kávy a najdeš zálohu. Kávy i poznámky se ukládají k tvému účtu Claude, takže o ně nepřijdeš.": "Switch the language, load ready-made coffees and find the backup here. Your coffees and notes are saved to your Claude account, so you will not lose them.",
+"Tady přepneš jazyk i vzhled, načteš hotové kávy a najdeš zálohu. Kávy i poznámky se ukládají k tvému účtu Claude, takže o ně nepřijdeš.": "Switch the language and appearance, load ready-made coffees and find the backup here. Your coffees and notes are saved to your Claude account, so you will not lose them.",
 "Počet šálků": "Number of cups",
 "Méně vody": "Less water",
 "Více vody": "More water",
@@ -742,7 +755,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Vytáhni si kartu": "Pull out a card",
 "Klepnutím kartu otevřeš. Nastavíš gramy, teplotu a mletí, spustíš stopky, kávu ohodnotíš a napíšeš si poznámky. Zpátky ji zasuneš stažením dolů nebo klepnutím na záhlaví.": "Tap a card to open it. Set the grams, temperature and grind, start the timer, rate the coffee and write notes. Pull it down or tap its header to file it back.",
 "Nastavení a záloha": "Settings and backup",
-"Tady přepneš jazyk, načteš hotové kávy a zkopíruješ zálohu. Zálohuj si ji občas, data jsou jen v tomhle prohlížeči.": "Switch the language, load ready-made coffees and copy a backup here. Back up now and then, your data is only in this browser.",
+"Tady přepneš jazyk i vzhled, načteš hotové kávy a zkopíruješ zálohu. Zálohuj si ji občas, data jsou jen v tomhle prohlížeči.": "Switch the language and appearance, load ready-made coffees and copy a backup here. Back up now and then, your data is only in this browser.",
 "Nastavení":"Settings",
 "Řadit podle":"Sort by",
 "přidání":"date added",
@@ -1191,7 +1204,7 @@ const SEED=[
 const KEY='v60-moje';
 // Úložiště u účtu Claude (soukromé pro každého). Prohlížeč drží jen rychlou kopii
 const CL={col:null,uid:null,sent:{},skip:new Set(),busy:false,t:0,snap:null,wait:false,state:'local',at:0};
-let db={set:{},log:{},snd:true,list:[],mill:{id:'timemore',base:17},mills:[],bases:{},got:[],sub:false,rate:{},cnt:{},note:{},orig:{},sort:'add',show:'all',lang:'cs',tour:false};let had=false;
+let db={set:{},log:{},snd:true,list:[],mill:{id:'timemore',base:17},mills:[],bases:{},got:[],sub:false,rate:{},cnt:{},note:{},orig:{},sort:'add',show:'all',lang:'cs',theme:'light',tour:false};let had=false;
 try{
   const d=JSON.parse(localStorage.getItem(KEY)),o=d?null:JSON.parse(localStorage.getItem('v60-origin'));
   had=!!(d||o);if(had)db.tour=true;
@@ -1471,7 +1484,7 @@ const TOUR=[
  {card:true,at:()=>$('go'),h:'Start a Hotovo',p:'Po Startu máš 3 sekundy na přípravu, pak tě stopky povedou krok za krokem. Až voda proteče, zmáčkni Hotovo. Uloží se čas a dostaneš radu na příště.'},
  {card:true,at:()=>[$('prep').querySelector('.rate'),$('note-1').closest('.note')],h:'Hodnocení a poznámky',p:'Ohodnoť kávu od 0 do 10 a napiš si, co příště zkusit jinak. Podle hodnocení pak můžeš kávy řadit.'},
  {card:true,at:()=>$('bar'),h:'Zasuň kartu zpátky',p:'Klepni na záhlaví nebo ho stáhni dolů a karta se vrátí do kartotéky.'},
- {at:()=>$('toset'),h:'Nastavení a záloha',p:'Tady přepneš jazyk, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle zařízení.',c:'Tady přepneš jazyk, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Všechno se samo ukládá k tvému účtu Claude.'}];
+ {at:()=>$('toset'),h:'Nastavení a záloha',p:'Tady přepneš jazyk i vzhled, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle zařízení.',c:'Tady přepneš jazyk i vzhled, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Všechno se samo ukládá k tvému účtu Claude.'}];
 const tourCard=()=>document.querySelector('#demo button')||document.querySelector('#cards button');
 let touring=false,quiet=false;
 // Průvodce sám otevře nebo zasune kartu, když je další krok na jiné stránce
@@ -1891,7 +1904,7 @@ $('bk').onclick=async()=>{const t=JSON.stringify(db);$('bt').value=t;try{await n
 const okc=x=>x&&(/^kava-[a-z0-9]+$/.test(x.id)||SEED.some(y=>y.id===x.id))&&typeof x.n==='string'&&['w','d','t','e','off'].every(k=>Number.isFinite(x[k]))&&x.w>=100&&x.w<=1200&&(x.p in BASE)&&(!x.steps||okSteps(x.steps));
 function tidyData(v){
     const mm2=(Array.isArray(v.mills)?v.mills:[]).filter(x=>x&&/^mlynek-[a-z0-9]+$/.test(x.id)&&typeof x.n==='string'&&x.base>0&&Number.isFinite(x.step)&&x.step!==0);
-    const o={tour:true,lang:db.lang,set:v.set||{},log:v.log||{},snd:v.snd!==false,list:v.list,mills:mm2,bases:{},got:Array.isArray(v.got)?v.got:[],sub:!!v.sub,rate:v.rate&&typeof v.rate==='object'?v.rate:{},cnt:v.cnt&&typeof v.cnt==='object'?v.cnt:{},note:v.note&&typeof v.note==='object'?v.note:{},orig:v.orig&&typeof v.orig==='object'?Object.fromEntries(Object.entries(v.orig).filter(([k,x])=>okc(x)&&x.id===k)):{},sort:String(v.sort||'add'),show:'all',mill:v.mill&&(Object.hasOwn(MILL,v.mill.id)||mm2.some(x=>x.id===v.mill.id))&&v.mill.base>0?{id:v.mill.id,base:+v.mill.base}:{id:'timemore',base:17}};
+    const o={tour:true,lang:db.lang,theme:db.theme,set:v.set||{},log:v.log||{},snd:v.snd!==false,list:v.list,mills:mm2,bases:{},got:Array.isArray(v.got)?v.got:[],sub:!!v.sub,rate:v.rate&&typeof v.rate==='object'?v.rate:{},cnt:v.cnt&&typeof v.cnt==='object'?v.cnt:{},note:v.note&&typeof v.note==='object'?v.note:{},orig:v.orig&&typeof v.orig==='object'?Object.fromEntries(Object.entries(v.orig).filter(([k,x])=>okc(x)&&x.id===k)):{},sort:String(v.sort||'add'),show:'all',mill:v.mill&&(Object.hasOwn(MILL,v.mill.id)||mm2.some(x=>x.id===v.mill.id))&&v.mill.base>0?{id:v.mill.id,base:+v.mill.base}:{id:'timemore',base:17}};
     for(const k in v.bases||{})if(+v.bases[k]>0)o.bases[k]=+v.bases[k];
     return o;
 }
@@ -1988,13 +2001,22 @@ addEventListener('hashchange',route);
 const FIX=[];
 {const w=document.createTreeWalker(document.body,4);for(let n;n=w.nextNode();){const t=n.data.trim();if(t&&Object.hasOwn(EN,t)&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))FIX.push([v=>{n.data=n.data.replace(n.data.trim(),v)},t])}
 document.querySelectorAll('[aria-label],[placeholder]').forEach(e=>{for(const a of ['aria-label','placeholder']){const t=e.getAttribute(a);if(t&&Object.hasOwn(EN,t))FIX.push([v=>e.setAttribute(a,v),t])}})}
+// Světlý a tmavý režim
+function theme(){
+  if(db.theme!=='dark')db.theme='light';document.documentElement.dataset.theme=db.theme;
+  $('theme').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===db.theme));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=db.theme==='dark'?'#17110f':'#ffffff';
+}
+$('theme').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===db.theme)return;db.theme=b.dataset.v;save();theme();
+  ani($('sett'),[{opacity:.25},{opacity:1}],{duration:320});ani(b.querySelector('svg'),[{transform:'rotate(-90deg) scale(.5)'},{transform:'none'}],{duration:420})};
+theme();
 function language(){if(db.lang!=='en')db.lang='cs';document.documentElement.lang=db.lang;for(const [set,t] of FIX)set(T(t))}
 $('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;db.lang=b.dataset.l;save();language();ani($('sett').querySelector('section'),[{opacity:.2},{opacity:1}]);$('setmsg').textContent='';refresh();msett();show();rateView()};
 language();
 
 
 // ---- Ukládání k účtu: jeden dokument na kávu a jeden na nastavení, aby se zařízení nepřepisovala
-const PARTS=['set','log','rate','cnt','note','orig'],MAIN=['mill','mills','bases','got','sub','snd','sort','show','lang','tour'];
+const PARTS=['set','log','rate','cnt','note','orig'],MAIN=['mill','mills','bases','got','sub','snd','sort','show','lang','theme','tour'];
 const canon=v=>Array.isArray(v)?'['+v.map(canon).join()+']':v&&typeof v==='object'?'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join()+'}':JSON.stringify(v??null);
 function pack(){
   const o={main:{order:db.list.map(x=>x.id)}};for(const k of MAIN)o.main[k]=db[k];
@@ -2005,7 +2027,7 @@ function unpack(o){
   const m=o.main||{},v={...m,list:[]};for(const k of PARTS)v[k]={};CL.skip.clear();
   const ids=[...new Set([...(Array.isArray(m.order)?m.order:[]),...Object.keys(o).filter(k=>k.startsWith('k-')).map(k=>k.slice(2))])];
   for(const id of ids){const d=o['k-'+id];if(!d)continue;if(!okc(d.x)||d.x.id!==id){CL.skip.add('k-'+id);continue}v.list.push(d.x);for(const k of PARTS)if(d[k]!=null)v[k][id]=d[k]}
-  const n=tidyData(v);n.show=String(m.show||'all');n.lang=m.lang==='en'?'en':'cs';n.tour=m.tour!==false;return n;
+  const n=tidyData(v);n.show=String(m.show||'all');n.lang=m.lang==='en'?'en':'cs';n.theme=m.theme==='dark'?'dark':m.theme==='light'?'light':db.theme;n.tour=m.tour!==false;return n;
 }
 const worth=()=>db.list.length||own().length||db.tour;
 function syncText(){
@@ -2041,7 +2063,7 @@ function merge(){
   }
   if(!out.main)out.main=loc.main;
   if(canon(out)!==canon(loc)){
-    const lang=db.lang,seenTour=db.tour;db=unpack(out);save();if(db.lang!==lang)language();refresh();
+    const lang=db.lang,seenTour=db.tour;db=unpack(out);save();theme();if(db.lang!==lang)language();refresh();
     if(db.tour&&!seenTour&&step>=0){step=-1;$('tip').style.visibility='';$('tour').hidden=true}
     const h=location.hash.slice(1);if(h&&!open&&byId(h))route();else if(view==='sett'||view==='mills'){msett();show()}else show();
   }
