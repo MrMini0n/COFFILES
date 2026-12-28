@@ -1321,6 +1321,11 @@ function brewArt(){
   }
   artW=r.w;artM=m;
 }
+// Zalomený text zúží na skutečnou šířku řádků, aby ikonka zůstala hned vedle něj
+function hug(){
+  const e=$('how');e.style.width='';if(!e.textContent||!e.offsetParent)return;
+  const q=document.createRange();q.selectNodeContents(e);const w=Math.max(0,...[...q.getClientRects()].map(x=>x.width)),z=e.getBoundingClientRect().width/e.offsetWidth||1;if(w)e.style.width=Math.ceil(w/z)+2+'px';
+}
 function plan(){
   const own=!!r.steps;
   $('marks').innerHTML=$('plan2').innerHTML=r.ch.map((q,i)=>`<button data-i="${i}" aria-label="${own?esc(mm(q.a)+', '+title(q)+(q.to>q.from?', '+q.to+' g':'')):T('{0}. lití v {1} do {2} gramů',i+1,mm(q.a),q.to)}">${own?ic(q.i):''}<span class="${q.to>q.from?'num':'nm'}">${q.to>q.from?q.to+' g':esc(title(q))}</span>${mm(q.a)}</button>`).join('');
@@ -1374,7 +1379,7 @@ function tick(){
   else n=over?T('Cíl {0} překročen o {1} s',mm(r.end),Math.floor(t-r.end)):T('Cíl {0}, zbývá {1}',mm(r.end),mm(Math.ceil(r.end-t)));
   {const i=over?'drain':c.i;if($('sic').dataset.i!==i){$('sic').dataset.i=i;$('sic').innerHTML=ic(i);ani($('sic'),[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{duration:300})}}
   if($('do').textContent!==a)$('do').textContent=a;
-  $('how').textContent=h;$('next').textContent=n;
+  if($('how').textContent!==h){$('how').textContent=h;hug()}$('next').textContent=n;
   {const off=!p.ready;if($('fin').disabled&&!off)ani($('fin'),[{transform:'none'},{transform:'scale(1.07)'},{transform:'none'},{transform:'scale(1.07)'},{transform:'none'}],{duration:900});$('fin').disabled=off}
   [...$('marks').children].forEach((b,i)=>{const q=r.ch[i],now=t>=q.a&&t<q.a+q.d;b.classList.toggle('past',t>=q.a+q.d);if(now&&r.steps&&!b.classList.contains('now')){const m=$('marks');m.scrollTo({left:b.offsetLeft-(m.clientWidth-b.offsetWidth)/2,behavior:calm()?'auto':'smooth'})}b.classList.toggle('now',now)});
   if(run&&sec!==seen){
@@ -1803,7 +1808,8 @@ $('tour').addEventListener('keydown',e=>{
   if(e.key==='Escape')tourEnd();
   if(e.key==='Tab'){const L=[...$('tip').querySelectorAll('button,select,input')].filter(x=>x.offsetParent),a=document.activeElement;if(e.shiftKey?(a===L[0]||a===$('tip')):a===L[L.length-1]){e.preventDefault();(e.shiftKey?L[L.length-1]:L[0]).focus()}}
 });
-addEventListener('resize',()=>{place(true);notes(document.activeElement)});
+document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>hug());
+addEventListener('resize',()=>{hug();place(true);notes(document.activeElement)});
 $('tagain').onclick=()=>{if(st==='run'){$('setmsg').textContent=T('Nejdřív dokonči nebo zruš rozběhnutou přípravu.');return}
   if(st==='done'){r=null;st='prep'}location.hash='kavy';setTimeout(()=>{scrollTo(0,0);tourStep(0)},calm()?60:420)};
 $('pk').hidden=!PACK;
