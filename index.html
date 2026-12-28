@@ -133,7 +133,7 @@ a{color:inherit}
     <p style="font-size:18px;font-weight:600">Stačí jedno z toho: PDF, nebo text.</p>
     <div class="opt"><h2>Nahrát PDF</h2>
     <label>PDF stránky s kávou<input id="f-pdf" type="file" accept="application/pdf,.pdf"></label>
-    <details><summary>Jak PDF uložit</summary><p>Na počítači otevři stránku kávy, zmáčkni Ctrl+P (na Macu Cmd+P) a jako tiskárnu zvol Uložit jako PDF. V mobilu zvol v prohlížeči Tisk nebo Sdílet a ulož stránku jako PDF.</p></details></div>
+    <details class="how"><summary>Jak PDF uložit</summary><h3>iPhone</h3><p>V Safari otevři stránku a klepni na Sdílet. Nahoře pod názvem stránky klepni na Volby, vyber PDF a potvrď Hotovo. Pak zvol Uložit do Souborů.</p><h3>Android</h3><p>V Chromu otevři stránku, klepni na tři tečky, Sdílet a Tisk. Jako tiskárnu vyber Uložit jako PDF a ulož.</p><h3>Počítač</h3><p>Otevři stránku a zmáčkni Ctrl+P, na Macu Cmd+P. Jako tiskárnu vyber Uložit jako PDF a ulož.</p></details></div>
     <div class="or">nebo</div>
     <div class="opt"><h2>Vložit text</h2>
     <label>Text ze stránky či etikety<textarea id="f-text" placeholder="Zkopíruj popis kávy"></textarea></label>
@@ -221,7 +221,8 @@ a{color:inherit}
   <section style="background:var(--sky)"><div class="in">
     <p style="font-size:18px;font-weight:600">Vyber si jeden způsob, stačí PDF, nebo text. Můžeš je i přeskočit a údaje zadat ručně níž.</p>
     <div class="opt"><h2>Nahrát PDF</h2>
-    <label>Návod nebo stránka mlýnku v PDF<input id="g-pdf" type="file" accept="application/pdf,.pdf"></label></div>
+    <label>Návod nebo stránka mlýnku v PDF<input id="g-pdf" type="file" accept="application/pdf,.pdf"></label>
+    <details class="how"><summary>Jak PDF uložit</summary><h3>iPhone</h3><p>V Safari otevři stránku a klepni na Sdílet. Nahoře pod názvem stránky klepni na Volby, vyber PDF a potvrď Hotovo. Pak zvol Uložit do Souborů.</p><h3>Android</h3><p>V Chromu otevři stránku, klepni na tři tečky, Sdílet a Tisk. Jako tiskárnu vyber Uložit jako PDF a ulož.</p><h3>Počítač</h3><p>Otevři stránku a zmáčkni Ctrl+P, na Macu Cmd+P. Jako tiskárnu vyber Uložit jako PDF a ulož.</p></details></div>
     <div class="or">nebo</div>
     <div class="opt"><h2>Vložit text</h2>
     <label>Popis mlýnku nebo tabulka nastavení<textarea id="g-text" placeholder="např. V60: 20-26 kliků, 25 µm na klik"></textarea></label>
@@ -619,6 +620,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #brewart .cl{transform:translateY(11.8px)}#a-lvl{transition:transform .6s cubic-bezier(.3,1.2,.4,1)}
 .cp{opacity:0;transform:translateY(-14px) scale(.3);transform-origin:10px 22px;transition:transform .42s cubic-bezier(.3,1.5,.5,1),opacity .2s}.cp.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){#a-lvl,.cp{transition:none}}
+.how h3{font-size:20px;line-height:1.1;margin:16px 0 0}.how summary+h3{margin-top:12px}.how h3+p{margin:4px 0 0}
 /* zpracování a chutě */
 .ab{display:grid;gap:4px;min-width:0;line-height:1.2;padding-top:2px;align-content:start}
 .ab .pr{font:700 1.13em/1.1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.06em}
@@ -799,7 +801,10 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Nahrát PDF":"Upload PDF",
 "PDF stránky s kávou":"PDF of the coffee page",
 "Jak PDF uložit":"How to save a PDF",
-"Na počítači otevři stránku kávy, zmáčkni Ctrl+P (na Macu Cmd+P) a jako tiskárnu zvol Uložit jako PDF. V mobilu zvol v prohlížeči Tisk nebo Sdílet a ulož stránku jako PDF.":"On a computer, open the coffee page, press Ctrl+P (Cmd+P on a Mac) and choose Save as PDF as the printer. On a phone, choose Print or Share in the browser and save the page as a PDF.",
+"V Safari otevři stránku a klepni na Sdílet. Nahoře pod názvem stránky klepni na Volby, vyber PDF a potvrď Hotovo. Pak zvol Uložit do Souborů.":"In Safari, open the page and tap Share. At the top, under the page name, tap Options, choose PDF and tap Done. Then choose Save to Files.",
+"V Chromu otevři stránku, klepni na tři tečky, Sdílet a Tisk. Jako tiskárnu vyber Uložit jako PDF a ulož.":"In Chrome, open the page and tap the three dots, Share and Print. Choose Save as PDF as the printer and save.",
+"Otevři stránku a zmáčkni Ctrl+P, na Macu Cmd+P. Jako tiskárnu vyber Uložit jako PDF a ulož.":"Open the page and press Ctrl+P, or Cmd+P on a Mac. Choose Save as PDF as the printer and save.",
+"Počítač":"Computer",
 "nebo":"or",
 "Vložit text":"Paste text",
 "Text ze stránky či etikety":"Text from the page or label",
