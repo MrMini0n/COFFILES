@@ -636,6 +636,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 {
 const $=i=>document.getElementById(i);
 const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Zálohu si občas zkopíruj do poznámek, vložíš ji i v jiném telefonu.": "Coffees, notes and grinders are stored only on this device. Copy the backup to your notes now and then, you can also paste it on another phone.", "Tady přepneš jazyk, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle zařízení.": "Switch the language, load ready-made coffees, copy a backup and replay this guide here. Back up now and then, your data is only on this device.", "Přidej si COFFILES na plochu": "Add COFFILES to your Home Screen", "Z ikony na ploše se otevře jako aplikace, funguje bez internetu a kávy v ní vydrží. Udělej to hned na začátku, aplikace na ploše má vlastní uložené kávy.": "From its icon it opens like an app, works offline and keeps your coffees. Do it first, the app on the Home Screen keeps its own coffees.", "Otevři tuhle stránku v Safari.": "Open this page in Safari.", "Klepni na Sdílet (čtvereček se šipkou). Když ho nevidíš, je pod třemi tečkami.": "Tap Share (the square with an arrow). If you do not see it, look under the three dots.", "Vyber Přidat na plochu a potvrď Přidat.": "Choose Add to Home Screen and confirm Add.", "Otevři COFFILES z nové ikony.": "Open COFFILES from the new icon.", "V nabídce prohlížeče vyber Instalovat aplikaci nebo Přidat na plochu.": "In the browser menu choose Install app or Add to Home screen.", "Nainstalovat": "Install", "Pokračovat v prohlížeči": "Continue in the browser", "Zavřít": "Close", "Přidat na plochu": "Add to Home Screen",
+"Párkrát jemně zakruž dripperem, ať se vše namočí":"Swirl the dripper gently a few times to wet all the coffee",
 "Vytvořil {0} s pomocí {1}":"Created by {0} with help from {1}",
 "Dál už to měnit nejde, jsi na kraji rozsahu. Zkus jiné množství kávy.":"It cannot go any further, you are at the end of the range. Try a different amount of coffee.",
 "Každá káva má svoji kartu. Klepnutím ji otevřeš, pojď se podívat dovnitř.": "Every coffee has its own card. Tap it to open it, let us look inside.",
@@ -1169,7 +1170,7 @@ function line(x,stir,how){
   S.forEach((q,i)=>{const e=q[0]+q[1],to=q[2],nx=S[i+1]?S[i+1][0]:Math.max(x.e,e+1);
     add(i?'pour':'bloom',q[0],q[1],i?S[i-1][2]:0,to,i?how:'Zalij všechnu kávu');
     const cut=!i?Math.min(nx,Math.round(25*f)):!S[i+1]&&stir?Math.min(nx,e+8):e;
-    if(!i)add(stir?'stir':'wait',e,cut-e,to,to,stir?'Zamíchej lžičkou':'Nemíchej',{t:'Počkej'});
+    if(!i)add(stir?'swirl':'wait',e,cut-e,to,to,stir?'Párkrát jemně zakruž dripperem, ať se vše namočí':'Nemíchej',stir?{}:{t:'Počkej'});
     else if(!S[i+1])add('swirl',e,cut-e,to,to,'Jednou jemně zakruž dripperem',{t:'Nech protéct'});
     add(S[i+1]?'wait':'drain',cut,nx-cut,to,to,S[i+1]?(i?'':'Káva nasakuje'):'END')});
   return Q;
