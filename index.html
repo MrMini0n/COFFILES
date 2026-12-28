@@ -209,6 +209,7 @@ a{color:inherit}
     <div id="mcur"><h2></h2><p></p></div>
     <label>Který používáš<select id="m-id"></select></label>
     <label><span id="m-lab"></span><input id="m-base" type="number" inputmode="decimal" step="any" min="0.1" max="9999"></label>
+    <p id="m-hint" role="status"></p>
     <p>Od tohohle čísla se počítá mletí všech káv.</p>
     <div class="two"><button id="m-add" class="dark">Přidat mlýnek</button><button id="m-edit" class="line">Upravit mlýnek</button></div>
   </div></section>
@@ -481,7 +482,8 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
   <div id="t-mill" hidden>
     <label>Který používáš<select id="t-id"></select></label>
     <label id="t-nl" hidden>Název mlýnku<input id="t-n" maxlength="40" autocomplete="off"></label>
-    <label><span>Na kolika klicích na V60 běžně meleš</span><input id="t-base" type="number" inputmode="decimal" step="any" min="0.1" max="9999"></label>
+    <label><span id="t-lab"></span><input id="t-base" type="number" inputmode="decimal" step="any" min="0.1" max="9999"></label>
+    <p id="t-hint"></p>
     <p id="t-err" role="alert"></p>
   </div>
   <div id="t-btn"><button id="t-lang" class="line"></button><button id="t-back" class="line">Zpět</button><button id="t-next" class="dark"></button></div>
@@ -498,7 +500,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #t-top{display:flex;justify-content:space-between;align-items:center;margin-right:-6px}
 #t-dots{display:flex;gap:5px}#t-dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}#t-dots i.on{background:var(--ink)}
 #t-h{font-size:30px}#t-p{font-size:17px;text-wrap:pretty}
-#t-mill{display:grid;gap:10px;text-align:left}#t-err{font-weight:600}#t-err:empty{display:none}
+#t-mill{display:grid;gap:10px;text-align:left}#t-err{font-weight:600}#t-err:empty,#t-hint:empty,#m-hint:empty{display:none}#t-hint{font-size:15px;margin:0}#m-hint a{color:inherit;font-weight:600}
 #t-btn{display:flex;gap:8px}#t-btn button{flex:1;min-height:52px}#t-btn .dark{flex:1.6}
 </style>
 <style>
@@ -748,6 +750,15 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Přeskočit": "Skip",
 "Název mlýnku": "Grinder name",
 "Na kolika klicích na V60 běžně meleš": "Clicks you normally use for V60",
+"Číslo, na kterém na V60 běžně meleš":"Setting you normally use for V60",
+"K tomuhle mlýnku nemám ověřené číslo. Vezmi střed rozsahu pro filtr z návodu.":"I have no verified number for this grinder. Take the middle of the filter range in its manual.",
+"Výrobce doporučuje pro filtr {0}.":"The maker recommends {0} for filter.",
+"Odhad, průvodci uvádějí {0}. Dolaď ho podle chuti.":"An estimate, guides give {0}. Adjust it to taste.",
+"Číslo jsou otáčky od nuly.":"The number is turns from zero.",
+"Dokud číslo nedoplníš, platí {0}.":"Until you add a number, {0} stays in use.",
+"Další značky":"Other brands",
+"Zdroj":"Source",
+"Vlastní":"My own",
 "Další": "Next",
 "Začít": "Start brewing",
 "Můj mlýnek": "My grinder",
@@ -1099,7 +1110,49 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 const T=(t,...v)=>(db.lang==='en'&&Object.hasOwn(EN,t)?EN[t]:String(t??'')).replace(/\{(\d)\}/g,(_,i)=>v[i]);
 const pname=x=>(x.pn||'').split(', ').filter(Boolean).map(y=>T(y)).join(', '),cname=x=>x.id==='vzor'?T(x.n):x.n;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const MILL={timemore:{n:'Timemore C2, C3, C3S',base:17,step:1,u:1},comandante:{n:'Comandante C40',base:24,step:2,u:1},other:{n:'Jiný mlýnek',base:20,step:1,u:0}};
+// Hotové mlýnky. base = běžné mletí na V60 (0 = spolehlivé číslo nemám, doplní ho člověk), step = o kolik se číslo změní při změně o jeden klik Timemore (83 µm),
+// c = nejmenší krok mlýnku, rg = rozsah pro filtr, q = 1 od výrobce, 2 odhad z průvodců, l = zdroj, t = číslo je v otáčkách. Id se nesmí měnit, je uložené v datech.
+const MILL={timemore:{n:'Timemore C2, C3, C3S, C3S PRO',m:'Timemore',base:17,step:1,u:1},
+c5pro:{n:'Timemore C5 PRO',m:'Timemore',base:12,step:1,u:0,c:1,rg:'10–14',q:1,l:'https://pullandpourcoffee.com/timemore-chestnut-c5-c5esp-manual-coffee-grinder-review/'},
+c5esp:{n:'Timemore C5 ESP PRO',m:'Timemore',base:1.7,step:0.1,u:0,c:0.1,rg:'1,5–2',q:1,l:'https://pullandpourcoffee.com/timemore-chestnut-c5-c5esp-manual-coffee-grinder-review/',t:1},
+s3:{n:'Timemore S3',m:'Timemore',base:6,step:0.5,u:0,c:0.1,rg:'5–8',q:1,l:'https://caferatio.com/grind-settings/timemore-s3/'},
+m01:{n:'Timemore x Millab M01',m:'Timemore',base:4,step:0.3,u:0,c:0.1,rg:'2,3–6,2',q:2,l:'https://honestcoffeeguide.com/pour-over-grind-size/'},
+nano3:{n:'Timemore Nano 3',m:'Timemore',base:0,step:0,u:1},
+c1:{n:'Timemore C1 Nutty',m:'Timemore',base:0,step:0,u:1},
+x25:{n:'Comandante X25 Trailmaster',m:'Comandante',base:24,step:2,u:1,c:1,rg:'16–34',q:2,l:'https://honestcoffeeguide.com/pour-over-grind-size/'},
+kk2:{n:'KINGrinder K2',m:'KINGrinder',base:86,step:5,u:1,c:1,rg:'80–100',q:1,l:'https://brewmark.io/grinders/kingrinder-k2'},
+kk6:{n:'KINGrinder K6',m:'KINGrinder',base:100,step:5,u:1,c:1,rg:'90–120',q:1,l:'https://brewmark.io/grinders/kingrinder-k6'},
+kk7:{n:'KINGrinder K7',m:'KINGrinder',base:92,step:5,u:1,c:1,rg:'80–105',q:2,l:'https://coffeechronicler.com/grind-size-chart/'},
+kp2:{n:'KINGrinder P2',m:'KINGrinder',base:52,step:2.5,u:1,c:1,rg:'45–60',q:1,l:'https://www.amazon.com/KINGrinder-Lightweight-Espresso-Consistency-Stainless/dp/B0CMPSFHV8'},
+kultra:{n:'1Zpresso K-Ultra',m:'1Zpresso',base:8,step:0.4,u:0,c:0.1,rg:'8–9',q:1,l:'https://caferatio.com/grind-settings/1zpresso-k-ultra/'},
+zp6:{n:'1Zpresso ZP6 S',m:'1Zpresso',base:4,step:0.4,u:0,c:0.1,rg:'3–4,5',q:2,l:'https://coffeechronicler.com/grind-size-chart/'},
+qair:{n:'1Zpresso Q Air',m:'1Zpresso',base:55,step:3,u:1,c:1,rg:'50–60',q:2,l:'https://coffeegeek.com/reviews/snapshot/1zpresso-q-air-grinder-review-compact-travel-grinder-with-big-performance/'},
+kinu:{n:'Kinu M47 Traveler, Phoenix',m:'Kinu',base:3.5,step:0.2,u:0,c:0.1,rg:'2,5–5,6',q:2,l:'https://honestcoffeeguide.com/pour-over-grind-size/',t:1},
+rebel:{n:'Kinu M47 Rebel',m:'Kinu',base:0,step:0,u:1},
+pietrob:{n:'Pietro B-Modal',m:'Pietro',base:6.5,step:0.5,u:0,c:0.1,rg:'3,2–10',q:2,l:'https://honestcoffeeguide.com/pour-over-grind-size/'},
+pietrom:{n:'Pietro M-Modal',m:'Pietro',base:6,step:0.5,u:0,c:0.1,rg:'2,4–9,3',q:2,l:'https://honestcoffeeguide.com/pour-over-grind-size/'},
+skertonn:{n:'Hario Skerton N',m:'Hario',base:11,step:1,u:1,c:1,rg:'10–12',q:1,l:'https://www.hario.co.uk/blogs/news/hand-grinding-with-the-hario-skerton-n'},
+hslim:{n:'Hario Mini Mill Slim Plus',m:'Hario',base:10,step:1,u:1,c:1,rg:'5–12',q:2,l:'https://honestcoffeeguide.com/pour-over-grind-size/'},
+skertonp:{n:'Hario Skerton PLUS',m:'Hario',base:0,step:0,u:1},
+hblack:{n:'Hario Mini Black Pro',m:'Hario',base:0,step:0,u:1},
+hout:{n:'Hario Outdoor V60 Metal',m:'Hario',base:0,step:0,u:1},
+hwal:{n:'Hario Walnut MCG-2-WN',m:'Hario',base:0,step:0,u:1},
+hcol:{n:'Hario Column CM-502C',m:'Hario',base:0,step:0,u:1},
+hstick:{n:'Hario Mobile Mill Stick',m:'Hario',base:0,step:0,u:1},
+aergrind:{n:'Knock Aergrind 2',m:'Další značky',base:2.3,step:0.1,u:0,c:0.1,rg:'1,8–2,3',q:2,l:'https://clicks.coffee/grind/knock-aergrind',t:1},
+aeropress:{n:'AeroPress Manual Grinder',m:'Další značky',base:0,step:0,u:1},
+bspace:{n:'Barista Space Hand Grinder',m:'Další značky',base:28,step:2,u:1,c:1,rg:'18–39',q:2,l:'https://honestcoffeeguide.com/pour-over-grind-size/'},
+arco:{n:'Goat Story Arco',m:'Další značky',base:95,step:6,u:1,c:1,rg:'69–154',q:2,l:'https://brewmark.io/grinders/goat-story-arco'},
+nutg:{n:'Nuttii Panacle Goose',m:'Další značky',base:0,step:0,u:1},
+nutg1:{n:'Nuttii Panacle G1S',m:'Další značky',base:0,step:0,u:1},
+oxo:{n:'OXO Brew Manual',m:'Další značky',base:0,step:0,u:0},
+varia:{n:'Varia Hand Grinder',m:'Další značky',base:32,step:2,u:1,c:1,rg:'24–41',q:2,l:'https://honestcoffeeguide.com/varia-hand-grinder-grind-settings/'},
+comandante:{n:'Comandante C40',m:'Comandante',base:24,step:2,u:1},other:{n:'Jiný mlýnek',base:20,step:1,u:0}};
+const millOpts=(L,end='')=>{const by={};for(const [id,x] of Object.entries(MILL))if(id!=='other')(by[x.m]=by[x.m]||[]).push({id,n:x.n});const o=x=>`<option value="${esc(x.id)}">${esc(T(x.n))}</option>`,G=(n,a)=>a.length?`<optgroup label="${esc(T(n))}">${a.map(o).join('')}</optgroup>`:'';
+  for(const k in by)by[k].sort((a,b)=>a.n.localeCompare(b.n,'cs',{numeric:true}));return G('Vlastní',L)+Object.keys(by).sort((a,b)=>(a==='Další značky')-(b==='Další značky')||a.localeCompare(b,'cs')).map(k=>G(k,by[k])).join('')+end};
+// Co o čísle vím: rozsah výrobce, odhad, nebo nic
+const millTip=(id,link)=>{const x=MILL[id];if(!x)return '';if(!x.base)return esc(T('K tomuhle mlýnku nemám ověřené číslo. Vezmi střed rozsahu pro filtr z návodu.'));if(!x.q)return '';
+  const rg=db.lang==='en'?x.rg.replace(/,/g,'.'):x.rg;return esc(T(x.q===1?'Výrobce doporučuje pro filtr {0}.':'Odhad, průvodci uvádějí {0}. Dolaď ho podle chuti.',rg)+(x.t?' '+T('Číslo jsou otáčky od nuly.'):''))+(link?` <a href="${x.l}" target="_blank" rel="noopener">${esc(T('Zdroj'))}</a>`:'')};
 const PAL=['#ff9a4a','#b99fe8','#bfd564','#f4868f','#f3b548','#8fcbe0','#dcae90','#f7d64a','#ffb3a0','#f59ac0','#d9b3f0','#9fb4f2','#7fd3c1','#93cf86','#d8cfc0','#c3a98f'];
 const CNAME=['oranžová','fialová','limetková','růžovočervená','medová','modrá','karamelová','žlutá','broskvová','růžová','světle fialová','modrofialová','tyrkysová','zelená','smetanová','kávová'];
 // Pravidla receptu. Teplota a čas vychází z pražení, ostatní je posouvá.
@@ -1226,13 +1279,13 @@ const mm=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60
 const deg=v=>v+' °C';
 const own=()=>Array.isArray(db.mills)?db.mills:db.mills=[];
 const millOf=id=>Object.hasOwn(MILL,id)?MILL[id]:own().find(x=>x.id===id);
-const mill=()=>millOf(db.mill.id)||MILL.other;
-const unit=()=>Math.min(1,Math.abs(mill().step));
+const mill=()=>{const x=millOf(db.mill.id)||MILL.other;return x.step?x:{...x,step:Math.max(1,Math.round(db.mill.base/17))}};
+const unit=()=>mill().c||Math.min(1,Math.abs(mill().step));
 const useMill=id=>{db.bases={...db.bases,[db.mill.id]:db.mill.base};db.mill={id,base:+db.bases[id]||millOf(id).base}};
 const num=n=>{const v=String(Math.round(n*100)/100);return db.lang==='en'?v:v.replace('.',',')};
 const kl=n=>mill().u?num(n)+(db.lang==='en'?(n===1?' click':' clicks'):n===1?' klik':n>1&&n<5?' kliky':' kliků'):T('mletí {0}',num(n));
 // Klikové mlýnky zaokrouhlí na celý klik
-const grind=off=>{const v=db.mill.base+off*mill().step;return Math.max(.1,mill().u&&Number.isInteger(db.mill.base)&&Number.isInteger(mill().step)?Math.round(v):Math.round(v*100)/100)};
+const grind=off=>{const c=mill().c,q=off*mill().step,v=db.mill.base+(c?Math.round(q/c+1e-6)*c:q);return Math.max(.1,mill().u&&Number.isInteger(db.mill.base)&&Number.isInteger(mill().step)?Math.round(v):Math.round(v*100)/100)};
 // Přidá hotové kávy, které tu ještě nebyly. Smazané se nevracejí samy.
 const load=all=>{for(const x of SEED)if(!db.list.some(y=>y.id===x.id)&&(all||!db.got.includes(x.id)))db.list.push({...x});db.got=[...new Set([...db.got,...SEED.map(x=>x.id)])]};
 const refresh=()=>{R=db.list.map(x=>build(x));Object.assign(DEMO,build(RAW));if(r)r=byId(r.id)};
@@ -1523,9 +1576,10 @@ function place(move){ // stránku posune jen jednou, při otevření okénka
 }
 function millForm(){
   const known=db.mill.id!=='other';
-  $('t-id').innerHTML=[...Object.entries(MILL).filter(([k])=>k!=='other').map(([id,x])=>({id,n:x.n})),...own(),{id:'new',n:T('Jiný mlýnek')}].map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join('');
-  $('t-id').value=known?db.mill.id:'new';$('t-base').value=known?db.mill.base:'';$('t-nl').hidden=known;$('t-err').textContent='';
+  $('t-id').innerHTML=millOpts(own(),`<option value="new">${esc(T('Jiný mlýnek'))}</option>`);
+  $('t-id').value=known?db.mill.id:'new';$('t-base').value=known?db.mill.base:'';$('t-nl').hidden=known;$('t-err').textContent='';tipMill();
 }
+function tipMill(){const id=$('t-id').value,x=millOf(id);$('t-hint').innerHTML=millTip(id);$('t-lab').textContent=T(x&&!x.u?'Číslo, na kterém na V60 běžně meleš':'Na kolika klicích na V60 běžně meleš')}
 function saveMill(){
   const id=$('t-id').value,base=parseFloat($('t-base').value);
   if(!(base>0&&base<=9999)){$('t-err').textContent=T('Doplň číslo. Když ho neznáš, vezmi střed rozsahu pro filtr z návodu.');place();return false}
@@ -1808,10 +1862,10 @@ $('del').onclick=async()=>{
 document.querySelectorAll('.home').forEach(b=>b.onclick=()=>{location.hash=view==='mled'?'mlynky':view==='edit'&&eid?eid:'kavy'});
 $('add').onclick=()=>{location.hash='pridat'};$('toset').onclick=()=>{ani($('toset').firstElementChild,[{transform:'none'},{transform:'rotate(120deg)'}],{duration:420});later(()=>{location.hash='nastaveni'})};
 $('tomill').onclick=()=>{spin($('tomill'));later(()=>{location.hash='mlynky'})};$('toedit').onclick=()=>{location.hash=isDemo()?'pridat':'upravit-'+r.id};
+let mwait=null; // vybraný mlýnek, který čeká na číslo
 function msett(){syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
-  const L=[...Object.entries(MILL).filter(([k])=>k!=='other'||db.mill.id==='other').map(([id,x])=>({id,n:x.n})),...own()];
-  $('m-id').innerHTML=L.map(x=>`<option value="${esc(x.id)}">${esc(T(x.n))}</option>`).join('');
-  $('m-id').value=db.mill.id;$('m-base').value=db.mill.base;
+  mwait=null;$('m-id').innerHTML=millOpts(own(),db.mill.id==='other'?`<option value="other">${esc(T('Jiný mlýnek'))}</option>`:'');
+  $('m-id').value=db.mill.id;$('m-base').value=db.mill.base;$('m-hint').innerHTML=millTip(db.mill.id,true);
   $('m-lab').textContent=T('Tvoje běžné nastavení na V60')+(mill().u?T(' (kliky)'):'');
   const miss=SEED.filter(x=>!db.list.some(y=>y.id===x.id)).length;$('pkb').hidden=!PACK;
   $('pkt').textContent=db.sub?T('Zapnuto. Nové hotové kávy se do seznamu přidají samy.'):T('Sada Origin, {0} káv s návrhem receptu. Pak se budou samy přidávat i další.',SEED.length);
@@ -1822,7 +1876,7 @@ function msett(){syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s po
 $('t-next').onclick=()=>{if(touring||step<0)return;if(TOUR[step].mill&&!saveMill())return;tourStep(step+1)};
 $('t-back').onclick=()=>{if(step>0)tourStep(step-1)};$('t-skip').onclick=tourEnd;
 $('t-lang').onclick=()=>{db.lang=db.lang==='en'?'cs':'en';save();language();refresh();show();tourStep(0)};
-$('t-id').onchange=()=>{const id=$('t-id').value,n=id==='new';$('t-nl').hidden=!n;$('t-base').value=n?'':id===db.mill.id?db.mill.base:+db.bases[id]||millOf(id).base;$('t-err').textContent='';place()};
+$('t-id').onchange=()=>{const id=$('t-id').value,n=id==='new';$('t-nl').hidden=!n;$('t-base').value=n?'':id===db.mill.id?db.mill.base:+db.bases[id]||millOf(id).base||'';$('t-err').textContent='';tipMill();place()};
 $('tour').addEventListener('keydown',e=>{
   if(e.key==='Escape')tourEnd();
   if(e.key==='Tab'){const L=[...$('tip').querySelectorAll('button,select,input')].filter(x=>x.offsetParent),a=document.activeElement;if(e.shiftKey?(a===L[0]||a===$('tip')):a===L[L.length-1]){e.preventDefault();(e.shiftKey?L[L.length-1]:L[0]).focus()}}
@@ -1834,7 +1888,9 @@ $('tagain').onclick=()=>{if(st==='run'){$('setmsg').textContent=T('Nejdřív dok
 $('pk').hidden=!PACK;
 $('pk').onclick=$('pk2').onclick=()=>{db.sub=true;load(true);save();refresh();msett();show();if(view==='list')scrollTo(0,0)};
 $('pk3').onclick=()=>{db.sub=false;save();msett()};
-$('m-id').onchange=()=>{useMill($('m-id').value);save();msett()};
+$('m-id').onchange=()=>{const id=$('m-id').value,x=millOf(id);
+  if(!(+db.bases[id]||x.base)&&id!==db.mill.id){mwait=id;$('m-base').value='';$('m-lab').textContent=T('Tvoje běžné nastavení na V60')+(x.u?T(' (kliky)'):'');$('m-hint').innerHTML=millTip(id)+' '+esc(T('Dokud číslo nedoplníš, platí {0}.',T(mill().n)));$('m-edit').hidden=true;$('m-base').focus();return}
+  useMill(id);save();msett()};
 $('m-add').onclick=()=>{location.hash='novy-mlynek'};$('m-edit').onclick=()=>{location.hash=db.mill.id};
 
 // Vlastní mlýnek
@@ -1905,7 +1961,7 @@ $('g-del').onclick=async()=>{
   if(db.mill.id===mid)useMill('timemore');
   db.mills=own().filter(x=>x.id!==mid);delete db.bases[mid];save();location.hash='mlynky';
 };
-$('m-base').oninput=()=>{const v=parseFloat($('m-base').value);if(v>0&&v<1e4){db.mill.base=v;save();$('mcur').lastElementChild.textContent=T('Na V60 {0}',kl(grind(0)))}};
+$('m-base').oninput=()=>{const v=parseFloat($('m-base').value);if(v>0&&v<1e4){if(mwait){useMill(mwait);mwait=null;$('mcur').firstElementChild.textContent=T(mill().n);$('m-hint').innerHTML=millTip(db.mill.id,true)}db.mill.base=v;save();$('mcur').lastElementChild.textContent=T('Na V60 {0}',kl(grind(0)))}};
 $('bk').onclick=async()=>{const t=JSON.stringify(db);$('bt').value=t;try{await navigator.clipboard.writeText(t);$('setmsg').textContent=T('Záloha je zkopírovaná.')}catch(e){$('bt').select();$('setmsg').textContent=T('Zkopíruj text z pole Záloha.')}};
 const okc=x=>x&&(/^kava-[a-z0-9]+$/.test(x.id)||SEED.some(y=>y.id===x.id))&&typeof x.n==='string'&&['w','d','t','e','off'].every(k=>Number.isFinite(x[k]))&&x.w>=100&&x.w<=1200&&(x.p in BASE)&&(!x.steps||okSteps(x.steps));
 function tidyData(v){
