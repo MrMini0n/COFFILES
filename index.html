@@ -948,8 +948,8 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Průměrná":"Average",
 "Docela dobrá":"Fairly good",
 "Dobrá":"Good",
-"Výborná":"Very good",
-"Skvělá":"Excellent",
+"Výborná":"Excellent",
+"Skvělá":"Great",
 "Nejlepší":"The best",
 "Klepni na šálek":"Tap a cup",
 "bez hodnocení":"not rated",
@@ -1224,7 +1224,7 @@ const el=()=>acc+(run?(Date.now()-t0)/1000:0);
 
 // Hodnocení 0 až 10, null = zatím bez hodnocení
 const rated=id=>{const v=db.rate[id];return Number.isInteger(v)&&v>=0&&v<=10?v:null};
-const WORD=['Nepitelná','Hodně špatná','Špatná','Slabá','Podprůměrná','Průměrná','Docela dobrá','Dobrá','Výborná','Skvělá','Nejlepší'];
+const WORD=['Nepitelná','Hodně špatná','Špatná','Slabá','Podprůměrná','Průměrná','Docela dobrá','Dobrá','Skvělá','Výborná','Nejlepší'];
 function headline(){ // záhlaví vypadá stejně jako karta v seznamu
   if(!r||!open)return;if(!tabs.length&&R.length)tabs=tools().map(x=>x.id);$('bar').style.setProperty('--t',Math.max(0,tabs.indexOf(r.id))%3);const g=cfg(r);
   $('name').textContent=cname(r);$('tend').textContent=mm(r.end);$('sub').innerHTML=about(r);
