@@ -1317,8 +1317,11 @@ function headline(){ // záhlaví vypadá stejně jako karta v seznamu
   $('tset').innerHTML=esc(deg(g.temp))+'<br>'+esc(kl(g.clk));$('tmini').innerHTML=mini(isDemo()?8:rated(r.id));
 }
 // Popis kávy jako na kartotéčním lístku: zpracování, linka a pod ní chutě
+// Chutě: první s velkým písmenem, ostatní s malým. Vlastní jména zůstanou
+const NAMES=['Earl Grey','Darjeeling','Assam','Granny Smith','Pink Lady','Coca-Cola'];
+const tastes=f=>{let t=String(f||'').trim().toLowerCase();for(const n of NAMES)t=t.replace(new RegExp('(^|[^\\p{L}])'+n.toLowerCase()+'(?!\\p{L})','gu'),'$1'+n);return t.replace(/\p{L}/u,c=>c.toUpperCase())};
 function about(x){
-  const p=pname(x),f=T(x.f)||'';
+  const p=pname(x),f=tastes(T(x.f))||'';
   return (p?`<span class="pr">${esc(p)}</span>`:'')+(f?`<span class="fl">${esc(f)}</span>`:'');
 }
 const mini=n=>n==null?'':`<span class="mini" role="img" aria-label="${T('Hodnocení {0} z 10',n)}">${Array.from({length:10},(_,i)=>`<svg${i<n?' class="on"':''}><use href="#cup"/></svg>`).join('')}<b>${n}/10</b></span>`;
