@@ -618,6 +618,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 /* zpracování a chutě */
 .ab{display:grid;gap:4px;min-width:0;line-height:1.2;padding-top:2px;align-content:start}
 .ab .pr{font:700 1.13em/1.1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.ab .pr{display:flex;flex-wrap:wrap;gap:1px 9px;align-items:baseline}.ab .pr i{font:500 .885em/1.25 Barlow,system-ui,sans-serif;text-transform:none;letter-spacing:0}
 .ab .pr+.fl{border-top:1.500px solid rgba(28,20,18,.32);padding-top:4px}
 .ab .fl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #cards button[data-id]:not(:last-child){max-height:205px}
@@ -1267,12 +1268,12 @@ let R=[];
 // Hotové kávy. Novou přidej na konec s novým id, stávající id neměň.
 const PACK=true;
 const SEED=[
- {id:'ethiopia-washed',n:'Ethiopia Suke Quto',p:'washed',f:'jasmín, černý čaj s citronem, sušená meruňka',col:'#f3b548',d:15,t:96,e:180,pc:3,off:0,bad:'Trpká',fix:94,r:'filtr',w:250,link:'https://coffeesource.eu/products/ethiopia-suke-quto-washed-kopie'},
- {id:'kenya',n:'Kenya Massai',p:'washed',f:'ostružina, černý rybíz, šípek',col:'#b99fe8',d:15.5,t:95,e:190,pc:4,off:0,bad:'Moc ostrá',fix:96,r:'filtr',w:250,link:'https://coffeesource.eu/products/kenya-massai'},
- {id:'rwanda',n:'Rwanda Cyato',p:'natural',f:'bílé hrozno, angrešt, anýz',col:'#bfd564',d:15,t:94,e:175,pc:3,off:0,bad:'Těžká, nečistá',fix:92,r:'filtr',w:250,link:'https://coffeesource.eu/products/rwanda-cyato'},
- {id:'ethiopia-natural',n:'Ethiopia Suke Quto',p:'natural',f:'mandarinka, jasmín, čokoláda',col:'#ff9a4a',d:15,t:92,e:175,pc:3,off:0,bad:'Málo ovocná',fix:94,r:'omni',w:250,link:'https://coffeesource.eu/products/ethiopia-suke-quto-natural-kopie'},
- {id:'colombia',n:'Colombia Planadas',p:'natural',f:'likér, tropické ovoce, višně',col:'#f4868f',d:15,t:91,e:170,pc:3,off:0,soft:1,bad:'Moc likérová',fix:89,r:'filtr',w:250,link:'https://coffeesource.eu/products/plachetnicova-colombia-tolima-planadas-natural'},
- {id:'el-salvador',n:'El Salvador Dorada',p:'anaerobic',f:'cider, fíky, máslové sušenky',col:'#dcae90',d:15,t:90,e:160,pc:3,off:1,bad:'Moc kvašená',fix:88,r:'filtr',w:250,link:'https://coffeesource.eu/products/el-salvador-dorada'}
+ {id:'ethiopia-washed',n:'Ethiopia Suke Quto',o:'Kurume, Welicho',p:'washed',f:'jasmín, černý čaj s citronem, sušená meruňka',col:'#f3b548',d:15,t:96,e:180,pc:3,off:0,bad:'Trpká',fix:94,r:'filtr',w:250,link:'https://coffeesource.eu/products/ethiopia-suke-quto-washed-kopie'},
+ {id:'kenya',n:'Kenya Massai',o:'SL 28, SL 34, Batian, Ruiru 11',p:'washed',f:'ostružina, černý rybíz, šípek',col:'#b99fe8',d:15.5,t:95,e:190,pc:4,off:0,bad:'Moc ostrá',fix:96,r:'filtr',w:250,link:'https://coffeesource.eu/products/kenya-massai'},
+ {id:'rwanda',n:'Rwanda Cyato',o:'Bourbon',p:'natural',f:'bílé hrozno, angrešt, anýz',col:'#bfd564',d:15,t:94,e:175,pc:3,off:0,bad:'Těžká, nečistá',fix:92,r:'filtr',w:250,link:'https://coffeesource.eu/products/rwanda-cyato'},
+ {id:'ethiopia-natural',n:'Ethiopia Suke Quto',o:'Kurume, Welicho',p:'natural',f:'mandarinka, jasmín, čokoláda',col:'#ff9a4a',d:15,t:92,e:175,pc:3,off:0,bad:'Málo ovocná',fix:94,r:'omni',w:250,link:'https://coffeesource.eu/products/ethiopia-suke-quto-natural-kopie'},
+ {id:'colombia',n:'Colombia Planadas',o:'Tabi, Castillo, Caturra',p:'natural',f:'likér, tropické ovoce, višně',col:'#f4868f',d:15,t:91,e:170,pc:3,off:0,soft:1,bad:'Moc likérová',fix:89,r:'filtr',w:250,link:'https://coffeesource.eu/products/plachetnicova-colombia-tolima-planadas-natural'},
+ {id:'el-salvador',n:'El Salvador Dorada',o:'Red Bourbon',p:'anaerobic',f:'cider, fíky, máslové sušenky',col:'#dcae90',d:15,t:90,e:160,pc:3,off:1,bad:'Moc kvašená',fix:88,r:'filtr',w:250,link:'https://coffeesource.eu/products/el-salvador-dorada'}
 ];
 const KEY='v60-moje';
 // Úložiště u účtu Claude (soukromé pro každého). Prohlížeč drží jen rychlou kopii
@@ -1302,7 +1303,8 @@ const kl=n=>mill().u?num(n)+(db.lang==='en'?(n===1?' click':' clicks'):n===1?' k
 const grind=off=>{const c=mill().c,q=off*mill().step,v=db.mill.base+(c?Math.round(q/c+1e-6)*c:q);return Math.max(.1,mill().u&&Number.isInteger(db.mill.base)&&Number.isInteger(mill().step)?Math.round(v):Math.round(v*100)/100)};
 // Přidá hotové kávy, které tu ještě nebyly. Smazané se nevracejí samy.
 const load=all=>{for(const x of SEED)if(!db.list.some(y=>y.id===x.id)&&(all||!db.got.includes(x.id)))db.list.push({...x});db.got=[...new Set([...db.got,...SEED.map(x=>x.id)])]};
-const refresh=()=>{R=db.list.map(x=>build(x));Object.assign(DEMO,build(RAW));if(r)r=byId(r.id)};
+// Hotové kávy uložené dřív, než u nich byla odrůda, ji dostanou dodatečně
+const refresh=()=>{for(const x of db.list)if(!x.o){const q=SEED.find(y=>y.id===x.id);if(q&&q.o)x.o=q.o}R=db.list.map(x=>build(x));Object.assign(DEMO,build(RAW));if(r)r=byId(r.id)};
 
 let r=null,st='prep',t0=0,acc=0,run=false,seen=-1,cur=null,ctx=null,lock=null,total=0;
 const cfg=x=>{const g={temp:x.temp,off:x.off,...db.set[x.id]};g.clk=grind(g.off);return g};
@@ -1320,9 +1322,11 @@ function headline(){ // záhlaví vypadá stejně jako karta v seznamu
 // Chutě: první s velkým písmenem, ostatní s malým. Vlastní jména zůstanou
 const NAMES=['Earl Grey','Darjeeling','Assam','Granny Smith','Pink Lady','Coca-Cola'];
 const tastes=f=>{let t=String(f||'').trim().toLowerCase();for(const n of NAMES)t=t.replace(new RegExp('(^|[^\\p{L}])'+n.toLowerCase()+'(?!\\p{L})','gu'),'$1'+n);return t.replace(/\p{L}/u,c=>c.toUpperCase())};
+// Odrůda z pole Země a odrůda, bez názvu země
+const variety=x=>String(x.o||'').split(',').map(y=>y.trim()).filter(Boolean).map(y=>{const v=(y.match(VAR)||[]).join(' ');if(v.length===y.length||!Object.values(LAND).some(q=>q.test(y)))return y;return v}).filter(Boolean).join(', ');
 function about(x){
-  const p=pname(x),f=tastes(T(x.f))||'';
-  return (p?`<span class="pr">${esc(p)}</span>`:'')+(f?`<span class="fl">${esc(f)}</span>`:'');
+  const p=pname(x),f=tastes(T(x.f))||'',v=variety(x);
+  return (p||v?`<span class="pr">${esc(p)}${v?`<i>${esc(v)}</i>`:''}</span>`:'')+(f?`<span class="fl">${esc(f)}</span>`:'');
 }
 const mini=n=>n==null?'':`<span class="mini" role="img" aria-label="${T('Hodnocení {0} z 10',n)}">${Array.from({length:10},(_,i)=>`<svg${i<n?' class="on"':''}><use href="#cup"/></svg>`).join('')}<b>${n}/10</b></span>`;
 function rateView(){
@@ -1364,7 +1368,7 @@ function rested(x){
   return a+(d<min?T('Ještě odpočívá, lepší bude od {0}. dne.',min):d>42?T('Přes 6 týdnů, aroma může slábnout.'):T('Odpočinutá je dost.'));
 }
 // Vzorová káva: ukáže se jen v prázdném seznamu, nikam se neukládá
-const RAW={id:'vzor',n:'Vzorová káva',p:'washed',f:'jasmín, broskev, med',col:'#8fcbe0',d:15,w:250,t:95,e:180,pc:3,off:0,r:'filtr'},DEMO=build(RAW);
+const RAW={id:'vzor',n:'Vzorová káva',o:'Bourbon',p:'washed',f:'jasmín, broskev, med',col:'#8fcbe0',d:15,w:250,t:95,e:180,pc:3,off:0,r:'filtr'},DEMO=build(RAW);
 const isDemo=()=>r===DEMO;
 const byId=id=>R.find(x=>x.id===id)||(id===DEMO.id&&!R.length?DEMO:null);
 const dropDemo=()=>{for(const k of ['set','log','rate','cnt','note'])delete db[k][DEMO.id]};
