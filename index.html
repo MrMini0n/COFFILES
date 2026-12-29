@@ -203,7 +203,7 @@ a{color:inherit}
     <button id="rs" class="line">Obnovit ze zálohy</button>
     <p id="setmsg" role="status"></p>
   </div></section>
-  <footer id="made"><svg aria-hidden="true"><use href="#mark"/></svg><p id="madet"></p></footer>
+  <footer id="made"><svg aria-hidden="true"><use href="#mark"/></svg><p id="madet"></p><p id="ver"></p></footer>
 </main>
 
 <main id="mills" class="page" hidden>
@@ -636,7 +636,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #cols{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important}#cols button{min-height:44px}
 @media(max-width:350px){.set b.big{font-size:15px!important}#cups>span{font-size:15px;line-height:1.15}#cups{gap:6px;padding-inline:8px}#cups button{width:40px;flex:none}#cups>div{gap:4px}}
 #sett:not([hidden]){display:flex;flex-direction:column;min-height:calc(100*var(--vh))}
-#made{margin-top:auto;padding:20px 18px 28px;display:grid;justify-items:center;gap:6px;text-align:center;font-size:15px}#made svg{width:48px;height:48px}#made p{margin:0}#made b{font-weight:700}
+#made{margin-top:auto;padding:20px 18px 28px;display:grid;justify-items:center;gap:6px;text-align:center;font-size:15px}#ver{font-size:14px;opacity:.75;margin:2px 0 0}#made svg{width:48px;height:48px}#made p{margin:0}#made b{font-weight:700}
 :is(#cards button[data-id],#bar){--ink:var(--on);--paper:#fff;color:var(--on)}
 #add{background:var(--page);color:var(--ink);border:0;box-shadow:0 -4px 14px rgba(28,20,18,.16)}#add:focus-visible{outline-color:var(--ink)}
 @media(min-width:600px) and (orientation:landscape){#add{border:2px solid var(--ink);box-shadow:none}}
@@ -1059,6 +1059,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "PDF je načtené":"PDF loaded",
 "Text je načtený":"Text loaded",
 "Claude údaje doplnil":"Claude filled in the details",
+"Verze {0}":"Version {0}",
 "Zkontrolovat údaje":"Check the details",
 "Vyplnit ručně":"Fill in by hand",
 "Údaje o kávě jsem nerozpoznal.":"I could not recognise any coffee details.",
@@ -1929,7 +1930,7 @@ $('add').onclick=()=>{location.hash='pridat'};$('toset').onclick=()=>{ani($('tos
 $('tomill').onclick=()=>{location.hash='mlynky'}; // klička se točí až na stránce Mlýnek, jinak by to byly dvě otočky
 $('toedit').onclick=()=>{location.hash=isDemo()?'pridat':'upravit-'+r.id};
 let mwait=null; // vybraný mlýnek, který čeká na číslo
-function msett(){syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
+function msett(){$('ver').textContent=T('Verze {0}','29. 12. 2026 11:54');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
   mwait=null;$('m-id').innerHTML=millOpts(own(),db.mill.id==='other'?`<option value="other">${esc(T('Jiný mlýnek'))}</option>`:'');
   $('m-id').value=db.mill.id;$('m-base').value=db.mill.base;$('m-hint').innerHTML=millTip(db.mill.id,true);
   $('m-lab').textContent=T('Tvoje běžné nastavení na V60')+(mill().u?T(' (kliky)'):'');
@@ -2232,7 +2233,16 @@ function install(){return new Promise(f=>{
 })}
 $('toinst').onclick=()=>install();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='127.0.0.1')navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Aktualizace: při otevření i návratu do aplikace se podívá po nové verzi a načte ji, jakmile tím nic nepřeruší
+let fresh=false;
+const idle=()=>st!=='run'&&!['edit','mled'].includes(view)&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+const renew=()=>{if(fresh&&idle()){fresh=false;location.reload()}};
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1')){
+  const sw=navigator.serviceWorker,had0=!!sw.controller;
+  sw.addEventListener('controllerchange',()=>{if(had0){fresh=true;renew()}});
+  sw.register('sw.js',{updateViaCache:'none'}).then(g=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden){g.update().catch(()=>{});renew()}})}).catch(()=>{});
+  addEventListener('hashchange',()=>setTimeout(renew,700));
+}
 const start0=async boot2=>{boot(boot2);syncText();await cloud();instBtn();if(phone&&!alone()&&!db.tour)await install();if(!db.tour&&view==='list')setTimeout(()=>{if(view==='list'&&step<0)tourStep(0)},calm()?0:550)};
 if(hot&&hot.ready)hot.ready(start0);else start0(hot&&hot.data);
 }
