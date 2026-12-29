@@ -86,7 +86,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 :is(#cards,#bar) .mini b{padding-left:8px;font-weight:600}
 .rate{display:grid;gap:8px;max-width:340px}
 .rate .top{display:flex;align-items:baseline;gap:10px;min-height:52px}
-.rate .val{font-size:52px}
+.rate .val{font-size:52px}.rate .val:empty{margin-right:-10px}.rate .val:empty::before{content:'\200b'}
 .rate .word{font-size:17px;font-weight:500}
 .rate .bars{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;align-items:center;min-height:48px}
 .rate .bars svg{width:100%;aspect-ratio:1;--fill:var(--paper);--steam:0}
@@ -99,7 +99,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 #add{background:var(--ink);color:var(--inv);min-height:66px;font-size:21px;padding-bottom:max(12px,env(safe-area-inset-bottom));padding-top:12px}
 #add:focus-visible{outline-color:var(--inv)}
 .page{min-height:100%;display:flex;flex-direction:column}
-.page header{display:flex;align-items:center;gap:6px;padding:8px 16px 8px 6px;background:var(--bar);color:#fff;min-height:60px}
+.page header{display:flex;align-items:center;gap:6px;padding:8px 6px;background:var(--bar);color:#fff;min-height:60px}
 .page header button{width:44px;display:grid;place-items:center}
 .page h1{font-size:26px}
 .page h2{font-size:26px}
@@ -109,6 +109,8 @@ label{display:grid;gap:4px;font-size:15px;font-weight:500}
 input,select,textarea{font:400 17px/1.3 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;padding:10px 12px;width:100%;min-height:48px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 textarea{min-height:88px;resize:vertical}
+/* iPhone dává poli s datem vlastní šířku a stránka pak jezdila do stran */
+label{min-width:0}input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .dark{background:var(--ink);color:var(--inv);padding:12px 18px;min-height:54px}
 .dark:disabled{opacity:.5}
@@ -120,7 +122,11 @@ textarea{min-height:88px;resize:vertical}
 #setmsg{font-weight:500}
 #say:empty,#setmsg:empty,#g-say:empty,#g-err:empty{display:none}
 summary{min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;cursor:pointer}
-input[type=file]{padding:8px}
+label:has(.file){position:relative}input[type=file]{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+.file{display:flex;align-items:center;gap:12px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);padding:6px;min-height:56px}
+.file b{flex:none;padding:10px 14px;border-radius:9px;background:var(--ink);color:var(--inv);font-weight:600;font-size:16px;line-height:1.25}
+.file i{min-width:0;font:400 16px/1.3 Barlow,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+label:has(input[type=file]:focus-visible) .file{outline:3px solid var(--ink);outline-offset:2px}
 a{color:inherit}
 </style>
 <main id="edit" class="page" hidden>
@@ -128,13 +134,13 @@ a{color:inherit}
   <section id="src"><div class="in">
     <p style="font-size:18px;font-weight:600">Stačí jedno z toho: PDF, nebo text.</p>
     <div class="opt"><h2>Nahrát PDF</h2>
-    <label>PDF stránky s kávou<input id="f-pdf" type="file" accept="application/pdf,.pdf"></label>
+    <label>PDF stránky s kávou<span class="file"><b>Vybrat soubor</b><i>Nic nevybráno</i></span><input id="f-pdf" type="file" accept="application/pdf,.pdf"></label>
     <details class="how"><summary>Jak PDF uložit</summary><h3>iPhone</h3><p>V Safari otevři stránku a klepni na Sdílet. Nahoře pod názvem stránky klepni na Volby, vyber PDF a potvrď Hotovo. Pak zvol Uložit do Souborů.</p><h3>Android</h3><p>V Chromu otevři stránku, klepni na tři tečky, Sdílet a Tisk. Jako tiskárnu vyber Uložit jako PDF a ulož.</p><h3>Počítač</h3><p>Otevři stránku a zmáčkni Ctrl+P, na Macu Cmd+P. Jako tiskárnu vyber Uložit jako PDF a ulož.</p></details></div>
     <div class="or">nebo</div>
     <div class="opt"><h2>Vložit text</h2>
     <label>Text ze stránky či etikety<textarea id="f-text" placeholder="Zkopíruj popis kávy"></textarea></label>
     <button id="fill" class="dark">Vyplnit z textu</button></div>
-    <label id="pl" hidden>Fotka etikety (přečte ji jen Claude)<input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <label id="pl" hidden>Fotka etikety (přečte ji jen Claude)<span class="file"><b>Vybrat soubor</b><i>Nic nevybráno</i></span><input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
     <button id="ai" class="line" hidden>Zpřesnit pomocí Claude</button>
     <div id="say" class="say" role="status"></div>
   </div></section>
@@ -174,6 +180,7 @@ a{color:inherit}
       <div id="s-more"><p id="s-al">Přidat krok</p><div id="s-add" role="group" aria-labelledby="s-al"></div><button id="s-off" class="link">Zpět na automatický plán</button></div></div>
     <p id="err" role="alert" style="font-weight:600"></p>
     <button id="keep" class="dark">Uložit kávu</button>
+    <button id="f-orig" class="line" hidden>Vrátit kávu do původního nastavení</button>
     <button id="del" class="line" hidden>Smazat kávu</button>
   </div></section>
 </main>
@@ -217,7 +224,7 @@ a{color:inherit}
   <section style="background:var(--sky)"><div class="in">
     <p style="font-size:18px;font-weight:600">Vyber si jeden způsob, stačí PDF, nebo text. Můžeš je i přeskočit a údaje zadat ručně níž.</p>
     <div class="opt"><h2>Nahrát PDF</h2>
-    <label>Návod nebo stránka mlýnku v PDF<input id="g-pdf" type="file" accept="application/pdf,.pdf"></label>
+    <label>Návod nebo stránka mlýnku v PDF<span class="file"><b>Vybrat soubor</b><i>Nic nevybráno</i></span><input id="g-pdf" type="file" accept="application/pdf,.pdf"></label>
     <details class="how"><summary>Jak PDF uložit</summary><h3>iPhone</h3><p>V Safari otevři stránku a klepni na Sdílet. Nahoře pod názvem stránky klepni na Volby, vyber PDF a potvrď Hotovo. Pak zvol Uložit do Souborů.</p><h3>Android</h3><p>V Chromu otevři stránku, klepni na tři tečky, Sdílet a Tisk. Jako tiskárnu vyber Uložit jako PDF a ulož.</p><h3>Počítač</h3><p>Otevři stránku a zmáčkni Ctrl+P, na Macu Cmd+P. Jako tiskárnu vyber Uložit jako PDF a ulož.</p></details></div>
     <div class="or">nebo</div>
     <div class="opt"><h2>Vložit text</h2>
@@ -294,7 +301,7 @@ a{color:inherit}
           <div><span>Teplota</span><b class="num" id="temp"></b><div class="step"><button data-s="temp" data-d="-1" aria-label="Snížit teplotu">−</button><button data-s="temp" data-d="1" aria-label="Zvýšit teplotu">+</button></div></div>
           <div><span id="ml">Mletí</span><b class="num" id="clk"></b><div class="step"><button data-s="clk" data-d="-1" aria-label="Snížit nastavení mletí">−</button><button data-s="clk" data-d="1" aria-label="Zvýšit nastavení mletí">+</button></div></div>
         </div>
-        <button id="orig" class="link">Vrátit původní nastavení</button>
+        <button id="orig" class="link">Vrátit kávu do původního nastavení</button>
         <p id="big"></p>
         <p id="rest"></p>
         <p id="last"></p>
@@ -416,7 +423,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #orig{justify-self:center}
 .card{background:var(--paper);padding:16px 18px}
 #prep ol{display:inline-grid;text-align:left;gap:6px}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
+.links{align-items:baseline;display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 .plan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .plan button{border:2px solid var(--ink);background:var(--paper);padding:8px 2px;font-weight:500;font-size:15px;line-height:1.15;min-height:58px;color:var(--ink)}
 .plan button:disabled{cursor:default}
@@ -606,6 +613,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 .cp{opacity:0;transform:translateY(-14px) scale(.3);transform-origin:10px 22px;transition:transform .42s cubic-bezier(.3,1.5,.5,1),opacity .2s}.cp.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){#a-lvl,.cp{transition:none}}
 .how h3{font-size:20px;line-height:1.1;margin:16px 0 0}.how summary+h3{margin-top:12px}.how h3+p{margin:4px 0 0}
+[data-theme=dark] .page header{background:var(--page)}
 /* hlášení po nahrání PDF nebo textu a označení vyplněných polí */
 .say{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px;padding:14px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:16px;line-height:1.35}
 .say>svg{width:28px;height:28px;grid-row:1/9}.say>*{grid-column:2}.say>svg{grid-column:1}.say b{font-size:18px;line-height:28px}.say p{margin:0}.say .dark{margin-top:10px;justify-self:start;min-height:46px}
@@ -887,7 +895,11 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Zvýšit teplotu":"Raise the temperature",
 "Snížit nastavení mletí":"Lower the grind setting",
 "Zvýšit nastavení mletí":"Raise the grind setting",
-"Vrátit původní nastavení":"Restore original settings",
+"Vrátit kávu do původního nastavení":"Reset coffee to its original settings",
+"Vrátit do původního nastavení?":"Reset to the original settings?",
+"Káva {0} se vrátí do podoby, v jaké byla přidaná: údaje, recept i kroky. Tvoje změny se smažou a nepůjdou vrátit. Hodnocení, poznámky a historie zůstanou.":"{0} goes back to the way it was added: details, recipe and steps. Your changes are deleted and cannot be brought back. The rating, notes and history stay.",
+"Vybrat soubor":"Choose file",
+"Nic nevybráno":"Nothing chosen",
 "Plán lití":"Pour plan",
 "Než začneš":"Before you start",
 "Spař filtr a vodu vylij.":"Rinse the filter and discard the water.",
@@ -1332,7 +1344,7 @@ const mini=n=>n==null?'':`<span class="mini" role="img" aria-label="${T('Hodnoce
 function rateView(){
   const v=r?rated(r.id):null;
   document.querySelectorAll('.rate').forEach(b=>{
-    b.querySelector('.val').textContent=v==null?'–':v;b.querySelector('.word').textContent=v==null?T('Klepni na šálek'):T(WORD[v]);
+    b.querySelector('.val').textContent=v==null?'':v;b.querySelector('.word').textContent=v==null?T('Klepni na šálek'):T(WORD[v]);
     b.querySelectorAll('.bars svg').forEach((c,i)=>c.classList.toggle('on',v!=null&&i<v));
     const n=b.querySelector('input');n.value=v==null?0:v;n.setAttribute('aria-valuetext',v==null?T('bez hodnocení'):T('{0} z 10, {1}',v,T(WORD[v])));
     b.querySelector('[data-v=""]').hidden=v==null;
@@ -1732,16 +1744,18 @@ function stepsOn(){
   const p=fv('p'),w=Math.min(MAXW,Math.max(100,Math.round(fn('w'))||250)),old=db.list.find(x=>x.id===eid),soft=!!((old&&old.soft)||(BASE[p]||BASE[''])[5]||fv('s')==='liberica');
   steps=line({w,pc:+fv('c'),e:secs(fv('e'))||180},!soft,'').map(q=>({y:q.y,n:'',i:'',s:q.d,g:q.to-q.from}));picked=-1;stepView();
 }
+const fileName=e=>{e.previousElementSibling.querySelector('i').textContent=e.files[0]?e.files[0].name:T('Nic nevybráno')};
+document.querySelectorAll('input[type=file]').forEach(e=>e.addEventListener('change',()=>fileName(e)));
 function form(q){
   eid=q&&q.id;steps=null;hand={};ctl&&ctl.abort();ctl=null;
   for(const k of ['o','s','k','a','rd','link','text','n','p','f'])$('f-'+k).value='';
-  $('f-r').value='filtr';$('f-w').value=250;$('f-photo').value='';$('f-pdf').value='';doc='';tell('say','');unmark($('edit'));$('err').textContent='';
+  $('f-r').value='filtr';$('f-w').value=250;$('f-photo').value='';$('f-pdf').value='';fileName($('f-photo'));fileName($('f-pdf'));doc='';tell('say','');unmark($('edit'));$('err').textContent='';
   $('ai').textContent=T('Zpřesnit pomocí Claude');
   if(q){const g=cfg(q);q=build(db.list.find(x=>x.id===q.id),true);const v={o:q.o||'',s:q.s||'',k:q.k?'1':'',a:q.a||'',rd:q.rd||'',link:q.link||'',n:q.n,p:q.p,r:q.r,f:T(q.f),w:q.w,d:q.d,t:g.temp,e:mm(q.e),c:q.pc,g:g.clk};for(const k in v)$('f-'+k).value=v[k];hand={d:1,t:1,e:1,c:1,g:1};if(q.steps)steps=scaled(q).map(z=>({...z}))}
   auto();stepView();
   $('f-col').value=q?q.c:freeCol();colors();
-  $('et').textContent=q?T('Upravit kávu'):T('Přidat kávu');$('del').hidden=!q;$('del').textContent=T('Smazat kávu');
-  $('gl').textContent=mill().u?T('Mletí ({0}, kliky)',T(mill().n)):T('Mletí (nastavení)');
+  $('et').textContent=q?T('Upravit kávu'):T('Přidat kávu');$('del').hidden=$('f-orig').hidden=!q;$('del').textContent=T('Smazat kávu');
+  $('gl').textContent=mill().u?T('Mletí (kliky)'):T('Mletí (nastavení)');
 }
 // Pořadí je důležité: konkrétnější výraz musí být před obecným
 const TAIL='(?:[ -]*(?:natural|naturál\\p{L}*|washed|promyt\\p{L}*|honey))?';
@@ -1934,7 +1948,7 @@ const G=['text','n','u','dir','base','um','step'],gv=k=>$('g-'+k).value.trim(),g
 const fl=v=>parseFloat(String(v).replace(',','.'));
 function mform(q){
   mid=q&&q.id;mdoc='';mhand=q?1:0;mturn++;mctl&&mctl.abort();mctl=null;
-  for(const k of [...G,'pdf'])$('g-'+k).value='';
+  for(const k of [...G,'pdf'])$('g-'+k).value='';fileName($('g-pdf'));
   $('g-u').value=$('g-dir').value='1';$('g-step').value=1;tell('g-say','');unmark($('mled'));$('g-err').textContent='';$('g-ai').textContent=T('Zpřesnit pomocí Claude');
   if(q){$('g-n').value=q.n;$('g-u').value=q.u?'1':'0';$('g-base').value=db.mill.id===q.id?db.mill.base:db.bases[q.id]||q.base;$('g-um').value=q.um||'';$('g-step').value=Math.abs(q.step);$('g-dir').value=q.step<0?'-1':'1'}
   $('mt').textContent=q?T('Upravit mlýnek'):T('Přidat mlýnek');$('g-del').hidden=!q;$('g-del').textContent=T('Smazat mlýnek');
@@ -2084,10 +2098,13 @@ $('prep').onclick=e=>{
   }else if(k==='temp')g.temp=Math.min(99,Math.max(80,temp+d));
   else g.off=Math.round((off+d*unit()/mill().step)*1e4)/1e4;
   db.set[r.id]=g;save();refresh();show();pop(both?['dose','wat','planh','plan2']:[k],d)};
-$('orig').onclick=async()=>{const id=r.id;
-  if(!await ask(T('Vrátit původní nastavení?'),T('Tvoje změny kávy {0} se smažou a nepůjdou vrátit. Hodnocení, poznámky a historie zůstanou.',r.n),T('Vrátit')))return;
-  const o=first(id),i=db.list.findIndex(x=>x.id===id);if(o&&i>=0)db.list[i]={...o};
-  {const m=(db.set[id]||{}).m;if(m)db.set[id]={m};else delete db.set[id]}delete db.orig[id];save();refresh();show()};
+// Vrácení do podoby, ve které káva do aplikace přišla. Volá se z přípravy i z úprav
+const giveBack=async id=>{const x=db.list.find(y=>y.id===id);
+  if(!x||!await ask(T('Vrátit do původního nastavení?'),T('Káva {0} se vrátí do podoby, v jaké byla přidaná: údaje, recept i kroky. Tvoje změny se smažou a nepůjdou vrátit. Hodnocení, poznámky a historie zůstanou.',cname(x)),T('Vrátit')))return false;
+  const o=first(id),i=db.list.findIndex(y=>y.id===id);if(o&&i>=0)db.list[i]={...o};
+  {const m=(db.set[id]||{}).m;if(m)db.set[id]={m};else delete db.set[id]}delete db.orig[id];save();refresh();return true};
+$('orig').onclick=async()=>{if(await giveBack(r.id))show()};
+$('f-orig').onclick=async()=>{const id=eid;if(!await giveBack(id))return;if(r&&r.id===id){run=false;acc=0;seen=-1;st='prep';sleep()}location.hash=id};
 $('marks').onclick=e=>{const b=e.target.closest('button');if(!b||st!=='run')return;acc=r.ch[b.dataset.i].a;t0=Date.now();seen=acc-1;tick()};
 $('taste').onclick=e=>{const b=e.target.closest('button');if(b)advise(b.dataset.k)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run){awake();tick()}});
