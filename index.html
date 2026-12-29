@@ -1896,7 +1896,8 @@ $('del').onclick=async()=>{
 };
 document.querySelectorAll('.home').forEach(b=>b.onclick=()=>{location.hash=view==='mled'?'mlynky':view==='edit'&&eid?eid:'kavy'});
 $('add').onclick=()=>{location.hash='pridat'};$('toset').onclick=()=>{ani($('toset').firstElementChild,[{transform:'none'},{transform:'rotate(120deg)'}],{duration:420});later(()=>{location.hash='nastaveni'})};
-$('tomill').onclick=()=>{spin($('tomill'));later(()=>{location.hash='mlynky'})};$('toedit').onclick=()=>{location.hash=isDemo()?'pridat':'upravit-'+r.id};
+$('tomill').onclick=()=>{location.hash='mlynky'}; // klička se točí až na stránce Mlýnek, jinak by to byly dvě otočky
+$('toedit').onclick=()=>{location.hash=isDemo()?'pridat':'upravit-'+r.id};
 let mwait=null; // vybraný mlýnek, který čeká na číslo
 function msett(){syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
   mwait=null;$('m-id').innerHTML=millOpts(own(),db.mill.id==='other'?`<option value="other">${esc(T('Jiný mlýnek'))}</option>`:'');
