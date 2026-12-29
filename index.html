@@ -672,7 +672,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Dál už to měnit nejde, jsi na kraji rozsahu. Zkus jiné množství kávy.":"It cannot go any further, you are at the end of the range. Try a different amount of coffee.",
 "Každá káva má svoji kartu. Klepnutím ji otevřeš, pojď se podívat dovnitř.": "Every coffee has its own card. Tap it to open it, let us look inside.",
 "Kolik kávy chceš": "How much coffee you want",
-"Zvol počet šálků nebo změň gramy kávy či vody, zbytek se přepočítá. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.": "Pick the number of cups or change the grams of coffee or water, the rest adjusts. You can also set the temperature and grind, and return to the original settings any time.",
+"Zvol počet šálků nebo změň vodu a káva se přepočítá sama. Když máš rád silnější nebo slabší, změň jen gramy kávy, voda zůstane. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.": "Pick the number of cups or change the water and the coffee adjusts by itself. If you like it stronger or weaker, change only the grams of coffee, the water stays. You can also set the temperature and grind, and return to the original settings any time.",
 "Poskládej si vlastní kroky": "Build your own steps",
 "U svých káv tu najdeš Upravit kroky. Přidáš bloom, lití, čekání, zakroužení, zamíchání nebo vlastní krok. Každému dáš název, délku, pořadí i ikonku nebo emoji.": "Your own coffees have Edit steps here. Add a bloom, pour, wait, swirl, stir or custom step, each with its own name, length, order and icon or emoji.",
 "Start a Hotovo": "Start and Done",
@@ -1232,13 +1232,15 @@ function pours(w,c){
   const S=c==4?[[0,15,50],[45,18,120],[75,18,190],[105,15,250]]:[[0,15,50],[45,25,150],[80,25,250]];
   return S.map((s,i)=>[Math.round(s[0]*k),Math.round(s[1]*k),i===S.length-1?w:g(s[2])]);
 }
-// Dávka: k = úprava jednoho šálku, m = počet šálků. Poměr kávy a vody zůstává.
+// Dávka: k = úprava vody jednoho šálku, m = počet šálků, káva se přepočítá s nimi.
+// v = síla: kolikrát víc kávy než v receptu na stejnou vodu. Mění ji jen tlačítka u kávy, voda zůstává.
 // Delší čas u větší dávky je odhad podle zdrojů: asi o 45 s na každých dalších 250 g
 const stretch=w=>1+Math.max(0,w-250)/1000,MAXW=1200;
 const ratio=x=>{const q=db.set[x.id]||{};return q.k||(q.d?q.d/x.d:1)};
+const force=x=>{const v=(db.set[x.id]||{}).v;return v>0&&v<9?v:1};
 function sized(x,one){
-  const kk=ratio(x),m=one?1:(db.set[x.id]||{}).m||1,f=kk*m,o={...x,d0:x.d,w0:x.w,kk,m,tf:1};if(f===1)return o;
-  const w=Math.min(MAXW,Math.max(100,near(x.w*f,5))),tf=stretch(w)/stretch(x.w);return {...o,d:Math.round(x.d*w/x.w*2)/2,w,tf,e:near(x.e*tf,5)};
+  const kk=ratio(x),m=one?1:(db.set[x.id]||{}).m||1,f=kk*m,v=force(x),o={...x,d0:x.d,w0:x.w,kk,m,v,tf:1};if(f===1)return v===1?o:{...o,d:Math.round(x.d*v*2)/2};
+  const w=Math.min(MAXW,Math.max(100,near(x.w*f,5))),tf=stretch(w)/stretch(x.w);return {...o,d:Math.round(x.d*v*w/x.w*2)/2,w,tf,e:near(x.e*tf,5)};
 }
 // Druhy kroků: název, ikonka, voda (g) a trvání (s) pro nový krok
 const KIND={bloom:['Bloom','bloom',50,15],pour:['Lití','pour',100,25],wait:['Čekání','wait',0,30],swirl:['Zakroužení','swirl',0,8],stir:['Zamíchání','stir',0,10],drain:['Dokapání','drain',0,60],own:['Vlastní krok','star',0,15]};
@@ -1458,7 +1460,7 @@ function show(){
     $('dose').textContent=num(r.d)+' g';$('wat').textContent=r.w+' g';$('wat').classList.toggle('big',r.w>999);$('cups').querySelectorAll('button').forEach(b=>{const m=+b.dataset.m;b.setAttribute('aria-pressed',m===r.m);b.disabled=near(r.w0*r.kk*m,5)>MAXW});
     $('big').textContent=r.w<=300?'':T('Větší dávka teče pomaleji, zkus mlít o něco hruběji.')+(r.w>720?' '+T('Hario doporučuje nejvýš 720 g i pro největší V60 (03), radši to uvař nadvakrát.'):r.w>480?' '+T('Na víc než 480 g vody doporučuje Hario velikost 03.'):'');$('tosteps').hidden=isDemo();brewArt();
     $('temp').textContent=deg(g.temp);$('clk').textContent=num(g.clk);$('ml').textContent=mill().u?T('Mletí (kliky)'):T('Mletí');$('page').hidden=!/^https:\/\//.test(r.link||'');$('page').href=/^https:\/\//.test(r.link||'')?r.link:'#';
-    $('orig').hidden=g.temp===r.temp&&g.off===r.off&&Math.abs(r.kk-1)<.001&&!edited(r);$('planh').textContent=T(r.steps?'Postup, {0} g vody':'Plán lití, {0} g vody',r.w);
+    $('orig').hidden=g.temp===r.temp&&g.off===r.off&&Math.abs(r.kk-1)<.001&&r.v===1&&!edited(r);$('planh').textContent=T(r.steps?'Postup, {0} g vody':'Plán lití, {0} g vody',r.w);
     $('last').textContent=l?T('Naposledy {0}',mm(l.t))+(l.k?', '+T(l.k).toLowerCase():'')+'.':'';
     $('rest').textContent=isDemo()?T('Tohle je jen vzor na vyzkoušení. Zmizí, jakmile si přidáš první kávu.'):rested(r);$('toedit').textContent=isDemo()?T('Přidat vlastní kávu'):T('Upravit kávu');$('water').style.height='0';plan();
   }
@@ -1575,7 +1577,7 @@ const TOUR=[
  {at:()=>$('tomill'),h:'Nejdřív tvůj mlýnek',p:'Podle něj se počítá mletí u každé kávy. Později ho změníš pod touhle ikonou.',mill:true},
  {at:()=>$('add'),h:'Přidej kávu',p:'Nahraj PDF stránky, kde sis kávu koupil, nebo vlož její popis. Aplikace z něj navrhne recept, který si můžeš upravit.'},
  {at:()=>tourCard(),h:'Vytáhni si kartu',p:'Každá káva má svoji kartu. Klepnutím ji otevřeš, pojď se podívat dovnitř.'},
- {card:true,at:()=>[$('cups'),$('prep').querySelector('.set')],h:'Kolik kávy chceš',p:'Zvol počet šálků nebo změň gramy kávy či vody, zbytek se přepočítá. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.'},
+ {card:true,at:()=>[$('cups'),$('prep').querySelector('.set')],h:'Kolik kávy chceš',p:'Zvol počet šálků nebo změň vodu a káva se přepočítá sama. Když máš rád silnější nebo slabší, změň jen gramy kávy, voda zůstane. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.'},
  {card:true,at:()=>[$('planh'),$('plan2'),$('tosteps')],h:'Poskládej si vlastní kroky',p:'U svých káv tu najdeš Upravit kroky. Přidáš bloom, lití, čekání, zakroužení, zamíchání nebo vlastní krok. Každému dáš název, délku, pořadí i ikonku nebo emoji.'},
  {card:true,at:()=>$('go'),h:'Start a Hotovo',p:'Po Startu máš 3 sekundy na přípravu, pak tě stopky povedou krok za krokem. Až voda proteče, zmáčkni Hotovo. Uloží se čas a dostaneš radu na příště.'},
  {card:true,at:()=>[$('prep').querySelector('.rate'),$('note-1').closest('.note')],h:'Hodnocení a poznámky',p:'Ohodnoť kávu od 0 do 10 a napiš si, co příště zkusit jinak. Podle hodnocení pak můžeš kávy řadit.'},
@@ -1932,7 +1934,7 @@ $('add').onclick=()=>{location.hash='pridat'};$('toset').onclick=()=>{ani($('tos
 $('tomill').onclick=()=>{location.hash='mlynky'}; // klička se točí až na stránce Mlýnek, jinak by to byly dvě otočky
 $('toedit').onclick=()=>{location.hash=isDemo()?'pridat':'upravit-'+r.id};
 let mwait=null; // vybraný mlýnek, který čeká na číslo
-function msett(){$('ver').textContent=T('Verze {0}','1.5.3');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
+function msett(){$('ver').textContent=T('Verze {0}','1.5.4');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
   mwait=null;$('m-id').innerHTML=millOpts(own(),db.mill.id==='other'?`<option value="other">${esc(T('Jiný mlýnek'))}</option>`:'');
   $('m-id').value=db.mill.id;$('m-base').value=db.mill.base;$('m-hint').innerHTML=millTip(db.mill.id,true);
   $('m-lab').textContent=T('Tvoje běžné nastavení na V60')+(mill().u?T(' (kliky)'):'');
@@ -2110,9 +2112,12 @@ $('go').onclick=start;$('rst').onclick=async()=>{if(el()<0){reset();return}if(aw
 $('prep').onclick=e=>{
   const c=e.target.closest('[data-m]'),pop=(ids,d)=>{for(const id of ids)ani($(id),[{opacity:.15,transform:`translateY(${d>0?14:-14}px)`},{opacity:1,transform:'none'}],{duration:200})};
   if(c){const g={...db.set[r.id]},m=+c.dataset.m,d=m-r.m;if(m>1)g.m=m;else delete g.m;db.set[r.id]=g;save();refresh();show();pop(['dose','wat','planh','plan2'],d);return}
-  const b=e.target.closest('[data-d]');if(!b)return;const {temp,off}=cfg(r),g={...db.set[r.id],temp,off},d=+b.dataset.d,k=b.dataset.s,both=k==='dose'||k==='wat';
-  if(both){
-    let q=k==='dose'?Math.min(72,Math.max(8,Math.round((r.d+d*.5)*2)/2))/(r.d0*r.m):Math.min(MAXW,Math.max(100,near(r.w+d*10,10)))/(r.w0*r.m);
+  const b=e.target.closest('[data-d]');if(!b)return;const {temp,off}=cfg(r),g={...db.set[r.id],temp,off},d=+b.dataset.d,k=b.dataset.s,both=k==='wat';
+  if(k==='dose'){ // meze 1:22 až 1:10, recept mimo ně jde měnit jen směrem k nim
+    const c=r.d0*r.w/r.w0,q=Math.min(Math.max(r.d,Math.floor(r.w/5)/2),Math.max(Math.min(r.d,Math.ceil(r.w/11)/2),r.d+d*.5));
+    if(q===Math.round(c*2)/2)delete g.v;else g.v=q/c;
+  }else if(both){
+    let q=Math.min(MAXW,Math.max(100,near(r.w+d*10,10)))/(r.w0*r.m);
     q=Math.min(MAXW/(r.w0*r.m),Math.max(100/(r.w0*r.m),q));delete g.d;if(Math.abs(q-1)<.001)delete g.k;else g.k=q;
   }else if(k==='temp')g.temp=Math.min(99,Math.max(80,temp+d));
   else g.off=Math.round((off+d*unit()/mill().step)*1e4)/1e4;
