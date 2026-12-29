@@ -301,6 +301,7 @@ a{color:inherit}
           <div><span>Teplota</span><b class="num" id="temp"></b><div class="step"><button data-s="temp" data-d="-1" aria-label="Snížit teplotu">−</button><button data-s="temp" data-d="1" aria-label="Zvýšit teplotu">+</button></div></div>
           <div><span id="ml">Mletí</span><b class="num" id="clk"></b><div class="step"><button data-s="clk" data-d="-1" aria-label="Snížit nastavení mletí">−</button><button data-s="clk" data-d="1" aria-label="Zvýšit nastavení mletí">+</button></div></div>
         </div>
+        <p id="pomer"></p>
         <button id="orig" class="link">Vrátit kávu do původního nastavení</button>
         <p id="big"></p>
         <p id="rest"></p>
@@ -513,6 +514,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 /* šálky, dávka a kroky */
 #cups{background:var(--paper);border-radius:var(--r);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:500}
 #cups>div{display:flex;gap:6px}#cups button{width:48px;border:2px solid var(--ink);background:var(--paper);font:700 24px/1 'Barlow Condensed','Arial Narrow',sans-serif;padding:0;transition:background .2s,color .2s}
+#pomer{text-align:center;margin:0;font-size:16px}#pomer b{font-size:20px;margin-left:4px;white-space:nowrap}
 #cups button[aria-pressed=true]{background:var(--ink);color:var(--inv)}#cups button:disabled{opacity:.35}
 .set{grid-template-columns:repeat(2,minmax(0,1fr))}
 .set>div{grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px 0;padding:8px}
@@ -1045,6 +1047,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Sedí":"Just right",
 "Kyselá, vodová":"Sour, watery",
 "Sem vlož zkopírovanou zálohu":"Paste your copied backup here",
+"Poměr kávy a vody":"Coffee to water ratio",
 "Moc slabá":"Too weak",
 "Moc silná":"Too strong",
 "Moc kyselá":"Too sour",
@@ -1468,7 +1471,7 @@ function show(){
     const g=cfg(r),l=(db.log[r.id]||[])[0];
     $('dose').textContent=num(r.d)+' g';$('wat').textContent=r.w+' g';$('wat').classList.toggle('big',r.w>999);$('cups').querySelectorAll('button').forEach(b=>{const m=+b.dataset.m;b.setAttribute('aria-pressed',m===r.m);b.disabled=near(r.w0*r.kk*m,5)>MAXW});
     $('big').textContent=r.w<=300?'':T('Větší dávka teče pomaleji, zkus mlít o něco hruběji.')+(r.w>720?' '+T('Hario doporučuje nejvýš 720 g i pro největší V60 (03), radši to uvař nadvakrát.'):r.w>480?' '+T('Na víc než 480 g vody doporučuje Hario velikost 03.'):'');$('tosteps').hidden=isDemo();brewArt();
-    $('temp').textContent=deg(g.temp);$('clk').textContent=num(g.clk);$('ml').textContent=mill().u?T('Mletí (kliky)'):T('Mletí');$('page').hidden=!/^https:\/\//.test(r.link||'');$('page').href=/^https:\/\//.test(r.link||'')?r.link:'#';
+    $('pomer').innerHTML=esc(T('Poměr kávy a vody'))+' <b class="num">1 : '+num(Math.round(r.w/r.d*10)/10)+'</b>';$('temp').textContent=deg(g.temp);$('clk').textContent=num(g.clk);$('ml').textContent=mill().u?T('Mletí (kliky)'):T('Mletí');$('page').hidden=!/^https:\/\//.test(r.link||'');$('page').href=/^https:\/\//.test(r.link||'')?r.link:'#';
     $('orig').hidden=g.temp===r.temp&&g.off===r.off&&Math.abs(r.kk-1)<.001&&r.v===1&&!edited(r);$('planh').textContent=T(r.steps?'Postup, {0} g vody':'Plán lití, {0} g vody',r.w);
     $('last').textContent=l?T('Naposledy {0}',mm(l.t))+(l.k?', '+T(l.k).toLowerCase():'')+'.':'';
     $('rest').textContent=isDemo()?T('Tohle je jen vzor na vyzkoušení. Zmizí, jakmile si přidáš první kávu.'):rested(r);$('toedit').textContent=isDemo()?T('Přidat vlastní kávu'):T('Upravit kávu');$('water').style.height='0';plan();
@@ -1947,7 +1950,7 @@ $('add').onclick=()=>{location.hash='pridat'};$('toset').onclick=()=>{ani($('tos
 $('tomill').onclick=()=>{location.hash='mlynky'}; // klička se točí až na stránce Mlýnek, jinak by to byly dvě otočky
 $('toedit').onclick=()=>{location.hash=isDemo()?'pridat':'upravit-'+r.id};
 let mwait=null; // vybraný mlýnek, který čeká na číslo
-function msett(){$('ver').textContent=T('Verze {0}','1.6.0');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
+function msett(){$('ver').textContent=T('Verze {0}','1.6.1');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
   mwait=null;$('m-id').innerHTML=millOpts(own(),db.mill.id==='other'?`<option value="other">${esc(T('Jiný mlýnek'))}</option>`:'');
   $('m-id').value=db.mill.id;$('m-base').value=db.mill.base;$('m-hint').innerHTML=millTip(db.mill.id,true);
   $('m-lab').textContent=T('Tvoje běžné nastavení na V60')+(mill().u?T(' (kliky)'):'');
@@ -2133,7 +2136,7 @@ $('prep').onclick=e=>{
     q=Math.min(MAXW/(r.w0*r.m),Math.max(100/(r.w0*r.m),q));delete g.d;if(Math.abs(q-1)<.001)delete g.k;else g.k=q;
   }else if(k==='temp')g.temp=Math.min(99,Math.max(80,temp+d));
   else g.off=Math.round((off+d*unit()/mill().step)*1e4)/1e4;
-  db.set[r.id]=g;save();refresh();show();pop(both?['dose','wat','planh','plan2']:[k],d)};
+  db.set[r.id]=g;save();refresh();show();pop(both?['dose','wat','pomer','planh','plan2']:k==='dose'?['dose','pomer']:[k],d)};
 // Vrácení do podoby, ve které káva do aplikace přišla. Volá se z přípravy i z úprav
 const giveBack=async id=>{const x=db.list.find(y=>y.id===id);
   if(!x||!await ask(T('Vrátit do původního nastavení?'),T('Káva {0} se vrátí do podoby, v jaké byla přidaná: údaje, recept i kroky. Tvoje změny se smažou a nepůjdou vrátit. Hodnocení, poznámky a historie zůstanou.',cname(x)),T('Vrátit')))return false;
