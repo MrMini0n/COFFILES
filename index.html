@@ -193,9 +193,9 @@ a{color:inherit}
     <div id="theme" class="two" role="group" aria-label="Vzhled"><button data-v="light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 100 9 4.500 4.500 0 000-9zM12 1.800v2.400M12 19.800v2.400M1.800 12h2.400M19.800 12h2.400M4.800 4.800l1.700 1.700M17.500 17.500l1.700 1.700M4.800 19.200l1.700-1.700M17.500 6.500l1.700-1.700"/></svg><span>Světlý</span></button><button data-v="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.200A8.800 8.800 0 119.800 3.500a7 7 0 0010.700 10.700z"/></svg><span>Tmavý</span></button></div>
     <button id="toinst" class="line" hidden></button>
     <button id="tagain" class="line">Spustit průvodce aplikací</button>
-    <div id="pkb" class="in"><h2>Hotové kávy</h2>
+    <div id="pkb" class="in"><h2>Kávy s připraveným receptem</h2>
     <p id="pkt"></p>
-    <div class="two"><button id="pk2" class="dark"></button><button id="pk3" class="line">Nepřidávat další</button></div></div>
+    <div class="two"><button id="pk2" class="dark"></button><button id="pk3" class="line">Vypnout automatické přidávání</button></div></div>
     <h2>Ukládání a záloha</h2>
     <p id="sync" role="status"></p>
     <button id="bk" class="dark">Zkopírovat zálohu</button>
@@ -860,7 +860,9 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Uložit kávu":"Save coffee",
 "Smazat kávu":"Delete coffee",
 "Hotové kávy":"Ready-made coffees",
-"Nepřidávat další":"Stop adding new ones",
+"Vypnout automatické přidávání":"Turn off automatic adding",
+"Kávy s připraveným receptem":"Coffees with a ready recipe",
+"Když do aplikace přibude nová, objeví se ti v seznamu sama.":"When a new one is added to the app, it shows up in your list by itself.",
 "Záloha":"Backup",
 "Kávy a mlýnky jsou uložené jen v tomhle prohlížeči. Zálohu si zkopíruj do poznámek, nebo ji vlož v jiném telefonu.":"Coffees and grinders are stored only in this browser. Copy the backup to your notes, or paste it on another phone.",
 "Zkopírovat zálohu":"Copy backup",
@@ -1930,12 +1932,12 @@ $('add').onclick=()=>{location.hash='pridat'};$('toset').onclick=()=>{ani($('tos
 $('tomill').onclick=()=>{location.hash='mlynky'}; // klička se točí až na stránce Mlýnek, jinak by to byly dvě otočky
 $('toedit').onclick=()=>{location.hash=isDemo()?'pridat':'upravit-'+r.id};
 let mwait=null; // vybraný mlýnek, který čeká na číslo
-function msett(){$('ver').textContent=T('Verze {0}','1.5.2');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
+function msett(){$('ver').textContent=T('Verze {0}','1.5.3');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
   mwait=null;$('m-id').innerHTML=millOpts(own(),db.mill.id==='other'?`<option value="other">${esc(T('Jiný mlýnek'))}</option>`:'');
   $('m-id').value=db.mill.id;$('m-base').value=db.mill.base;$('m-hint').innerHTML=millTip(db.mill.id,true);
   $('m-lab').textContent=T('Tvoje běžné nastavení na V60')+(mill().u?T(' (kliky)'):'');
   const miss=SEED.filter(x=>!db.list.some(y=>y.id===x.id)).length;$('pkb').hidden=!PACK;
-  $('pkt').textContent=db.sub?T('Zapnuto. Nové hotové kávy se do seznamu přidají samy.'):T('Sada Origin, {0} káv s návrhem receptu. Pak se budou samy přidávat i další.',SEED.length);
+  $('pkt').textContent=db.sub?T('Když do aplikace přibude nová, objeví se ti v seznamu sama.'):T('Sada Origin, {0} káv s návrhem receptu. Pak se budou samy přidávat i další.',SEED.length);
   $('pk2').textContent=db.sub?T('Vrátit smazané'):T('Načíst kávy');$('pk2').hidden=db.sub&&!miss;$('pk3').hidden=!db.sub;
   $('mcur').firstElementChild.textContent=T(mill().n);$('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===db.lang));$('mcur').lastElementChild.textContent=T('Na V60 {0}',kl(grind(0)));
   $('m-edit').hidden=!own().some(x=>x.id===db.mill.id);
