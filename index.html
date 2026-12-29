@@ -1052,6 +1052,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "pražení":"roast",
 "chuť":"taste",
 "země a odrůda":"country and variety",
+"odkaz":"link",
 "výška":"altitude",
 "druh":"species",
 "Vyplněno: ":"Filled in: ",
@@ -1773,7 +1774,7 @@ const ROAST=[['ultra',/nordic|ultra[ -]?light|velmi světl\p{L}*/iu],['espresso'
 // Jednoznačné výrazy. Samotná slova filtr, omni a espresso bývají i v menu e-shopu
 const SURE=[ROAST[0],ROAST[1],ROAST[2],['omni',/medium roast|střední pražení|středně pražen\p{L}*/iu],['filtr',/light roast|světl\p{L}* pražen\p{L}*/iu]];
 const LAND={Etiopie:/ethiop|etiop/i,Keňa:/keny|keň|kenia/i,Rwanda:/rwand/i,Burundi:/burundi/i,Uganda:/ugand/i,Tanzanie:/tanzan/i,Kongo:/congo|kongo/i,Jemen:/yemen|jemen/i,Kolumbie:/colombia|kolumbi/i,Brazílie:/brazil|brazíl|brasil/i,Peru:/\bperu/i,Bolívie:/bolivi|bolívi/i,Ekvádor:/ecuador|ekv[aá]dor/i,Guatemala:/guatemal/i,Honduras:/hondura/i,Salvador:/salvador/i,Nikaragua:/nicaragua|nikaragu/i,Kostarika:/costa rica|kostari/i,Panama:/panam/i,Mexiko:/mexic|mexik/i,Indonésie:/indon[eé]s|sumatr|sulawes|\bjava\b|mandheling|gayo/i,'Papua Nová Guinea':/papua/i,Indie:/\bindia\b|\bindie\b|malabar/i,Vietnam:/vietnam/i,Čína:/\bchina\b|yunnan|čín[ay]\b/i,Thajsko:/thailand|thajsk/i,Havaj:/hawai|havaj|\bkona\b/i};
-const VAR=/geisha|gesha|bourbon|caturra|catuai|castillo|typica|pacamara|maragogyp\p{L}*|maragogip\p{L}*|maracaturra|sidra|sl ?28|sl ?34|batian|ruiru ?11|heirloom|landrace|kurume|welicho|catimor|mundo novo|sudan rume|wush wush|java|laurina|pacas|villa sarchi|parainema|tabi/giu;
+const VAR=/geisha|gesha|(?:(?:red|pink|yellow|orange|white) )?bourbon|\b74[01]\d\d\b|mibirizi|\bserto\b|gibirinna|caturra|catuai|castillo|typica|pacamara|maragogyp\p{L}*|maragogip\p{L}*|maracaturra|sidra|sl ?28|sl ?34|batian|ruiru ?11|heirloom|landrace|kurume|welicho|catimor|mundo novo|sudan rume|wush wush|java|laurina|pacas|villa sarchi|parainema|\btabi\b/giu;
 const pick=(L,t)=>(L.find(x=>x[1].test(t))||[])[0];
 const clean=t=>t.replace(/(^|[^\p{L}\d])(kopie|zrnkov\p{L}*|výběrov\p{L}*|káv[aayu]|coffee|filtr|filter|espresso|omni( roast)?|washed|natural|honey|anaerob\p{L}*|\d+ ?k?g)(?=$|[^\p{L}\d])/giu,'$1').replace(/[()\[\],:]+/g,' ').replace(/\s+/g,' ').replace(/^[\s\-–|]+|[\s\-–|]+$/g,'').slice(0,60);
 // Nejdřív štítek typu "Zpracování: natural", pak název, nakonec text, jen když zmiňuje jedinou možnost
@@ -1788,7 +1789,10 @@ function fromText(t,title=''){
   const short=t.length<1500,head=title+(short?' '+t:''),rest=f?t.replace(f,' '):t;
   const vl=label(t,/(?:^|\n)[^\p{L}\n]{0,4}(?:odrůd[ay]|varieta|variet(?:y|al|ies))[ \t]*(?::\s*|\n\s*|[ \t]+)([^\n]{3,60})/iu),ol=label(t,/(?:^|\n)[^\p{L}\n]{0,4}(?:země(?: původu)?|původ|origin|country)[ \t]*(?::\s*|\n\s*|[ \t]+)([^\n]{3,60})/iu);
   const land=(Object.entries(LAND).find(([,re])=>re.test(title))||Object.entries(LAND).find(([,re])=>re.test(ol))||(short?Object.entries(LAND).find(([,re])=>re.test(t)):null)||[''])[0];
-  const vars=[...new Set(((vl||head).match(VAR)||[]).map(y=>y[0].toUpperCase()+y.slice(1)))].slice(0,4);
+  let vm=(vl||head).match(VAR)||[];
+  // Odrůda je napsaná, ale v seznamu ji nemám: vezmu ji tak, jak je
+  if(vl&&!vm.length)vm=vl.split(/[,;\/&+(]| a | and /).map(y=>y.replace(/[).]+$/,'').trim()).filter(y=>/^[\p{L}\d][\p{L}\d .'’-]{2,24}$/u.test(y)&&!/arabi[ck]a|robusta|káv|coffee|zpracov|process/iu.test(y)&&!Object.values(LAND).some(q=>q.test(y)&&y.length<12));
+  const vars=[...new Set(vm.map(y=>y[0].toUpperCase()+y.slice(1)))].slice(0,4);
   const N='(\\d{3,4}|\\d[ .\u00a0]\\d{3})',am=new RegExp(N+'(?:\\s*m?\\s*(?:-|–|—|až|to)\\s*'+N+')?\\s*(?:m\\s*\\.?\\s*n|masl|m\\s*a\\.?s|metrů|m(?![\\p{L}\\d]))','iu').exec(t),nu=v=>+String(v).replace(/\D/g,'');
   let a=am?(am[2]?(nu(am[1])+nu(am[2]))/2:nu(am[1])):0;a=a>=300&&a<=2900?Math.round(a):0;
   const sp=/liberic|excels/i.test(head)?'liberica':/robusta|canephora/i.test(head)?(/arabi[ck]a|blend|směs/i.test(head)?(/100 ?% ?arabi|žádn\p{L}* robust|bez robust/iu.test(head)?'':'blend'):'robusta'):'';
@@ -1852,8 +1856,8 @@ $('f-pdf').onchange=async()=>{
     if(d.text.replace(/\s/g,'').length<40){tell('say',T('V tomhle PDF není text, nejspíš je to jen obrázek. Zkopíruj text ze stránky, nebo údaje doplň ručně.'));return}
     doc=d.text;
     const v=fromText(d.text,d.title+' '+d.big),n=clean(d.title)||clean(d.big);
-    const u=/https:\/\/[^\s]+/.exec(d.text);if(u)$('f-link').value=u[0].replace(/[),.…]+$/,'').slice(0,500);
-    tell('say',said(put({...v,n}),T('PDF je načtené')));
+    const u=/https:\/\/[^\s]+/.exec(d.text),got=put({...v,n});if(u){$('f-link').value=u[0].replace(/[),.…]+$/,'').slice(0,500);mark('f-link');got.push(T('odkaz'))}
+    tell('say',said(got,T('PDF je načtené')));
   }catch(e){if(me===turn)tell('say',e&&e.name==='PasswordException'?T('PDF je zamčené heslem. Ulož stránku znovu bez hesla.'):e&&e.message==='lib'?T('Čtečka PDF se nenačetla. Zkontroluj připojení a vyber soubor znovu.'):T('Tenhle soubor se nepodařilo přečíst jako PDF.'))}
 };
 $('ai').onclick=async()=>{
