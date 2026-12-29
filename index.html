@@ -630,8 +630,8 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #sett:not([hidden]){display:flex;flex-direction:column;min-height:calc(100*var(--vh))}
 #made{margin-top:auto;padding:20px 18px 28px;display:grid;justify-items:center;gap:6px;text-align:center;font-size:15px}#made svg{width:48px;height:48px}#made p{margin:0}#made b{font-weight:700}
 :is(#cards button[data-id],#bar){--ink:var(--on);--paper:#fff;color:var(--on)}
-#add{background:var(--page);color:var(--ink);border:solid var(--ink);border-width:2px 0 0;box-shadow:0 -6px 18px rgba(28,20,18,.18)}#add:focus-visible{outline-color:var(--ink)}
-@media(min-width:600px) and (orientation:landscape){#add{border-width:2px;box-shadow:none}}
+#add{background:var(--page);color:var(--ink);border:0;box-shadow:0 -4px 14px rgba(28,20,18,.16)}#add:focus-visible{outline-color:var(--ink)}
+@media(min-width:600px) and (orientation:landscape){#add{border:2px solid var(--ink);box-shadow:none}}
 #theme{gap:0!important;width:100%;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
 #theme button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px!important;flex:1;border-radius:0;min-height:56px;background:#fff;color:#1c1412}
 #theme button[data-v=dark]{background:#17110f;color:#f6ede4}
