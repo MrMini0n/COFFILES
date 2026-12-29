@@ -1531,7 +1531,7 @@ const edited=x=>{const o=first(x.id),y=db.list.find(z=>z.id===x.id);return !!(o&
 const ani=(e,k,o)=>e&&!calm()?e.animate(k,{duration:260,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards',...o}):null;
 const rise=(L,y=18,step=45)=>[...L].filter(e=>e.offsetParent).forEach((e,i)=>ani(e,[{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{delay:i*step}));
 const deal=()=>rise($('cards').children,26,32);
-const spin=e=>ani(e.querySelector('.crank'),Array.from({length:49},(_,i)=>({transform:`scaleX(${Math.cos(i/12*Math.PI).toFixed(3)})`})),{duration:1800,easing:'cubic-bezier(.3,.2,.6,.9)'}); // dvě klidné otáčky, kosinus = pohled z boku na kličku
+const spin=e=>ani(e.querySelector('.crank'),Array.from({length:49},(_,i)=>({transform:`scaleX(${Math.cos(i/12*Math.PI).toFixed(3)})`})),{duration:1200,easing:'cubic-bezier(.3,.2,.6,.9)'}); // dvě klidné otáčky, kosinus = pohled z boku na kličku
 const later=f=>calm()?f():setTimeout(f,230);
 // Přechod mezi stránkami: odkud nová stránka přijíždí a jak je hluboko
 const VIEW={list:['list',0,0,0],brew:['brew',1,0,0],sett:['sett',1,44,0],mills:['mills',1,-44,0],mled:['mled',2,44,0],edit:['edit',2,0,70]};
