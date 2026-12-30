@@ -295,7 +295,7 @@ a{color:inherit}
 <path d="M88 22h9a11 11 0 010 22H82" fill="none"/><path d="M22 12h76L72 60H48z" fill="var(--paper)"/><path d="M31.500 28h57L72 60H48z" fill="var(--c)"/><path d="M22 12h76L72 60H48z" fill="none"/><path d="M45 20l9 32M60 20v32M75 20l-9 32" fill="none" stroke-width="2" opacity=".45"/><path d="M32 66h56" stroke-width="7"/><path d="M50 2c-2.500 2 2.500 4 0 7M64 2c-2.500 2 2.500 4 0 7" transform="translate(3 -1)" fill="none" stroke-width="2.200"/></g>
 <g transform="translate(96 79.800) scale(2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(24 79.800) scale(-2.1 2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(140 79.800) scale(2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(-20 79.800) scale(-2.1 2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></svg>
         <div id="cups"><span id="cupl">Počet šálků</span><div role="group" aria-labelledby="cupl"><button data-m="1">1</button><button data-m="2">2</button><button data-m="3">3</button><button data-m="4">4</button></div></div>
-        <button id="link"><i></i><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 7H7a5 5 0 000 10h2.500M14.500 7H17a5 5 0 010 10h-2.500"/><path class="on" d="M8 12h8"/><path class="off" d="M9.500 19.500l5-15"/></svg><span id="linkt" role="status"></span></button>
+        <button id="link"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 7H7a5 5 0 000 10h2.500M14.500 7H17a5 5 0 010 10h-2.500"/><path class="on" d="M8 12h8"/><path class="off" d="M9.500 19.500l5-15"/></svg><span id="linkt" role="status"></span><i></i></button>
         <div class="set">
           <div><span>Káva</span><b class="num" id="dose"></b><div class="step"><button data-s="dose" data-d="-1" aria-label="Méně kávy">−</button><button data-s="dose" data-d="1" aria-label="Více kávy">+</button></div></div>
           <div><span>Voda</span><b class="num" id="wat"></b><div class="step"><button data-s="wat" data-d="-1" aria-label="Méně vody">−</button><button data-s="wat" data-d="1" aria-label="Více vody">+</button></div></div>
@@ -665,16 +665,17 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 }
 @media(min-width:900px) and (min-height:760px) and (orientation:landscape){#src .in{position:sticky;top:20px}}
 /* Řetěz mezi kávou a vodou: čára vede k políčkům, šipka ukazuje na to, které se přepočítá, tečka na to, které to řídí */
-#link{position:relative;display:grid;justify-items:center;align-content:start;gap:1px;width:100%;min-height:62px;padding:0 0 4px;margin:-8px 0 -10px;background:none;border-radius:var(--r);color:var(--ink)}
-#link svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
-#link span{font-size:14px;line-height:1.2;font-weight:500;max-width:46%;text-align:center}
-#link i{position:absolute;top:18px;bottom:7px;border:0 solid currentColor;border-top-width:2px;transition:opacity .2s}
-#link i:first-child{left:calc(25% - 1px);right:calc(50% + 25px);border-left-width:2px;border-top-left-radius:14px}
-#link i:nth-child(2){right:calc(25% - 1px);left:calc(50% + 25px);border-right-width:2px;border-top-right-radius:14px}
-#link i::after{content:'';position:absolute;bottom:0;width:9px;height:9px}
-#link i:first-child::after{left:-1px;transform:translateX(-50%)}#link i:nth-child(2)::after{right:-1px;transform:translateX(50%)}
-#link .to::after{border:solid currentColor;border-width:0 2.400px 2.400px 0;}
-#link i.to:first-child::after{transform:translateX(-50%) rotate(45deg)}#link i.to:nth-child(2)::after{transform:translateX(50%) rotate(45deg)}
+#link{position:relative;display:flex;align-items:center;width:100%;height:32px;min-height:0;padding:0 11%;margin:-12px 0 -14px;background:none;color:var(--ink)}
+#link::before{content:'';position:absolute;inset:-6px 0}
+#link svg{width:30px;height:30px;margin-left:7px;flex:none;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+#link span{font-size:14px;line-height:1;font-weight:500;white-space:nowrap;margin:0 9px 0 6px}
+#link i{position:relative;flex:1;height:14px;margin-top:14px;border:0 solid currentColor;border-top-width:2px;transition:opacity .2s}
+#link i:first-child{border-left-width:2px;border-top-left-radius:10px}
+#link i:last-child{border-right-width:2px;border-top-right-radius:10px}
+#link i::after{content:'';position:absolute;bottom:0;width:8px;height:8px}
+#link i:first-child::after{left:-1px;transform:translateX(-50%)}#link i:last-child::after{right:-1px;transform:translateX(50%)}
+#link .to::after{border:solid currentColor;border-width:0 2.200px 2.200px 0}
+#link i.to:first-child::after{transform:translateX(-50%) rotate(45deg)}#link i.to:last-child::after{transform:translateX(50%) rotate(45deg)}
 #link i.from::after{background:currentColor;border-radius:50%}
 #link .off{display:none}#link[data-l=none] .off{display:inline}#link[data-l=none] .on{display:none}#link[data-l=none] i{opacity:.4;border-style:dashed}
 @media(max-width:350px){#cups button,#cups>div{flex-shrink:0}#link span{font-size:13px}}
@@ -689,7 +690,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Dál už to měnit nejde, jsi na kraji rozsahu. Zkus jiné množství kávy.":"It cannot go any further, you are at the end of the range. Try a different amount of coffee.",
 "Každá káva má svoji kartu. Klepnutím ji otevřeš, pojď se podívat dovnitř.": "Every coffee has its own card. Tap it to open it, let us look inside.",
 "Kolik kávy chceš": "How much coffee you want",
-"Zvol počet šálků nebo uprav gramy kávy a vody. Klepnutím na řetěz nad nimi zvolíš, co se má přepočítat samo a co zůstat. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.": "Pick the number of cups or adjust the grams of coffee and water. Tap the chain above them to choose what recalculates by itself and what stays. You can also set the temperature and grind, and return to the original settings any time.",
+"Zvol počet šálků nebo uprav gramy kávy a vody. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.": "Pick the number of cups or adjust the grams of coffee and water. You can also set the temperature and grind, and return to the original settings any time.",
 "Poskládej si vlastní kroky": "Build your own steps",
 "U svých káv tu najdeš Upravit kroky. Přidáš bloom, lití, čekání, zakroužení, zamíchání nebo vlastní krok. Každému dáš název, délku, pořadí i ikonku nebo emoji.": "Your own coffees have Edit steps here. Add a bloom, pour, wait, swirl, stir or custom step, each with its own name, length, order and icon or emoji.",
 "Start a Hotovo": "Start and Done",
@@ -1068,6 +1069,8 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Káva mění i vodu":"Coffee sets water",
 "Voda mění i kávu":"Water sets coffee",
 "Každá zvlášť":"Separate",
+"Řetěz mezi kávou a vodou":"The chain between coffee and water",
+"Klepáním na řetěz měníš, co se přepočítá samo. Šipka míří na to, co se dopočítá podle druhého. Na začátku voda mění i kávu. Když řetěz rozpojíš, měníš každou zvlášť.":"Tap the chain to change what recalculates by itself. The arrow points to what is worked out from the other one. At first, water sets the coffee. When you break the chain, you change each one separately.",
 "Moc slabá":"Too weak",
 "Moc silná":"Too strong",
 "Moc kyselá":"Too sour",
@@ -1494,7 +1497,7 @@ function show(){
     const g=cfg(r),l=(db.log[r.id]||[])[0];
     $('dose').textContent=num(r.d)+' g';$('wat').textContent=r.w+' g';$('wat').classList.toggle('big',r.w>999);$('cups').querySelectorAll('button').forEach(b=>{const m=+b.dataset.m;b.setAttribute('aria-pressed',m===r.m);b.disabled=near(r.w0*r.kk*m,5)>MAXW});
     $('big').textContent=r.w<=300?'':T('Větší dávka teče pomaleji, zkus mlít o něco hruběji.')+(r.w>720?' '+T('Hario doporučuje nejvýš 720 g i pro největší V60 (03), radši to uvař nadvakrát.'):r.w>480?' '+T('Na víc než 480 g vody doporučuje Hario velikost 03.'):'');$('tosteps').hidden=isDemo();brewArt();
-    if(!Object.hasOwn(LINK,db.link))db.link='water';{const e=$('link'),l=db.link,t=T(LINK[l]);e.dataset.l=l;e.setAttribute('aria-label',T('Přepočet kávy a vody')+': '+t);$('linkt').textContent=t;e.children[0].className=l==='none'?'':l==='dose'?'from':'to';e.children[1].className=l==='none'?'':l==='water'?'from':'to'}$('pomer').innerHTML=esc(T('Poměr kávy a vody'))+' <b class="num">1 : '+num(Math.round(r.w/r.d*10)/10)+'</b>';$('temp').textContent=deg(g.temp);$('clk').textContent=num(g.clk);$('ml').textContent=mill().u?T('Mletí (kliky)'):T('Mletí');$('page').hidden=!/^https:\/\//.test(r.link||'');$('page').href=/^https:\/\//.test(r.link||'')?r.link:'#';
+    if(!Object.hasOwn(LINK,db.link))db.link='water';{const e=$('link'),l=db.link,t=T(LINK[l]);e.dataset.l=l;e.setAttribute('aria-label',T('Přepočet kávy a vody')+': '+t);$('linkt').textContent=t;e.children[0].className=l==='none'?'':l==='dose'?'from':'to';e.lastElementChild.className=l==='none'?'':l==='water'?'from':'to'}$('pomer').innerHTML=esc(T('Poměr kávy a vody'))+' <b class="num">1 : '+num(Math.round(r.w/r.d*10)/10)+'</b>';$('temp').textContent=deg(g.temp);$('clk').textContent=num(g.clk);$('ml').textContent=mill().u?T('Mletí (kliky)'):T('Mletí');$('page').hidden=!/^https:\/\//.test(r.link||'');$('page').href=/^https:\/\//.test(r.link||'')?r.link:'#';
     $('orig').hidden=g.temp===r.temp&&g.off===r.off&&Math.abs(r.kk-1)<.001&&r.v===1&&!edited(r);$('planh').textContent=T(r.steps?'Postup, {0} g vody':'Plán lití, {0} g vody',r.w);
     $('last').textContent=l?T('Naposledy {0}',mm(l.t))+(l.k?', '+T(l.k).toLowerCase():'')+'.':'';
     $('rest').textContent=isDemo()?T('Tohle je jen vzor na vyzkoušení. Zmizí, jakmile si přidáš první kávu.'):rested(r);$('toedit').textContent=isDemo()?T('Přidat vlastní kávu'):T('Upravit kávu');$('water').style.height='0';plan();
@@ -1616,7 +1619,8 @@ const TOUR=[
  {at:()=>$('tomill'),h:'Nejdřív tvůj mlýnek',p:'Podle něj se počítá mletí u každé kávy. Později ho změníš pod touhle ikonou.',mill:true},
  {at:()=>$('add'),h:'Přidej kávu',p:'Nahraj PDF stránky, kde sis kávu koupil, nebo vlož její popis. Aplikace z něj navrhne recept, který si můžeš upravit.'},
  {at:()=>tourCard(),h:'Vytáhni si kartu',p:'Každá káva má svoji kartu. Klepnutím ji otevřeš, pojď se podívat dovnitř.'},
- {card:true,at:()=>[$('cups'),$('link'),$('prep').querySelector('.set')],h:'Kolik kávy chceš',p:'Zvol počet šálků nebo uprav gramy kávy a vody. Klepnutím na řetěz nad nimi zvolíš, co se má přepočítat samo a co zůstat. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.'},
+ {card:true,at:()=>[$('cups'),$('link'),$('prep').querySelector('.set')],h:'Kolik kávy chceš',p:'Zvol počet šálků nebo uprav gramy kávy a vody. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.'},
+ {card:true,at:()=>[$('link'),...[...$('prep').querySelectorAll('.set>div')].slice(0,2)],h:'Řetěz mezi kávou a vodou',p:'Klepáním na řetěz měníš, co se přepočítá samo. Šipka míří na to, co se dopočítá podle druhého. Na začátku voda mění i kávu. Když řetěz rozpojíš, měníš každou zvlášť.'},
  {card:true,at:()=>[$('planh'),$('plan2'),$('tosteps')],h:'Poskládej si vlastní kroky',p:'U svých káv tu najdeš Upravit kroky. Přidáš bloom, lití, čekání, zakroužení, zamíchání nebo vlastní krok. Každému dáš název, délku, pořadí i ikonku nebo emoji.'},
  {card:true,at:()=>$('go'),h:'Start a Hotovo',p:'Po Startu máš 3 sekundy na přípravu, pak tě stopky povedou krok za krokem. Až voda proteče, zmáčkni Hotovo. Pak klepneš, jak káva chutná, a recept se na příště sám upraví.'},
  {card:true,at:()=>[$('prep').querySelector('.rate'),$('note-1').closest('.note')],h:'Hodnocení a poznámky',p:'Ohodnoť kávu od 0 do 10 a napiš si, co příště zkusit jinak. Podle hodnocení pak můžeš kávy řadit.'},
@@ -1973,7 +1977,7 @@ $('add').onclick=()=>{location.hash='pridat'};$('toset').onclick=()=>{ani($('tos
 $('tomill').onclick=()=>{location.hash='mlynky'}; // klička se točí až na stránce Mlýnek, jinak by to byly dvě otočky
 $('toedit').onclick=()=>{location.hash=isDemo()?'pridat':'upravit-'+r.id};
 let mwait=null; // vybraný mlýnek, který čeká na číslo
-function msett(){$('ver').textContent=T('Verze {0}','1.7.1');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
+function msett(){$('ver').textContent=T('Verze {0}','1.7.2');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
   mwait=null;$('m-id').innerHTML=millOpts(own(),db.mill.id==='other'?`<option value="other">${esc(T('Jiný mlýnek'))}</option>`:'');
   $('m-id').value=db.mill.id;$('m-base').value=db.mill.base;$('m-hint').innerHTML=millTip(db.mill.id,true);
   $('m-lab').textContent=T('Tvoje běžné nastavení na V60')+(mill().u?T(' (kliky)'):'');
