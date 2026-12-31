@@ -160,7 +160,7 @@ a{color:inherit}
     </div>
     <label>Datum pražení (nepovinné)<input id="f-rd" type="date"></label>
     <label>Odkaz na stránku kávy (nepovinné)<input id="f-link" type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" maxlength="500" placeholder="https://"></label>
-    <p style="font-size:15px">U kávy se pak otevře přes Stránka kávy. Údaje z webu aplikace sama nenačte, na to použij PDF nebo text nahoře.</p>
+    <p style="font-size:15px">U kávy ho pak otevřeš tlačítkem Stránka kávy. Údaje z webu aplikace sama nenačte, na to použij PDF nebo text nahoře.</p>
     <div><p style="font-size:15px;font-weight:500;margin-bottom:8px" id="cl">Barva kávy</p><div id="cols" role="group" aria-labelledby="cl"></div><input id="f-col" type="hidden"></div>
     <h2>Recept</h2>
     <p>Je to odhad pro první šálek, všechno můžeš přepsat. Proč je takový:</p>
@@ -231,7 +231,7 @@ a{color:inherit}
     <details class="how"><summary>Jak PDF uložit</summary><h3>iPhone</h3><p>V Safari otevři stránku a klepni na Sdílet. Nahoře pod názvem stránky klepni na Volby, vyber PDF a potvrď Hotovo. Pak zvol Uložit do Souborů.</p><h3>Android</h3><p>V Chromu otevři stránku, klepni na tři tečky, Sdílet a Tisk. Jako tiskárnu vyber Uložit jako PDF a ulož.</p><h3>Počítač</h3><p>Otevři stránku a zmáčkni Ctrl+P, na Macu Cmd+P. Jako tiskárnu vyber Uložit jako PDF a ulož.</p></details></div>
     <div class="or">nebo</div>
     <div class="opt"><h2>Vložit text</h2>
-    <label>Popis mlýnku nebo tabulka nastavení<textarea id="g-text" placeholder="např. V60: 20-26 kliků, 25 µm na klik"></textarea></label>
+    <label>Popis mlýnku nebo tabulka nastavení<textarea id="g-text" placeholder="např. V60: 20–26 kliků, 25 µm na klik"></textarea></label>
     <button id="g-fill" class="dark">Vyplnit z textu</button></div>
     <button id="g-ai" class="line" hidden>Zpřesnit pomocí Claude</button>
     <div id="g-say" class="say" role="status"></div>
@@ -316,7 +316,7 @@ a{color:inherit}
         <div class="rate" data-r="1"><h2 style="font-size:26px;margin:0">Hodnocení kávy</h2><div class="top"><span class="num val"></span><span class="word"></span></div>
           <div class="bars"><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><input id="rate-1" type="range" min="0" max="10" step="1" aria-label="Hodnocení kávy od 0 do 10"></div>
           <div class="ends"><button data-v="0">0 bodů</button><button data-v="">Zrušit hodnocení</button></div><button class="line re"></button></div>
-        <label class="note"><span>Moje poznámky</span><textarea id="note-1" maxlength="2000" rows="2" placeholder="Co ti chutnalo, co příště zkusit jinak..."></textarea></label>
+        <label class="note"><span>Moje poznámky</span><textarea id="note-1" maxlength="2000" rows="2" placeholder="Co ti chutnalo, co příště zkusit jinak…"></textarea></label>
         <div class="links"><button id="toedit" class="link">Upravit kávu</button><a id="page" class="link" target="_blank" rel="noopener">Stránka kávy</a></div>
       </div></section>
       <section id="run" hidden>
@@ -346,7 +346,7 @@ a{color:inherit}
         <div class="rate" data-r="2"><h2 style="font-size:26px;margin:0">Hodnocení kávy</h2><div class="top"><span class="num val"></span><span class="word"></span></div>
           <div class="bars"><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><input id="rate-2" type="range" min="0" max="10" step="1" aria-label="Hodnocení kávy od 0 do 10"></div>
           <div class="ends"><button data-v="0">0 bodů</button><button data-v="">Zrušit hodnocení</button></div><button class="line re"></button></div>
-        <label class="note"><span>Moje poznámky</span><textarea id="note-2" maxlength="2000" rows="2" placeholder="Co ti chutnalo, co příště zkusit jinak..."></textarea></label>
+        <label class="note"><span>Moje poznámky</span><textarea id="note-2" maxlength="2000" rows="2" placeholder="Co ti chutnalo, co příště zkusit jinak…"></textarea></label>
         <div id="hbox"><h2>Předchozí šálky</h2><ul id="hist"></ul></div></div>
       </section>
     </div>
@@ -477,7 +477,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 </main>
 
 <dialog id="gls" aria-labelledby="gl-h"><p id="gl-c"></p><h2 id="gl-h"></h2><div id="gl-t"></div><div class="gb"><button id="gl-a" class="line">Celý slovníček</button><button id="gl-x" class="dark">Zavřít</button></div></dialog>
-<dialog id="lvl" aria-labelledby="lv-h"><h2 id="lv-h">Jak dobře znáš přípravu na V60?</h2><p>Podle toho ti aplikace bude víc, nebo míň napovídat. Recept je vždycky stejný a v Nastavení to kdykoliv změníš.</p><button data-lv="new" class="line"><b>Začínám</b><span>Celé pokyny a vysvětlené pojmy</span></button><button data-lv="pro" class="line"><b>Už to umím</b><span>Stručné pokyny bez vysvětlování</span></button></dialog>
+<dialog id="lvl" aria-labelledby="lv-h"><h2 id="lv-h">Jak dobře znáš přípravu na V60?</h2><p>Podle toho ti bude aplikace víc, nebo míň napovídat. Recept je vždycky stejný a v Nastavení to kdykoliv změníš.</p><button data-lv="new" class="line"><b>Začínám</b><span>Celé pokyny a vysvětlené pojmy</span></button><button data-lv="pro" class="line"><b>Už to umím</b><span>Stručné pokyny bez vysvětlování</span></button></dialog>
 <dialog id="news" aria-labelledby="nw-h"><button id="nw-s" class="link">Přeskočit</button><h2 id="nw-h">Co je nového</h2><div id="nw-b"><div id="nw-i"></div><h3 id="nw-t"></h3><p id="nw-p"></p></div><div id="nw-d" aria-hidden="true"></div><div class="gb"><button id="nw-z" class="line">Zpět</button><button id="nw-n" class="dark"></button></div></dialog>
 <dialog id="film" aria-labelledby="fm-h"><button id="fm-x" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="fm-h">Než začneš</h2><svg id="fm-v" viewBox="0 -24 320 300" aria-hidden="true"></svg><div id="fm-d" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="fm-p"></p><div id="fm-b"><button id="fm-a" class="line">Zpět</button><button id="fm-n" class="dark">Další</button></div></dialog>
 <dialog id="inst" aria-labelledby="in-h"><img src="icon-192.png" width="84" height="84" alt=""><h2 id="in-h"></h2><p id="in-p"></p><ol id="in-l"></ol><div><button id="in-go" class="dark"></button><button id="in-no" class="line"></button></div></dialog>
@@ -743,7 +743,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Párkrát jemně zakruž dripperem, ať se vše namočí":"Swirl the dripper gently a few times to wet all the coffee",
 "Vytvořil {0} s pomocí {1}":"Created by {0} with help from {1}",
 "Dál už to měnit nejde, jsi na kraji rozsahu. Zkus jiné množství kávy.":"It cannot go any further, you are at the end of the range. Try a different amount of coffee.",
-"Každá káva má svoji kartu. Klepnutím ji otevřeš, pojď se podívat dovnitř.": "Every coffee has its own card. Tap it to open it, let us look inside.",
+"Každá káva má svoji kartu. Klepnutím ji otevřeš, pojď se podívat dovnitř.": "Every coffee has its own card. Tap it to open it, let’s look inside.",
 "Kolik kávy chceš": "How much coffee you want",
 "Zvol počet šálků nebo uprav gramy kávy a vody. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.": "Pick the number of cups or adjust the grams of coffee and water. You can also set the temperature and grind, and return to the original settings any time.",
 "Poskládej si vlastní kroky": "Build your own steps",
@@ -786,7 +786,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "{0} {1}, za {2} s": "{0} {1}, in {2} s",
 "Postup, {0} g vody": "Steps, {0} g of water",
 "Větší dávka teče pomaleji, zkus mlít o něco hruběji.": "A bigger dose drains more slowly, try grinding a little coarser.",
-"Hario doporučuje nejvýš 720 g i pro největší V60 (03), raději kávu připrav nadvakrát.": "Hario recommends at most 720 g even for the largest V60 (03), better brew it in two goes.",
+"Hario doporučuje nejvýš 720 g i pro největší V60 (03), raději kávu připrav nadvakrát.": "Hario recommends at most 720 g even for the largest V60 (03), so it is better to brew in two goes.",
 "Na víc než 480 g vody doporučuje Hario velikost 03.": "For more than 480 g of water Hario recommends size 03.",
 "Zkontroluj kroky: aspoň jeden musí mít vodu a každý musí trvat 1 až 900 s.": "Check the steps: at least one needs water and each must last 1 to 900 s.",
 "Kroky dohromady můžou trvat nejvýš 30 minut.": "All steps together can last at most 30 minutes.",
@@ -805,7 +805,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Kroky, které sis poskládal, se smažou a plán se zase spočítá sám.": "The steps you put together will be deleted and the plan will be worked out automatically again.",
 "Zahodit": "Discard",
 "Smazat krok?": "Delete this step?",
-"Krok {0} se z postupu smaže.": "The step {0} will be removed.",
+"Krok {0} se z postupu smaže.": "The {0} step will be removed.",
 "Připrav se":"Get ready","Vezmi konvici, hned začneš lít":"Pick up the kettle, you are about to pour","Za {0} s lij do {1} g":"In {0} s, pour to {1} g",
 "Nechat": "Keep",
 "Vrátit": "Restore",
@@ -836,7 +836,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "K tomuhle mlýnku nemám ověřené číslo. Vezmi střed rozsahu pro filtr z návodu.":"I have no verified number for this grinder. Take the middle of the filter range in its manual.",
 "Výrobce doporučuje pro filtr {0}.":"The maker recommends {0} for filter.",
 "Odhad, průvodci uvádějí {0}. Dolaď ho podle chuti.":"An estimate, guides give {0}. Adjust it to taste.",
-"Číslo jsou otáčky od nuly.":"The number is turns from zero.",
+"Číslo udává otáčky od nuly.":"The number is turns from zero.",
 "Dokud číslo nedoplníš, platí {0}.":"Until you add a number, {0} stays in use.",
 "Další značky":"Other brands",
 "Zdroj":"Source",
@@ -869,7 +869,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Tomuhle výběru žádná káva neodpovídá.":"No coffee matches this selection.",
 "Zobrazit všechny":"Show all",
 "Přidej svou první kávu":"Add your first coffee",
-"Nahraj PDF stránky, kde sis kávu koupil, a dostaneš návrh receptu. Pak tě stopkami provede každým litím.":"Upload a PDF of the page where you bought your coffee and get a suggested recipe. The timer then guides you through every pour.",
+"Nahraj PDF stránky, kde sis kávu koupil, a dostaneš návrh receptu. Stopky tě pak provedou každým litím.":"Upload a PDF of the page where you bought your coffee and get a suggested recipe. The timer then guides you through every pour.",
 "Načíst hotové kávy":"Load ready-made coffees",
 "Přidat kávu":"Add coffee",
 "Zpět":"Back",
@@ -918,8 +918,8 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "nepovinné":"optional",
 "Datum pražení (nepovinné)":"Roast date (optional)",
 "Odkaz na stránku kávy (nepovinné)":"Link to the coffee page (optional)",
-"U kávy se pak otevře přes Stránka kávy. Údaje z webu aplikace sama nenačte, na to použij PDF nebo text nahoře.":"It opens from the coffee under Coffee page. The app cannot read details from the web by itself, so use a PDF or text above for that.",
-"Barva kávy":"Coffee colour",
+"U kávy ho pak otevřeš tlačítkem Stránka kávy. Údaje z webu aplikace sama nenačte, na to použij PDF nebo text nahoře.":"It opens from the coffee under Coffee page. The app cannot read details from the web by itself, so use a PDF or text above for that.",
+"Barva kávy":"Coffee color",
 "Recept":"Recipe",
 "Je to odhad pro první šálek, všechno můžeš přepsat. Proč je takový:":"This is an estimate for your first cup and you can change everything. Why it looks like this:",
 "Navrhnout recept znovu":"Suggest the recipe again",
@@ -947,7 +947,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Vyber si jeden způsob, stačí PDF, nebo text. Můžeš je i přeskočit a údaje zadat ručně níž.":"Pick one: a PDF or text is enough. You can also skip both and enter the details by hand below.",
 "Návod nebo stránka mlýnku v PDF":"Grinder manual or page as a PDF",
 "Popis mlýnku nebo tabulka nastavení":"Grinder description or settings table",
-"např. V60: 20-26 kliků, 25 µm na klik":"e.g. V60: 20-26 clicks, 25 µm per click",
+"např. V60: 20–26 kliků, 25 µm na klik":"e.g. V60: 20–26 clicks, 25 µm per click",
 "Jak se nastavuje":"How it is adjusted",
 "na kliky od nuly":"clicks from zero",
 "podle čísla na stupnici":"number on a dial",
@@ -1022,7 +1022,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Moc ostrá":"Too sharp",
 "Málo ovocná":"Not fruity enough",
 "Moc likérová":"Too boozy",
-"Washed: plná teplota, tenký proud a důkladné zakroužení.":"Washed: full temperature, a thin stream and more mixing.",
+"Washed: plná teplota, tenký proud a důkladné zakroužení.":"Washed: full temperature, a thin stream and a thorough swirl.",
 "Honey: o stupeň chladnější voda než u washed.":"Honey: water one degree cooler than for washed.",
 "Červená nebo černá honey: víc cukrů z dužiny, chladnější voda.":"Red or black honey: more sugars from the fruit, cooler water.",
 "Natural: chladnější voda a jemnější lití, aby káva zůstala čistá.":"Natural: cooler water and gentler pours to keep the cup clean.",
@@ -1030,7 +1030,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Co-ferment nebo infused: výrazné aroma se uvolní rychle, proto chladněji, hruběji a kratší čas.":"Co-ferment or infused: strong aromas come out fast, so cooler, coarser and shorter.",
 "Wet-hulled: měkké zrno, chladnější voda, hrubší mletí a o trochu víc kávy.":"Wet-hulled: soft beans, cooler water, a coarser grind and slightly more coffee.",
 "Monsooned: nabobtnalé zrno, výrazně chladnější voda a hrubší mletí.":"Monsooned: swollen beans, much cooler water and a coarser grind.",
-"Zrálá v sudu: chladněji a jemně, aby sud nepřebil kávu. Tady je málo zdrojů, ber to volně.":"Barrel aged: cooler and gentle so the barrel does not overpower the coffee. Sources are scarce here, so treat it loosely.",
+"Zrálá v sudu: chladněji a jemně, aby sud nepřebil kávu. Zdrojů je k tomu málo, ber to s rezervou.":"Barrel aged: cooler and gentle so the barrel does not overpower the coffee. Sources are scarce here, so treat it loosely.",
 "Zpracování neznám, začínám uprostřed.":"Process unknown, starting in the middle.",
 "Velmi světlé pražení: skoro vroucí voda a jemnější mletí.":"Very light roast: water just off the boil and a finer grind.",
 "Světlé pražení: horká voda, kolem 95 °C.":"Light roast: hot water, around 95 °C.",
@@ -1080,7 +1080,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "jen {0}":"only {0}",
 "Datum pražení je v budoucnosti, zkontroluj ho.":"The roast date is in the future, please check it.",
 "Ještě odpočívá, lepší bude od {0}. dne.":"Still resting, better from day {0}.",
-"Přes 6 týdnů, aroma může slábnout.":"Over 6 weeks, the aroma may be fading.",
+"Je to přes 6 týdnů, aroma už může slábnout.":"Over 6 weeks, the aroma may be fading.",
 "Po pražení je dost odpočatá.":"It has rested long enough.",
 "Upraženo dnes. ":"Roasted today. ",
 "Mlýnek: {0}, {1}":"Grinder: {0}, {1}",
@@ -1107,13 +1107,13 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Jednou jemně zakruž dripperem":"Swirl the dripper gently once",
 "Až voda proteče a přestane kapat, zmáčkni Hotovo. Uloží se čas a poradím ti, co příště změnit.":"When the water has drained and the dripping stops, press Done. It saves the time and tells you what to change next.",
 "Až voda proteče a přestane kapat, zmáčkni Hotovo. Uloží se čas a dostaneš radu na příště.":"When the water has drained and the dripping stops, press Done. It saves the time and gives you advice for next time.",
-"Moje poznámky":"My notes","Co ti chutnalo, co příště zkusit jinak...":"What you liked, what to try next time...",
+"Moje poznámky":"My notes","Co ti chutnalo, co příště zkusit jinak…":"What you liked, what to try next time…",
 "{0} lij do {1} g, za {2} s":"{0} pour to {1} g, in {2} s",
 "Cíl {0} překročen o {1} s":"Target {0} passed by {1} s",
 "Cíl {0}, zbývá {1}":"Target {0}, {1} left",
 "Cíl byl {0}, čas sedí.":"The target was {0}, right on time.",
-"Cíl byl {0}, o {1} s rychleji.":"The target was {0}, {1} s faster.",
-"Cíl byl {0}, o {1} s pomaleji.":"The target was {0}, {1} s slower.",
+"Cíl byl {0}, káva protekla o {1} s rychleji.":"The target was {0}, the coffee drained {1} s faster.",
+"Cíl byl {0}, káva protekla o {1} s pomaleji.":"The target was {0}, the coffee drained {1} s slower.",
 "Sedí":"Just right",
 "Kyselá, vodová":"Sour, watery",
 "Sem vlož zkopírovanou zálohu":"Paste your copied backup here",
@@ -1132,12 +1132,12 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Neznáš nějaký pojem?":"Not sure about a word?",
 "Klepni na slovo podtržené tečkami a dozvíš se, co znamená. Všechny pojmy pohromadě najdeš v Nastavení ve slovníčku.":"Tap a word with a dotted underline to see what it means. All the terms together are in the glossary in Settings.",
 "Ohodnotit kávu":"Rate this coffee","Změnit hodnocení":"Change rating","Zatím bez hodnocení":"Not rated yet",
-"Zkušenost s V60":"V60 experience","Začínám":"I am new to it","Už to umím":"I know my way","Co se změní":"What changes","Jak dobře znáš přípravu na V60?":"How well do you know V60 brewing?",
-"Podle toho ti aplikace bude víc, nebo míň napovídat. Recept je vždycky stejný a v Nastavení to kdykoliv změníš.":"The app will guide you more or less based on this. The recipe is always the same and you can change this any time in Settings.",
+"Zkušenost s V60":"V60 experience","Začínám":"I am new to it","Už to umím":"I know my way around","Co se změní":"What changes","Jak dobře znáš přípravu na V60?":"How well do you know V60 brewing?",
+"Podle toho ti bude aplikace víc, nebo míň napovídat. Recept je vždycky stejný a v Nastavení to kdykoliv změníš.":"The app will guide you more or less based on this. The recipe is always the same and you can change this any time in Settings.",
 "Celé pokyny a vysvětlené pojmy":"Full instructions and terms explained","Stručné pokyny bez vysvětlování":"Short prompts without explanations",
 "Stejné pro oba":"The same for both",
-"Než začneš je na začátku rozbalené. Při lití uvidíš celé pokyny a odborná slova jdou rozkliknout.":"Before you start is open at first. While pouring you see full instructions, and coffee terms can be tapped.",
-"Než začneš je na začátku sbalené. Při lití uvidíš jen krátké pokyny s ikonkou. Rozkliknout jdou jen odrůdy, ostatní pojmy zůstanou ve slovníčku.":"Before you start is folded at first. While pouring you see only short prompts with an icon. Only varieties can be tapped, the other terms stay in the glossary.",
+"Políčko Než začneš je na začátku rozbalené. Při lití uvidíš celé pokyny a odborná slova jdou rozkliknout.":"The Before you start box is open at first. While pouring you see full instructions, and coffee terms can be tapped.",
+"Políčko Než začneš je na začátku sbalené. Při lití uvidíš jen krátké pokyny s ikonkou. Rozkliknout jdou jen odrůdy, ostatní pojmy zůstanou ve slovníčku.":"The Before you start box is folded at first. While pouring you see only short prompts with an icon. Only varieties can be tapped, the other terms stay in the glossary.",
 "Recept, stopky, rady po přípravě i všechny funkce.":"The recipe, the timer, the advice after brewing and all the features.",
 "Vezmi konvici":"Pick up the kettle","Potom Hotovo":"Then press Done","Krouživě, výš":"Spiral, higher","Krouživě, jemně":"Spiral, gently","Nízko, jemně":"Low, gently","Jemně, párkrát":"Gently, a few times","Jednou zakruž":"Swirl once","Lžičkou":"With a spoon",
 "Víc kávy na stejné množství vody udělá kávu silnější.":"More coffee for the same water makes it stronger.","Míň kávy na stejné množství vody udělá kávu slabší.":"Less coffee for the same water makes it weaker.",
@@ -1169,11 +1169,11 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Claude údaje doplnil":"Claude filled in the details",
 "Zkontrolovat údaje":"Check the details",
 "Vyplnit ručně":"Fill in by hand",
-"Údaje o kávě jsem nerozpoznal.":"I could not recognise any coffee details.",
-"Údaje o mlýnku jsem nerozpoznal.":"I could not recognise any grinder details.",
+"Údaje o kávě jsem nerozpoznal.":"I could not recognize any coffee details.",
+"Údaje o mlýnku jsem nerozpoznal.":"I could not recognize any grinder details.",
 "Doplň je ručně níž.":"Fill them in by hand below.",
 "Recept je spočítaný. Vyplněná pole jsou níž označená, zkontroluj je podle etikety a zbytek doplň.":"The recipe is ready. Filled fields are marked below, check them against the label and add the rest.",
-"Údaje o kávě jsem nerozpoznal. ":"I could not recognise any coffee details. ",
+"Údaje o kávě jsem nerozpoznal. ":"I could not recognize any coffee details. ",
 "Zpracování vyber ručně. ":"Choose the process by hand. ",
 "Zkontroluj to podle etikety a zbytek doplň.":"Check it against the label and fill in the rest.",
 "Nejdřív vlož text.":"Paste some text first.",
@@ -1210,7 +1210,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Na V60 {0}":"For V60: {0}",
 "posun na klik":"microns per click",
 "nastavení na V60":"V60 setting",
-"Údaje o mlýnku jsem nerozpoznal. ":"I could not recognise any grinder details. ",
+"Údaje o mlýnku jsem nerozpoznal. ":"I could not recognize any grinder details. ",
 "Zkontroluj to podle návodu.":"Check it against the manual.",
 "Nastavení na V60 doplň ručně.":"Enter the V60 setting by hand.",
 "V tomhle PDF není text, nejspíš je to jen obrázek. Údaje doplň ručně.":"This PDF has no text, it is probably just an image. Fill in the details by hand.",
@@ -1288,7 +1288,7 @@ const millOpts=(L,end='')=>{const by={};for(const [id,x] of Object.entries(MILL)
   for(const k in by)by[k].sort((a,b)=>a.n.localeCompare(b.n,'cs',{numeric:true}));return G('Vlastní',L)+Object.keys(by).sort((a,b)=>(a==='Další značky')-(b==='Další značky')||a.localeCompare(b,'cs')).map(k=>G(k,by[k])).join('')+end};
 // Co o čísle vím: rozsah výrobce, odhad, nebo nic
 const millTip=(id,link)=>{const x=MILL[id];if(!x)return '';if(!x.base)return esc(T('K tomuhle mlýnku nemám ověřené číslo. Vezmi střed rozsahu pro filtr z návodu.'));if(!x.q)return '';
-  const rg=db.lang==='en'?x.rg.replace(/,/g,'.'):x.rg;return esc(T(x.q===1?'Výrobce doporučuje pro filtr {0}.':'Odhad, průvodci uvádějí {0}. Dolaď ho podle chuti.',rg)+(x.t?' '+T('Číslo jsou otáčky od nuly.'):''))+(link?` <a href="${x.l}" target="_blank" rel="noopener">${esc(T('Zdroj'))}</a>`:'')};
+  const rg=db.lang==='en'?x.rg.replace(/,/g,'.'):x.rg;return esc(T(x.q===1?'Výrobce doporučuje pro filtr {0}.':'Odhad, průvodci uvádějí {0}. Dolaď ho podle chuti.',rg)+(x.t?' '+T('Číslo udává otáčky od nuly.'):''))+(link?` <a href="${x.l}" target="_blank" rel="noopener">${esc(T('Zdroj'))}</a>`:'')};
 const PAL=['#ff9a4a','#b99fe8','#bfd564','#f4868f','#f3b548','#8fcbe0','#dcae90','#f7d64a','#ffb3a0','#f59ac0','#d9b3f0','#9fb4f2','#7fd3c1','#93cf86','#d8cfc0','#c3a98f'];
 const CNAME=['oranžová','fialová','limetková','růžovočervená','medová','modrá','karamelová','žlutá','broskvová','růžová','světle fialová','modrofialová','tyrkysová','zelená','smetanová','kávová'];
 // Pravidla receptu. Teplota a čas vychází z pražení, ostatní je posouvá.
@@ -1302,7 +1302,7 @@ const BASE={
  coferment:[-5,1,-25,'Moc parfémová',.06,1,'co-ferment','Co-ferment nebo infused: výrazné aroma se uvolní rychle, proto chladněji, hruběji a kratší čas.'],
  wethulled:[-4,.5,-10,'Zemitá, těžká',.0625,0,'wet-hulled','Wet-hulled: měkké zrno, chladnější voda, hrubší mletí a o trochu víc kávy.'],
  monsooned:[-6,1,-10,'Zemitá, těžká',.06,0,'monsooned','Monsooned: nabobtnalé zrno, výrazně chladnější voda a hrubší mletí.'],
- aged:[-4,.5,-10,'Těžká, dřevitá',.06,1,'zrálá v sudu','Zrálá v sudu: chladněji a jemně, aby sud nepřebil kávu. Tady je málo zdrojů, ber to volně.'],
+ aged:[-4,.5,-10,'Těžká, dřevitá',.06,1,'zrálá v sudu','Zrálá v sudu: chladněji a jemně, aby sud nepřebil kávu. Zdrojů je k tomu málo, ber to s rezervou.'],
  '':[-1,0,-5,'Těžká, nečistá',.06,0,'','Zpracování neznám, začínám uprostřed.']};
 // Pražení: [teplota, mletí, čas, od kolikátého dne je odpočinutá, vysvětlení]
 const RST={
@@ -1444,7 +1444,7 @@ const WORD=['Nepitelná','Hodně špatná','Špatná','Slabá','Podprůměrná',
 // Slovníček: klíč: [skupina, česky, vysvětlení, anglicky, vysvětlení, co hledat v textech aplikace]
 // Skupiny: b příprava, p zpracování, r pražení, s druh, v odrůda. Vysvětlení píše obecné znalosti, u odrůd podle katalogu World Coffee Research
 const GL={
-bloom:['b','Bloom','První malé zalití. Čerstvá káva při něm uvolní oxid uhličitý, který v ní zůstal po pražení, nabobtná a začne bublat. Česky se říká, že káva kvete. Další voda se pak do ní dostane rovnoměrněji.','Bloom','The first small pour. Fresh coffee releases the carbon dioxide left from roasting, swells and bubbles. The next water then soaks in more evenly.','bloom'],
+bloom:['b','Bloom','První malé zalití. Čerstvá káva při něm uvolní oxid uhličitý, který v ní zůstal po pražení, nabobtná a začne bublat. Česky se říká, že káva kvete. Další voda se do ní pak dostane rovnoměrněji.','Bloom','The first small pour. Fresh coffee releases the carbon dioxide left from roasting, swells and bubbles. The next water then soaks in more evenly.','bloom'],
 dripper:['b','Dripper','Kužel, do kterého se vkládá papírový filtr a sype káva. V60 je dripper od japonské značky Hario.','Dripper','The cone that holds the paper filter and the coffee. The V60 is a dripper made by the Japanese brand Hario.','dripper(?:em|u|y)?'],
 swirl:['b','Zakroužení (swirl)','Vezmi dripper do ruky a jemně s ním zakruž, jako když se točí víno ve sklence. Všechna káva se smočí a její povrch se srovná.','Swirl','Hold the dripper and move it gently in a circle, like wine in a glass. All the coffee gets wet and its surface levels out.','zakruž|swirl'],
 spiral:['b','Lití krouživým pohybem','Lij tenkým proudem v kruzích od středu ven a zase zpátky. Voda se dostane ke vší kávě. Na papír nelij, stekla by kolem kávy rovnou dolů.','Pouring in a spiral','Pour a thin stream from the center outward and back again. The water reaches all the coffee. Avoid the paper, the water would run past the coffee straight down.','krouživým pohybem|in a spiral|in spirals'],
@@ -1459,7 +1459,7 @@ anaerobic:['p','Anaerobic','Káva fermentuje, tedy kvasí, v uzavřené nádobě
 carbonic:['p','Carbonic maceration','Celé kávové třešně fermentují v nádobě naplněné oxidem uhličitým. Postup pochází z výroby vína.','Carbonic maceration','Whole coffee cherries ferment in a tank filled with carbon dioxide. The method comes from winemaking.','carbonic'],
 coferment:['p','Co-ferment','Káva fermentuje společně s něčím dalším, třeba s ovocem. Chuť je pak hodně výrazná.','Co-ferment','The coffee ferments together with something else, such as fruit. The flavor is then very intense.','co-ferment'],
 infused:['p','Infused','Do kávy se aroma přidalo, třeba z ovoce nebo koření. Chuť tedy nepochází jen ze samotného zrna.','Infused','An aroma was added to the coffee, for example from fruit or spices. The flavor does not come from the bean alone.','infused'],
-thermal:['p','Thermal shock','Zrno se při zpracování střídavě omyje teplou a studenou vodou. Má to v něm udržet víc aroma.','Thermal shock','During processing the beans are washed with warm and then cold water. It is meant to keep more aroma in them.','thermal shock'],
+thermal:['p','Thermal shock','Zrno se při zpracování střídavě omyje teplou a studenou vodou. Má to v něm udržet víc aromatu.','Thermal shock','During processing the beans are washed with warm and then cold water. It is meant to keep more aroma in them.','thermal shock'],
 wethulled:['p','Wet-hulled','Zrno se loupe ještě vlhké a dosuší se až potom. Typické pro Indonésii. Chuť bývá těžká, zemitá a málo kyselá.','Wet-hulled','The bean is hulled while still damp and finishes drying afterwards. Typical of Indonesia. The taste tends to be heavy, earthy and low in acidity.','wet-hulled'],
 monsooned:['p','Monsooned','Zelená káva se v Indii nechá týdny ve vlhkém monzunovém větru. Nabobtná, ztratí kyselost a chutná zemitě.','Monsooned','Green coffee is left for weeks in the humid monsoon wind in India. It swells, loses acidity and tastes earthy.','monsooned'],
 aged:['p','Zrálá v sudu','Zelená káva ležela před pražením v sudu, často po rumu nebo whisky, a natáhla jeho vůni.','Barrel aged','Before roasting, the green coffee rested in a barrel, often from rum or whisky, and took on its aroma.','zrálá v sudu|barrel aged'],
@@ -1469,40 +1469,40 @@ omni:['r','Omni','Střední pražení, které má fungovat na filtr i na espress
 espresso:['r','Na espresso','Středně tmavé pražení, víc do čokolády a karamelu, míň kyselé. Na V60 jde taky, jen s chladnější vodou.','Espresso roast','A medium dark roast, more chocolate and caramel, less acidity. It works on a V60 too, just with cooler water.',''],
 dark:['r','Tmavé','Hodně upražená káva, hořčí a s kouřovými tóny. Extrahuje se snadno, proto chce chladnější vodu.','Dark','A heavily roasted coffee, more bitter, with smoky notes. It extracts easily, so it needs cooler water.',''],
 arabica:['s','Arabika','Nejrozšířenější druh kávy. Proti robustě má jemnější chuť, víc kyselosti a míň kofeinu.','Arabica','The most common coffee species. Compared with robusta it is finer in taste, more acidic and lower in caffeine.',''],
-robusta:['s','Robusta (canephora)','Odolnější druh kávy. Je hořčí, má plnější tělo a víc kofeinu než arabika.','Robusta (canephora)','A hardier coffee species. It is more bitter, fuller and has more caffeine than arabica.','robusta'],
+robusta:['s','Robusta (canephora)','Odolnější druh kávy. Je hořčí, má plnější tělo a víc kofeinu než arabika.','Robusta (canephora)','A hardier coffee species. It is more bitter and fuller-bodied, with more caffeine than arabica.','robusta'],
 liberica:['s','Liberica a excelsa','Vzácné druhy s velkými zrny a netradiční chutí, často po zralém ovoci a dřevu.','Liberica and excelsa','Rare species with large beans and an unusual taste, often of ripe fruit and wood.','liberica|excelsa'],
 decaf:['s','Bezkofeinová','Skoro všechen kofein se odstranil ještě před pražením. Malý zbytek v kávě zůstává.','Decaf','Almost all the caffeine was removed before roasting. A small amount remains.','bezkofeinová|bez kofeinu|decaf|caffeine free'],
 altitude:['s','Nadmořská výška','Výš je chladněji, třešně dozrávají pomaleji a zrno bývá tvrdší a chuťově bohatší.','Altitude','Higher up it is cooler, the cherries ripen more slowly and the beans tend to be harder and richer in flavor.',''],
 bourbon:['v','Bourbon','Jedna ze základních odrůd arabiky, ceněná pro výbornou chuť. Red nebo Yellow označuje barvu zralých třešní.','Bourbon','One of the founding arabica varieties, prized for its excellent taste. Red or Yellow refers to the color of the ripe cherries.','(?:(?:red|yellow|orange|white) )?bourbon'],
 typica:['v','Typica','Spolu s Bourbonem jedna ze dvou odrůd, ze kterých pochází většina arabiky ve světě.','Typica','Together with Bourbon one of the two varieties most of the world\'s arabica comes from.','typica'],
-caturra:['v','Caturra','Nízká přirozená mutace Bourbonu objevená v Brazílii. Rozšířená hlavně v Latinské Americe.','Caturra','A short natural mutation of Bourbon found in Brazil. Common mainly in Latin America.','caturra'],
+caturra:['v','Caturra','Nízce rostoucí přirozená mutace Bourbonu objevená v Brazílii. Rozšířená hlavně v Latinské Americe.','Caturra','A short natural mutation of Bourbon found in Brazil. Common mainly in Latin America.','caturra'],
 catuai:['v','Catuai','Brazilský kříženec odrůd Mundo Novo a Caturra. Nízký a výnosný.','Catuai','A Brazilian cross of Mundo Novo and Caturra. Short and productive.','catuai'],
 castillo:['v','Castillo','Kolumbijská odrůda vyšlechtěná v tamním výzkumném středisku Cenicafé, aby odolala kávové rzi.','Castillo','A Colombian variety bred at the national research center Cenicafé to resist coffee leaf rust.','castillo'],
-tabi:['v','Tabi','Kolumbijský kříženec Typicy, Bourbonu a Timorského hybridu. Odolává rzi a drží dobrou chuť.','Tabi','A Colombian cross of Typica, Bourbon and the Timor Hybrid. It resists rust and keeps a good taste.','tabi'],
-sl28:['v','SL 28','Keňská odrůda vybraná ve Scott Laboratories, odtud SL. Vynikající chuť, ale náchylná k chorobám.','SL 28','A Kenyan variety selected at Scott Laboratories, hence SL. Outstanding taste, but prone to disease.','sl ?28'],
-sl34:['v','SL 34','Keňská odrůda ze Scott Laboratories, odtud SL. Vynikající chuť, ale náchylná k chorobám.','SL 34','A Kenyan variety from Scott Laboratories, hence SL. Outstanding taste, but prone to disease.','sl ?34'],
+tabi:['v','Tabi','Kolumbijský kříženec Typicy, Bourbonu a timorského hybridu. Odolává rzi a drží dobrou chuť.','Tabi','A Colombian cross of Typica, Bourbon and the Timor Hybrid. It resists rust and keeps a good taste.','tabi'],
+sl28:['v','SL 28','Keňská odrůda vybraná ve Scott Laboratories, odtud SL. Má vynikající chuť, ale je náchylná k chorobám.','SL 28','A Kenyan variety selected at Scott Laboratories, hence SL. Outstanding taste, but prone to disease.','sl ?28'],
+sl34:['v','SL 34','Keňská odrůda ze Scott Laboratories, odtud SL. Má vynikající chuť, ale je náchylná k chorobám.','SL 34','A Kenyan variety from Scott Laboratories, hence SL. Outstanding taste, but prone to disease.','sl ?34'],
 batian:['v','Batian','Novější keňská odrůda. Dává hodně kávy, líp odolává chorobám a chutná dobře.','Batian','A newer Kenyan variety. It yields a lot, handles disease better and tastes good.','batian'],
-ruiru:['v','Ruiru 11','Nízká keňská odrůda vyšlechtěná hlavně kvůli odolnosti proti chorobám.','Ruiru 11','A short Kenyan variety bred mainly for resistance to disease.','ruiru ?11'],
+ruiru:['v','Ruiru 11','Nízce rostoucí keňská odrůda vyšlechtěná hlavně kvůli odolnosti proti chorobám.','Ruiru 11','A short Kenyan variety bred mainly for resistance to disease.','ruiru ?11'],
 geisha:['v','Geisha (Gesha)','Odrůda původem z Etiopie, proslavila se v Panamě. Bývá květinová, jemná a drahá.','Geisha (Gesha)','A variety originally from Ethiopia, made famous in Panama. It tends to be floral, delicate and expensive.','geisha|gesha'],
 pacamara:['v','Pacamara','Kříženec ze Salvadoru s velmi velkými zrny.','Pacamara','A cross from El Salvador with very large beans.','pacamara'],
 kurume:['v','Kurume a Welicho','Místní názvy tradičních etiopských odrůd z jihu země. Etiopie jich má obrovské množství.','Kurume and Welicho','Local names of traditional Ethiopian varieties from the south of the country. Ethiopia has a huge number of them.','kurume|welicho|wolisho'],
 heirloom:['v','Heirloom, landrace','Souhrnný název pro místní, často přesně neurčené odrůdy, hlavně z Etiopie.','Heirloom, landrace','An umbrella name for local varieties, often not precisely identified, mainly from Ethiopia.','heirloom|landrace'],
-jarc:['v','Číselné odrůdy (74…)','Etiopské odrůdy vybrané ve výzkumném středisku v Jimmě (JARC). Místo jména mají číslo. 74110 se říká taky Gibirinna a 74112 Serto.','Numbered varieties (74…)','Ethiopian varieties selected at the research center in Jimma (JARC). They carry a number instead of a name. 74110 is also called Gibirinna and 74112 Serto.','(?:jarc[ -]?)?74[01][0-9]{2}|jarc|serto|gibirr?inn?a'],
+jarc:['v','Číselné odrůdy (74…)','Etiopské odrůdy vybrané ve výzkumném středisku v Jimmě (JARC). Místo jména mají číslo. Odrůdě 74110 se říká taky Gibirinna, odrůdě 74112 Serto.','Numbered varieties (74…)','Ethiopian varieties selected at the research center in Jimma (JARC). They carry a number instead of a name. 74110 is also called Gibirinna and 74112 Serto.','(?:jarc[ -]?)?74[01][0-9]{2}|jarc|serto|gibirr?inn?a'],
 pink:['v','Pink Bourbon','Oblíbená odrůda z Kolumbie, květinová a ovocná. Navzdory jménu to podle novějších testů Bourbon nejspíš není, má blíž k etiopským odrůdám.','Pink Bourbon','A popular variety from Colombia, floral and fruity. Despite the name, newer tests suggest it is probably not a Bourbon but closer to Ethiopian varieties.','pink bourbon'],
-pacas:['v','Pacas','Nízká přirozená mutace Bourbonu, objevená v roce 1949 v Salvadoru na farmě rodiny Pacasových.','Pacas','A short natural mutation of Bourbon, found in 1949 on the Pacas family farm in El Salvador.','pacas'],
-sarchi:['v','Villa Sarchi','Nízká přirozená mutace Bourbonu z Kostariky. Hodí se do nejvyšších poloh a snese silný vítr.','Villa Sarchi','A short natural mutation of Bourbon from Costa Rica. It suits the highest altitudes and copes with strong wind.','villa sarchi'],
+pacas:['v','Pacas','Nízce rostoucí přirozená mutace Bourbonu, objevená v roce 1949 v Salvadoru na farmě rodiny Pacasových.','Pacas','A short natural mutation of Bourbon, found in 1949 on the Pacas family farm in El Salvador.','pacas'],
+sarchi:['v','Villa Sarchi','Nízce rostoucí přirozená mutace Bourbonu z Kostariky. Hodí se do nejvyšších poloh a snese silný vítr.','Villa Sarchi','A short natural mutation of Bourbon from Costa Rica. It suits the highest altitudes and copes with strong wind.','villa sarchi'],
 mundonovo:['v','Mundo Novo','Přirozený kříženec Typicy a Bourbonu z Brazílie. Silná, výnosná rostlina, rozšířená v Jižní Americe.','Mundo Novo','A natural cross of Typica and Bourbon from Brazil. A strong, productive plant common in South America.','mundo novo'],
 maragogype:['v','Maragogype','Přirozená mutace Typicy, objevená v roce 1870 u brazilského města Maragogipe. Má obří zrna, proto se jí říká sloní káva.','Maragogype','A natural mutation of Typica, found in 1870 near the Brazilian town of Maragogipe. Its beans are huge, hence the name elephant bean.','maragog[iy]p\\p{L}*'],
-maracaturra:['v','Maracaturra','Kříženec Maragogype a Caturry. Má velká zrna, pěstuje se hlavně v Nikaragui, Salvadoru a Brazílii.','Maracaturra','A cross of Maragogype and Caturra. It has large beans and grows mainly in Nicaragua, El Salvador and Brazil.','maracaturra'],
-catimor:['v','Catimor','Kříženci Caturry a Timorského hybridu, který má v sobě i robustu. Dávají hodně kávy a dobře odolávají rzi.','Catimor','Crosses of Caturra and the Timor Hybrid, which carries some robusta. They yield a lot and resist rust well.','catimor'],
+maracaturra:['v','Maracaturra','Kříženec odrůd Maragogype a Caturra. Má velká zrna, pěstuje se hlavně v Nikaragui, Salvadoru a Brazílii.','Maracaturra','A cross of Maragogype and Caturra. It has large beans and grows mainly in Nicaragua, El Salvador and Brazil.','maracaturra'],
+catimor:['v','Catimor','Kříženci Caturry a timorského hybridu, který má v sobě i robustu. Dávají hodně kávy a dobře odolávají rzi.','Catimor','Crosses of Caturra and the Timor Hybrid, which carries some robusta. They yield a lot and resist rust well.','catimor'],
 parainema:['v','Parainema','Odrůda z Hondurasu, odolná proti rzi a vhodná do středních poloh.','Parainema','A variety from Honduras, resistant to rust and suited to medium altitudes.','parainema'],
 java:['v','Java','Odrůda s etiopskými předky, která se rozšířila přes ostrov Jáva, odtud jméno. Chutná výborně a dobře odolává chorobám.','Java','A variety with Ethiopian ancestors that spread through the island of Java, hence the name. It tastes excellent and handles disease well.','java'],
-mibirizi:['v','Mibirizi','Stará odrůda ze Rwandy a Burundi, nejspíš nejstarší ve Rwandě. Vynikající chuť, snese sucho, ale ne choroby.','Mibirizi','An old variety from Rwanda and Burundi, probably the oldest in Rwanda. Outstanding taste, tolerant of drought but not of disease.','mibirizi'],
+mibirizi:['v','Mibirizi','Stará odrůda ze Rwandy a Burundi, nejspíš nejstarší ve Rwandě. Má vynikající chuť a snese sucho, ale ne choroby.','Mibirizi','An old variety from Rwanda and Burundi, probably the oldest in Rwanda. Outstanding taste, tolerant of drought but not of disease.','mibirizi'],
 sidra:['v','Sidra','Vzácná odrůda z Ekvádoru, oblíbená na soutěžích. Bývá sladká, květinová a ovocná. O jejím původu se odborníci přou.','Sidra','A rare variety from Ecuador, popular at competitions. It tends to be sweet, floral and fruity. Experts still argue about its origin.','sidra'],
 wushwush:['v','Wush Wush','Odrůda pojmenovaná podle oblasti v Etiopii, dnes se pěstuje i v Kolumbii. Bývá ovocná a květinová.','Wush Wush','A variety named after a region in Ethiopia, now also grown in Colombia. It tends to be fruity and floral.','wush ?wush'],
 sudanrume:['v','Sudan Rume','Stará odrůda s výbornou chutí, ale malou úrodou. Často slouží ke křížení, má ji v rodokmenu třeba Batian nebo Ruiru 11.','Sudan Rume','An old variety with an excellent taste but a small crop. It is often used for breeding, Batian and Ruiru 11 have it in their family tree.','sudan rume'],
 laurina:['v','Laurina (Bourbon Pointu)','Přirozená mutace Bourbonu z ostrova Réunion. Má od přírody míň kofeinu, jemnou chuť a špičatá zrna.','Laurina (Bourbon Pointu)','A natural mutation of Bourbon from the island of Réunion. It is naturally lower in caffeine, delicate in taste and has pointed beans.','laurina|bourbon pointu'],
-variety:['v','Odrůda','Je to název odrůdy kávovníku. Tuhle ale aplikace zatím nezná. Jestli tě zajímá víc, zkus si její jméno vyhledat, nebo se zeptej v pražírně.','Variety','This is the name of a coffee plant variety. The app does not know this one yet. If you are curious, try looking its name up or ask the roastery.','']};
+variety:['v','Odrůda','Je to název odrůdy kávovníku. Tuhle ale aplikace zatím nezná. Jestli tě zajímá víc, zkus si její jméno vyhledat nebo se zeptej v pražírně.','Variety','This is the name of a coffee plant variety. The app does not know this one yet. If you are curious, try looking its name up or ask the roastery.','']};
 const GG={b:'Příprava',p:'Zpracování',r:'Pražení',s:'Druh',v:'Odrůdy'};
 const GRE=Object.entries(GL).filter(x=>x[1][5]).map(([k,x])=>[k,new RegExp('^(?:'+x[5]+')$','iu')]),GALL=new RegExp('(^|[^\\p{L}\\d])('+Object.values(GL).map(x=>x[5]).filter(Boolean).join('|')+')(?![\\p{L}\\d])','giu');
 const gkey=t=>(GRE.find(x=>x[1].test(t))||[])[0];
@@ -1577,7 +1577,7 @@ function rested(x){
   const n=new Date(),d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(+m[1],m[2]-1,+m[3]))/864e5),min=Math.max((RST[x.r]||RST.filtr)[3],x.s==='robusta'?7:0);
   if(d<0)return T('Datum pražení je v budoucnosti, zkontroluj ho.');
   const a=d===0?T('Upraženo dnes. '):db.lang==='en'?`Roasted ${d} ${d===1?'day':'days'} ago. `:`Od pražení ${d===1?'uplynul 1 den':d<5?'uplynuly '+d+' dny':'uplynulo '+d+' dní'}. `;
-  return a+(d<min?T('Ještě odpočívá, lepší bude od {0}. dne.',min):d>42?T('Přes 6 týdnů, aroma může slábnout.'):T('Po pražení je dost odpočatá.'));
+  return a+(d<min?T('Ještě odpočívá, lepší bude od {0}. dne.',min):d>42?T('Je to přes 6 týdnů, aroma už může slábnout.'):T('Po pražení je dost odpočatá.'));
 }
 // Vzorová káva: ukáže se jen v prázdném seznamu, nikam se neukládá
 const RAW={id:'vzor',n:'Vzorová káva',o:'Bourbon',p:'washed',f:'jasmín, broskev, med',col:'#8fcbe0',d:15,w:250,t:95,e:180,pc:3,off:0,r:'filtr'},DEMO=build(RAW);
@@ -1586,7 +1586,7 @@ const byId=id=>R.find(x=>x.id===id)||(id===DEMO.id&&!R.length?DEMO:null);
 const dropDemo=()=>{for(const k of ['set','log','rate','cnt','note'])delete db[k][DEMO.id]};
 let tabs=[];
 // Prázdná kartotéka vypadá stejně jako plná: vzorová karta a za ní karta s pozváním
-const invite=()=>`<div class="invite" style="--c:#ff9a4a;--t:1"><i class="tb"><b></b></i><h2>${esc(T('Přidej svou první kávu'))}</h2><p>${esc(T('Nahraj PDF stránky, kde sis kávu koupil, a dostaneš návrh receptu. Pak tě stopkami provede každým litím.'))}</p><p>${esc(T('Karta nahoře je jen vzor, klidně si ho otevři a vyzkoušej. S první kávou zmizí.'))}</p>${PACK?`<button id="pk" class="line">${esc(T('Načíst hotové kávy'))}</button>`:''}</div>`;
+const invite=()=>`<div class="invite" style="--c:#ff9a4a;--t:1"><i class="tb"><b></b></i><h2>${esc(T('Přidej svou první kávu'))}</h2><p>${esc(T('Nahraj PDF stránky, kde sis kávu koupil, a dostaneš návrh receptu. Stopky tě pak provedou každým litím.'))}</p><p>${esc(T('Karta nahoře je jen vzor, klidně si ho otevři a vyzkoušej. S první kávou zmizí.'))}</p>${PACK?`<button id="pk" class="line">${esc(T('Načíst hotové kávy'))}</button>`:''}</div>`;
 function cards(){
   const none=!R.length;$('tools').hidden=$('cards').hidden=none&&CL.wait;$('load').hidden=!(none&&CL.wait);
   $('tomill').setAttribute('aria-label',T('Mlýnek: {0}, {1}',T(mill().n),kl(grind(0))));
@@ -1709,7 +1709,7 @@ function finish(){total=Math.floor(el());run=false;sleep();st='done';
 function result(){
   const d=cur.t-r.end;$('water').style.height='0';
   $('res').textContent=mm(cur.t);
-  $('diff').textContent=Math.abs(d)<=20?T('Cíl byl {0}, čas sedí.',mm(r.end)):T(d<0?'Cíl byl {0}, o {1} s rychleji.':'Cíl byl {0}, o {1} s pomaleji.',mm(r.end),Math.abs(d));
+  $('diff').textContent=Math.abs(d)<=20?T('Cíl byl {0}, čas sedí.',mm(r.end)):T(d<0?'Cíl byl {0}, káva protekla o {1} s rychleji.':'Cíl byl {0}, káva protekla o {1} s pomaleji.',mm(r.end),Math.abs(d));
   $('taste').innerHTML=[...new Set(['Sedí','Moc slabá','Moc silná','Moc kyselá','Moc hořká',r.bad])].map(k=>`<button data-k="${esc(k)}" aria-pressed="${cur.k===k}">${esc(T(k))}</button>`).join('');
   $('adv').textContent=!cur.k?'':cur.k==='Sedí'?T('Nic neměň, příště stejně.'):cur.to&&cur.to.g?(cur.to.g===cur.g?T('Dál už kávu měnit nejde, jsi na kraji rozsahu. Zkus upravit mletí.'):T('Příště {0} g kávy místo {1} g, vody nech stejně. Recept je už přenastavený.',num(cur.to.g),num(cur.g))):cur.to&&cur.to.clk===cur.clk&&cur.to.temp===cur.temp?T('Dál už to měnit nejde, jsi na kraji rozsahu. Zkus jiné množství kávy.'):cur.to?T('Příště {0} místo {1}. Recept je už přenastavený.',cur.to.clk!==cur.clk?kl(cur.to.clk):deg(cur.to.temp),cur.to.clk!==cur.clk?num(cur.clk):cur.temp):'';
   {const w=reason();if(w)$('adv').textContent+=' '+w}
@@ -2441,16 +2441,17 @@ const askLvl=()=>{if(db.lvl||$('lvl').open||document.querySelector('dialog[open]
 $('lvl').onclick=e=>{const b=e.target.closest('[data-lv]');if(b){level(b.dataset.lv);$('lvl').close();show()}};
 $('lvls').onclick=e=>{const b=e.target.closest('[data-lv]');if(b&&b.dataset.lv!==db.lvl){level(b.dataset.lv);show()}};
 $('lvlq').onclick=()=>{$('gl-c').textContent='';$('gl-h').textContent=T('Co se změní');$('gl-a').hidden=true;
-  $('gl-t').innerHTML=`<dl>${[['Začínám','Než začneš je na začátku rozbalené. Při lití uvidíš celé pokyny a odborná slova jdou rozkliknout.'],['Už to umím','Než začneš je na začátku sbalené. Při lití uvidíš jen krátké pokyny s ikonkou. Rozkliknout jdou jen odrůdy, ostatní pojmy zůstanou ve slovníčku.'],['Stejné pro oba','Recept, stopky, rady po přípravě i všechny funkce.']].map(x=>`<dt>${esc(T(x[0]))}</dt><dd>${esc(T(x[1]))}</dd>`).join('')}</dl>`;
+  $('gl-t').innerHTML=`<dl>${[['Začínám','Políčko Než začneš je na začátku rozbalené. Při lití uvidíš celé pokyny a odborná slova jdou rozkliknout.'],['Už to umím','Políčko Než začneš je na začátku sbalené. Při lití uvidíš jen krátké pokyny s ikonkou. Rozkliknout jdou jen odrůdy, ostatní pojmy zůstanou ve slovníčku.'],['Stejné pro oba','Recept, stopky, rady po přípravě i všechny funkce.']].map(x=>`<dt>${esc(T(x[0]))}</dt><dd>${esc(T(x[1]))}</dd>`).join('')}</dl>`;
   $('gls').showModal();$('gl-x').focus({preventScroll:true});ani($('gls'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:200})};
 // Přehled změn: [verze, česky, anglicky, okénka Co je nového]. Nejnovější nahoře, první řádek je verze aplikace (kontroluje ho build.py).
 // Okénka [ikona, nadpis, text, heading, text] mají jen verze s nulou na konci a ukážou se jednou po aktualizaci
 const NEWS=[
-['1.8.1','V Co je nového jde listovat i zpět a Přeskočit je stranou.','What’s new can go back and Skip sits aside.'],
-['1.8.0','Animace přípravy, slovníček pojmů, režimy Začínám a Už to umím, zamčené hodnocení, Co je nového a přehled změn. Než začneš jde sbalit a rada po přípravě vysvětlí proč.','Brewing animation, glossary, New to it and I know my way modes, locked rating, What’s new and the list of changes. Before you start can be folded and the advice after brewing explains why.',[
+['1.8.2','Opravené a uhlazené texty v češtině i angličtině.','Corrected and polished texts in Czech and English.'],
+['1.8.1','V novinkách jde listovat i zpět a Přeskočit je stranou.','You can go back in What’s new and Skip is off to the side.'],
+['1.8.0','Animace přípravy, slovníček pojmů, režimy Začínám a Už to umím, zamčené hodnocení, Co je nového a přehled změn. Políčko Než začneš jde sbalit a rada po přípravě vysvětlí proč.','Brewing animation, glossary, modes for beginners and experienced brewers, locked rating, What’s new and the list of changes. The Before you start box can be folded and the advice after brewing explains why.',[
  ['play','Příprava v animaci','V políčku Než začneš klepni na otazníček a uvidíš celý postup krok za krokem.','Brewing in motion','Tap the question mark in Before you start to see the whole process step by step.'],
  ['book','Slovníček pojmů','Klepni na slovo podtržené tečkami, třeba washed nebo bloom, a dozvíš se, co znamená.','Glossary','Tap a word with a dotted underline, such as washed or bloom, to see what it means.'],
- ['user','Začínám, nebo už to umím','Vyber si, jak moc ti má aplikace napovídat. Kdykoliv to změníš v Nastavení.','New to it, or know your way','Choose how much the app should guide you. You can change it any time in Settings.'],
+ ['user','Začínám, nebo už to umím','Vyber si, jak moc ti má aplikace napovídat. Kdykoliv to změníš v Nastavení.','New to it, or know your way around','Choose how much the app should guide you. You can change it any time in Settings.'],
  ['lock','Hodnocení bez omylů','Šálky reagují až po klepnutí na Ohodnotit kávu, takže hodnocení nezměníš náhodou.','No accidental ratings','The cups respond only after you tap Rate this coffee, so you cannot change a rating by accident.']]],
 ['1.7.2','Úspornější řetěz a okénko o něm v průvodci.','A more compact chain and a guide step about it.'],
 ['1.7.1','Přepočet kávy a vody jako řetěz.','Coffee and water link shown as a chain.'],
