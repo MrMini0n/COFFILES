@@ -478,7 +478,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 
 <dialog id="gls" aria-labelledby="gl-h"><p id="gl-c"></p><h2 id="gl-h"></h2><div id="gl-t"></div><div class="gb"><button id="gl-a" class="line">Celý slovníček</button><button id="gl-x" class="dark">Zavřít</button></div></dialog>
 <dialog id="lvl" aria-labelledby="lv-h"><h2 id="lv-h">Jak dobře znáš přípravu na V60?</h2><p>Podle toho ti aplikace bude víc, nebo míň napovídat. Recept je vždycky stejný a v Nastavení to kdykoliv změníš.</p><button data-lv="new" class="line"><b>Začínám</b><span>Celé pokyny a vysvětlené pojmy</span></button><button data-lv="pro" class="line"><b>Už to umím</b><span>Stručné pokyny bez vysvětlování</span></button></dialog>
-<dialog id="news" aria-labelledby="nw-h"><h2 id="nw-h">Co je nového</h2><div id="nw-b"><div id="nw-i"></div><h3 id="nw-t"></h3><p id="nw-p"></p></div><div id="nw-d" aria-hidden="true"></div><div class="gb"><button id="nw-s" class="line">Přeskočit</button><button id="nw-n" class="dark"></button></div></dialog>
+<dialog id="news" aria-labelledby="nw-h"><button id="nw-s" class="link">Přeskočit</button><h2 id="nw-h">Co je nového</h2><div id="nw-b"><div id="nw-i"></div><h3 id="nw-t"></h3><p id="nw-p"></p></div><div id="nw-d" aria-hidden="true"></div><div class="gb"><button id="nw-z" class="line">Zpět</button><button id="nw-n" class="dark"></button></div></dialog>
 <dialog id="film" aria-labelledby="fm-h"><button id="fm-x" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="fm-h">Než začneš</h2><svg id="fm-v" viewBox="0 -24 320 300" aria-hidden="true"></svg><div id="fm-d" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="fm-p"></p><div id="fm-b"><button id="fm-a" class="line">Zpět</button><button id="fm-n" class="dark">Další</button></div></dialog>
 <dialog id="inst" aria-labelledby="in-h"><img src="icon-192.png" width="84" height="84" alt=""><h2 id="in-h"></h2><p id="in-p"></p><ol id="in-l"></ol><div><button id="in-go" class="dark"></button><button id="in-no" class="line"></button></div></dialog>
 <dialog id="ask" aria-labelledby="ask-h"><h2 id="ask-h"></h2><p id="ask-p"></p><div><button id="ask-no" class="line"></button><button id="ask-ok" class="dark"></button></div></dialog>
@@ -686,6 +686,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 [data-theme=dark] #lvl{box-shadow:0 0 0 2px rgba(246,237,228,.16)}
 /* Co je nového a přehled změn */
 #news{width:min(380px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;box-sizing:border-box;margin:auto;border:0;border-radius:24px;padding:22px 18px 18px;background:var(--paper);color:var(--ink);text-align:center}
+#nw-s{position:absolute;top:12px;right:14px;font-size:15px;z-index:1}#nw-s[hidden]{display:none}#news h2{text-align:left}
 #news::backdrop{background:rgba(28,20,18,.74)}#news h2{font-size:22px;margin:0;opacity:.72}#nw-t{font:700 30px/1.1 'Barlow Condensed','Arial Narrow',sans-serif;margin:0;text-wrap:balance}#nw-p{font-size:17px;line-height:1.4;margin:10px 0 0;min-height:4.2em;text-wrap:pretty}
 #nw-i{width:92px;height:92px;margin:16px auto 14px;border-radius:26px;background:#ff9a4a;color:#1c1412;display:grid;place-items:center}#nw-i svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
 #nw-d{display:flex;justify-content:center;gap:7px;margin:10px 0 14px;min-height:12px}#nw-d i{width:8px;height:8px;border-radius:50%;border:2px solid var(--ink);box-sizing:content-box}#nw-d i.on{background:var(--ink)}
@@ -2445,6 +2446,7 @@ $('lvlq').onclick=()=>{$('gl-c').textContent='';$('gl-h').textContent=T('Co se z
 // Přehled změn: [verze, česky, anglicky, okénka Co je nového]. Nejnovější nahoře, první řádek je verze aplikace (kontroluje ho build.py).
 // Okénka [ikona, nadpis, text, heading, text] mají jen verze s nulou na konci a ukážou se jednou po aktualizaci
 const NEWS=[
+['1.8.1','V Co je nového jde listovat i zpět a Přeskočit je stranou.','What’s new can go back and Skip sits aside.'],
 ['1.8.0','Animace přípravy, slovníček pojmů, režimy Začínám a Už to umím, zamčené hodnocení, Co je nového a přehled změn. Než začneš jde sbalit a rada po přípravě vysvětlí proč.','Brewing animation, glossary, New to it and I know my way modes, locked rating, What’s new and the list of changes. Before you start can be folded and the advice after brewing explains why.',[
  ['play','Příprava v animaci','V políčku Než začneš klepni na otazníček a uvidíš celý postup krok za krokem.','Brewing in motion','Tap the question mark in Before you start to see the whole process step by step.'],
  ['book','Slovníček pojmů','Klepni na slovo podtržené tečkami, třeba washed nebo bloom, a dozvíš se, co znamená.','Glossary','Tap a word with a dotted underline, such as washed or bloom, to see what it means.'],
@@ -2483,14 +2485,14 @@ const VER=NEWS[0][0],newer=(a,b)=>{const p=v=>String(v).split('.').map(Number),x
 const fresh0=()=>NEWS.filter(n=>Array.isArray(n[3])&&n[3].length&&newer(n[0],db.ver||'1.6.1')).flatMap(n=>n[3].map(x=>[n[0],...x])).slice(0,6);
 const NIC={play:'M12 3a9 9 0 100 18 9 9 0 000-18zM10 8.500l5.500 3.500-5.500 3.500z',book:'M4 5.500c3-1.500 6-1 8 .8 2-1.800 5-2.300 8-.8V19c-3-1.500-6-1-8 .8-2-1.800-5-2.300-8-.8zM12 6.500v13',user:'M12 3.500a4 4 0 100 8 4 4 0 000-8zM4.500 20.500c.5-4.500 3.500-6.500 7.500-6.500s7 2 7.500 6.500',lock:'M6 10.500h12v10H6zM8.500 10.500V7.500a3.500 3.500 0 017 0v3M12 14.500v2.500',chain:'M9.500 7H7a5 5 0 000 10h2.500M14.500 7H17a5 5 0 010 10h-2.500M8 12h8',cup:ICON.cup};
 let nList=[],nAt=0;
-function newsView(){const x=nList[nAt],e=db.lang==='en',last=nAt===nList.length-1;$('nw-i').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${NIC[x[1]]||NIC.cup}"/></svg>`;$('nw-t').textContent=x[e?4:2];$('nw-p').textContent=x[e?5:3];
-  $('nw-d').innerHTML=nList.length>1?nList.map((_,i)=>`<i class="${i===nAt?'on':''}"></i>`).join(''):'';$('nw-s').hidden=last;$('nw-n').textContent=T(last?'Rozumím':'Další');ani($('nw-b'),[{opacity:.1,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:220})}
+function newsView(d=1){const x=nList[nAt],e=db.lang==='en',last=nAt===nList.length-1;$('nw-i').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${NIC[x[1]]||NIC.cup}"/></svg>`;$('nw-t').textContent=x[e?4:2];$('nw-p').textContent=x[e?5:3];
+  $('nw-d').innerHTML=nList.length>1?nList.map((_,i)=>`<i class="${i===nAt?'on':''}"></i>`).join(''):'';$('nw-s').hidden=last;$('nw-z').hidden=!nAt;$('nw-n').textContent=T(last?'Rozumím':'Další');ani($('nw-b'),[{opacity:.1,transform:'translateX('+14*d+'px)'},{opacity:1,transform:'none'}],{duration:220})}
 // Po otevření: průvodce novým lidem, novinky po aktualizaci a pak otázka na zkušenost
 let loaded=false;
 const intro=()=>{if(!loaded||view!=='list'||step>=0||st==='run'||document.querySelector('dialog[open]'))return;if(!db.tour){tourStep(0);return}
   nList=fresh0();if(nList.length){nAt=0;newsView();$('news').showModal();$('nw-n').focus({preventScroll:true});ani($('news'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:240});return}
   if(db.ver!==VER){db.ver=VER;save()}askLvl()};
-$('nw-n').onclick=()=>{if(nAt<nList.length-1){nAt++;newsView()}else $('news').close()};$('nw-s').onclick=()=>$('news').close();
+$('nw-n').onclick=()=>{if(nAt<nList.length-1){nAt++;newsView()}else $('news').close()};$('nw-z').onclick=()=>{if(nAt){nAt--;newsView(-1);if(!nAt)$('nw-n').focus({preventScroll:true})}};$('nw-s').onclick=()=>$('news').close();
 $('news').onclose=()=>{db.ver=VER;save();setTimeout(intro,calm()?0:250)};
 addEventListener('hashchange',()=>setTimeout(intro,calm()?60:600));
 $('notes').onclick=()=>{const e=db.lang==='en';$('gl-c').textContent=T('Verze {0}',VER);$('gl-h').textContent=T('Přehled změn');$('gl-a').hidden=true;$('gl-t').innerHTML=`<dl class="pn">${NEWS.map(n=>`<dt>${esc(e&&typeof n[3]==='string'?n[3]:n[0])}</dt><dd>${esc(n[e?2:1])}</dd>`).join('')}</dl>`;
