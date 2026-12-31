@@ -66,7 +66,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 <main id="list">
   <header><button id="tomill"><svg viewBox="0 0 76 83" aria-hidden="true"><g class="crank" fill="currentColor"><path d="M35 23v-4a5.500 5.500 0 015.500-5.500H65a2.750 2.750 0 010 5.500H41v4z"/><rect x="58.500" y="1" width="15" height="14" rx="6.500"/></g><path fill="currentColor" d="M24 30a8 8 0 018-8h12a8 8 0 018 8c0 6-1.500 8-1.500 13S52 51 52 56H24c0-5 1.500-8 1.500-13S24 36 24 30z"/><path fill="currentColor" d="M24 60.500h28l-1 13a8 8 0 01-8 7.500H33a8 8 0 01-8-7.500z"/></svg></button><div id="logo"><h1>COFFILES</h1></div><button id="toset" aria-label="Nastavení"><svg aria-hidden="true"><use href="#gear"/></svg></button></header>
   <div id="tools" hidden>
-    <label>Řadit podle<select id="o-sort"><option value="add">přidání</option><option value="rate">hodnocení</option><option value="abc">abeceda</option><option value="last">poslední vaření</option><option value="cnt">počet vaření</option><option value="roast">čerstvost</option></select></label>
+    <label>Řadit podle<select id="o-sort"><option value="add">přidání</option><option value="rate">hodnocení</option><option value="abc">abeceda</option><option value="last">poslední příprava</option><option value="cnt">počet příprav</option><option value="roast">čerstvost</option></select></label>
     <label>Zobrazit<select id="o-show"></select></label>
     <label id="fq">Hledat<input id="o-q" type="search" placeholder="název, země, chuť" autocomplete="off"></label>
   </div>
@@ -148,13 +148,13 @@ a{color:inherit}
     <h2>Káva</h2>
     <label>Název<input id="f-n" maxlength="60" autocomplete="off"></label>
     <div class="two">
-      <label>Zpracování<select id="f-p"><option value="">Nevím</option><option value="washed">washed (promytá)</option><option value="natural">natural (suchá)</option><option value="honey">honey bílá, žlutá, pulped natural</option><option value="honeydark">honey červená, černá</option><option value="anaerobic">anaerobic, carbonic</option><option value="coferment">co-ferment, infused, thermal shock</option><option value="wethulled">wet-hulled (Indonésie)</option><option value="monsooned">monsooned</option><option value="aged">zrálá v sudu</option></select></label>
-      <label>Pražení<select id="f-r"><option value="ultra">velmi světlé (nordic)</option><option value="filtr">na filtr, světlé</option><option value="omni">omni, střední</option><option value="espresso">na espresso, středně tmavé</option><option value="dark">tmavé</option></select></label>
+      <label for="f-p"><button type="button" class="tm" data-tm="*p">Zpracování</button><select id="f-p"><option value="">Nevím</option><option value="washed">washed (promytá)</option><option value="natural">natural (suchá)</option><option value="honey">honey bílá, žlutá, pulped natural</option><option value="honeydark">honey červená, černá</option><option value="anaerobic">anaerobic, carbonic</option><option value="coferment">co-ferment, infused, thermal shock</option><option value="wethulled">wet-hulled (Indonésie)</option><option value="monsooned">monsooned</option><option value="aged">zrálá v sudu</option></select></label>
+      <label for="f-r"><button type="button" class="tm" data-tm="*r">Pražení</button><select id="f-r"><option value="ultra">velmi světlé (nordic)</option><option value="filtr">na filtr, světlé</option><option value="omni">omni, střední</option><option value="espresso">na espresso, středně tmavé</option><option value="dark">tmavé</option></select></label>
     </div>
     <label>Chuť<input id="f-f" maxlength="90" placeholder="např. jasmín, broskev, čaj" autocomplete="off"></label>
     <label>Země a odrůda (nepovinné)<input id="f-o" maxlength="80" placeholder="např. Panama, Geisha" autocomplete="off"></label>
     <div class="two">
-      <label>Druh<select id="f-s"><option value="">arabika</option><option value="robusta">robusta (canephora)</option><option value="liberica">liberica, excelsa</option><option value="blend">směs s robustou</option></select></label>
+      <label for="f-s"><button type="button" class="tm" data-tm="*s">Druh</button><select id="f-s"><option value="">arabika</option><option value="robusta">robusta (canephora)</option><option value="liberica">liberica, excelsa</option><option value="blend">směs s robustou</option></select></label>
       <label>Kofein<select id="f-k"><option value="">běžná</option><option value="1">bezkofeinová</option></select></label>
       <label>Výška (m n. m.)<input id="f-a" type="number" inputmode="numeric" min="0" max="3000" placeholder="nepovinné"></label>
     </div>
@@ -191,8 +191,11 @@ a{color:inherit}
     <div id="lang" class="two" role="group" aria-label="Jazyk / Language"><button data-l="cs"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#ffffff" d="M0 0h30v10H0z"/><path fill="#d7141a" d="M0 10h30v10H0z"/><path fill="#11457e" d="M0 0l15 10L0 20z"/></svg>Čeština</button><button data-l="en"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.600"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6.600"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="4"/></svg>English</button></div>
     <h2>Vzhled</h2>
     <div id="theme" class="two" role="group" aria-label="Vzhled"><button data-v="light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 100 9 4.500 4.500 0 000-9zM12 1.800v2.400M12 19.800v2.400M1.800 12h2.400M19.800 12h2.400M4.800 4.800l1.700 1.700M17.500 17.500l1.700 1.700M4.800 19.200l1.700-1.700M17.500 6.500l1.700-1.700"/></svg><span>Světlý</span></button><button data-v="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.200A8.800 8.800 0 119.800 3.500a7 7 0 0010.700 10.700z"/></svg><span>Tmavý</span></button></div>
+    <div class="hq"><h2>Zkušenost s V60</h2><button id="lvlq" class="qm" aria-label="Co se změní"><span aria-hidden="true">?</span></button></div>
+    <div id="lvls" class="two" role="group" aria-label="Zkušenost s V60"><button data-lv="new">Začínám</button><button data-lv="pro">Už to umím</button></div>
     <button id="toinst" class="line" hidden></button>
     <button id="tagain" class="line">Spustit průvodce aplikací</button>
+    <button id="glall" class="line">Slovníček kávových pojmů</button>
     <div id="pkb" class="in"><h2>Kávy s připraveným receptem</h2>
     <p id="pkt"></p>
     <div class="two"><button id="pk2" class="dark"></button><button id="pk3" class="line">Vypnout automatické přidávání</button></div></div>
@@ -203,7 +206,7 @@ a{color:inherit}
     <button id="rs" class="line">Obnovit ze zálohy</button>
     <p id="setmsg" role="status"></p>
   </div></section>
-  <footer id="made"><svg aria-hidden="true"><use href="#mark"/></svg><p id="madet"></p><p id="ver"></p></footer>
+  <footer id="made"><svg aria-hidden="true"><use href="#mark"/></svg><p id="madet"></p><p id="ver"></p><button id="notes" class="link">Přehled změn</button></footer>
 </main>
 
 <main id="mills" class="page" hidden>
@@ -309,10 +312,10 @@ a{color:inherit}
         <p id="last"></p>
         <div><h2 id="planh"></h2><div id="plan2" class="plan"></div><button id="tosteps" class="link">Upravit kroky</button></div>
         </div><div class="col">
-        <div class="card"><h2>Než začneš</h2><ol><li>Spař filtr a vodu vylij.</li><li>Nasyp kávu a srovnej ji.</li><li>Vynuluj váhu.</li><li>Vezmi konvici a zmáčkni Start. Po odpočtu 3 sekund začni lít.</li><li>Až voda proteče a přestane kapat, zmáčkni Hotovo. Uloží se čas a dostaneš radu na příště.</li></ol></div>
+        <div class="card" id="before"><button id="how5" aria-label="Ukázat kroky v animaci"><span aria-hidden="true">?</span></button><h2><button id="fold" aria-controls="bef-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span>Než začneš</span></button></h2><ol id="bef-l"><li>Propláchni filtr horkou vodou, nejlépe hned po varu, a pak ji vylij.</li><li>Nasyp kávu a srovnej ji.</li><li>Vynuluj váhu.</li><li>Vezmi konvici a zmáčkni Start. Po odpočtu 3 sekund udělej bloom. Lij pomalu krouživým pohybem od středu ven a zpátky.</li><li>Až voda proteče a přestane kapat, zmáčkni Hotovo. Uloží se čas a dostaneš radu na příště.</li></ol></div>
         <div class="rate" data-r="1"><h2 style="font-size:26px;margin:0">Hodnocení kávy</h2><div class="top"><span class="num val"></span><span class="word"></span></div>
           <div class="bars"><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><input id="rate-1" type="range" min="0" max="10" step="1" aria-label="Hodnocení kávy od 0 do 10"></div>
-          <div class="ends"><button data-v="0">0 bodů</button><button data-v="">Zrušit hodnocení</button></div></div>
+          <div class="ends"><button data-v="0">0 bodů</button><button data-v="">Zrušit hodnocení</button></div><button class="line re"></button></div>
         <label class="note"><span>Moje poznámky</span><textarea id="note-1" maxlength="2000" rows="2" placeholder="Co ti chutnalo, co příště zkusit jinak..."></textarea></label>
         <div class="links"><button id="toedit" class="link">Upravit kávu</button><a id="page" class="link" target="_blank" rel="noopener">Stránka kávy</a></div>
       </div></section>
@@ -342,7 +345,7 @@ a{color:inherit}
         </div><div class="col">
         <div class="rate" data-r="2"><h2 style="font-size:26px;margin:0">Hodnocení kávy</h2><div class="top"><span class="num val"></span><span class="word"></span></div>
           <div class="bars"><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><input id="rate-2" type="range" min="0" max="10" step="1" aria-label="Hodnocení kávy od 0 do 10"></div>
-          <div class="ends"><button data-v="0">0 bodů</button><button data-v="">Zrušit hodnocení</button></div></div>
+          <div class="ends"><button data-v="0">0 bodů</button><button data-v="">Zrušit hodnocení</button></div><button class="line re"></button></div>
         <label class="note"><span>Moje poznámky</span><textarea id="note-2" maxlength="2000" rows="2" placeholder="Co ti chutnalo, co příště zkusit jinak..."></textarea></label>
         <div id="hbox"><h2>Předchozí šálky</h2><ul id="hist"></ul></div></div>
       </section>
@@ -437,7 +440,8 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 .rate{max-width:360px;margin:0 auto;width:100%}
 #prep .rate{padding:0}
 .rate .top{justify-content:center}.rate .ends{justify-content:center;gap:22px}
-.rate .bars svg.on{animation:pop .22s ease-out}
+.rate .bars svg.on{animation:pop .22s ease-out}.rate:not(.open) .bars svg.on{animation:none}
+.rate input:disabled{pointer-events:none}.rate.open .bars,.rate.open input{touch-action:none}.rate .ends[hidden]{display:none}.rate .re{justify-self:center;padding:10px 22px}.rate .re[hidden]{display:none}
 @keyframes pop{50%{transform:scale(1.18) translateY(-2px)}}
 /* stopky */
 #water{border:0}#water svg{position:absolute;left:0;bottom:100%;margin-bottom:-1px;width:200%;height:14px;animation:wave 5s linear infinite}
@@ -468,10 +472,14 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
     <button id="rst">Zrušit</button>
     <button id="fin">Hotovo</button>
     <button id="go">Start</button>
-    <button id="again" hidden>Uvařit znovu</button>
+    <button id="again" hidden>Připravit znovu</button>
   </div>
 </main>
 
+<dialog id="gls" aria-labelledby="gl-h"><p id="gl-c"></p><h2 id="gl-h"></h2><div id="gl-t"></div><div class="gb"><button id="gl-a" class="line">Celý slovníček</button><button id="gl-x" class="dark">Zavřít</button></div></dialog>
+<dialog id="lvl" aria-labelledby="lv-h"><h2 id="lv-h">Jak dobře znáš přípravu na V60?</h2><p>Podle toho ti aplikace bude víc, nebo míň napovídat. Recept je vždycky stejný a v Nastavení to kdykoliv změníš.</p><button data-lv="new" class="line"><b>Začínám</b><span>Celé pokyny a vysvětlené pojmy</span></button><button data-lv="pro" class="line"><b>Už to umím</b><span>Stručné pokyny bez vysvětlování</span></button></dialog>
+<dialog id="news" aria-labelledby="nw-h"><h2 id="nw-h">Co je nového</h2><div id="nw-b"><div id="nw-i"></div><h3 id="nw-t"></h3><p id="nw-p"></p></div><div id="nw-d" aria-hidden="true"></div><div class="gb"><button id="nw-s" class="line">Přeskočit</button><button id="nw-n" class="dark"></button></div></dialog>
+<dialog id="film" aria-labelledby="fm-h"><button id="fm-x" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="fm-h">Než začneš</h2><svg id="fm-v" viewBox="0 -24 320 300" aria-hidden="true"></svg><div id="fm-d" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="fm-p"></p><div id="fm-b"><button id="fm-a" class="line">Zpět</button><button id="fm-n" class="dark">Další</button></div></dialog>
 <dialog id="inst" aria-labelledby="in-h"><img src="icon-192.png" width="84" height="84" alt=""><h2 id="in-h"></h2><p id="in-p"></p><ol id="in-l"></ol><div><button id="in-go" class="dark"></button><button id="in-no" class="line"></button></div></dialog>
 <dialog id="ask" aria-labelledby="ask-h"><h2 id="ask-h"></h2><p id="ask-p"></p><div><button id="ask-no" class="line"></button><button id="ask-ok" class="dark"></button></div></dialog>
 <div id="tour" hidden><div id="dim"></div><div id="ring"></div><div id="tip" role="dialog" aria-modal="true" aria-labelledby="t-h" tabindex="-1">
@@ -639,15 +647,14 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #cols{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important}#cols button{min-height:44px}
 @media(max-width:350px){.set b.big{font-size:15px!important}#cups>span{font-size:15px;line-height:1.15}#cups{gap:6px;padding-inline:8px}#cups button{width:40px;flex:none}#cups>div{gap:4px}}
 #sett:not([hidden]){display:flex;flex-direction:column;min-height:calc(100*var(--vh))}
-#made{margin-top:auto;padding:20px 18px 28px;display:grid;justify-items:center;gap:6px;text-align:center;font-size:15px}#ver{font-size:14px;opacity:.75;margin:2px 0 0}#made svg{width:48px;height:48px}#made p{margin:0}#made b{font-weight:700}
+#made{margin-top:auto;padding:20px 18px 28px;display:grid;justify-items:center;gap:6px;text-align:center;font-size:15px}#ver{font-size:14px;opacity:.75}#notes{font-size:14px;min-height:44px;margin-top:-6px}#made svg{width:48px;height:48px}#made p{margin:0}#made b{font-weight:700}
 :is(#cards button[data-id],#bar){--ink:var(--on);--paper:#fff;color:var(--on)}
 #add{background:var(--page);color:var(--ink);border:0;box-shadow:0 -4px 14px rgba(28,20,18,.16)}#add:focus-visible{outline-color:var(--ink)}
 @media(min-width:600px) and (orientation:landscape){#add{border:2px solid var(--ink);box-shadow:none}}
 #theme{gap:0!important;width:100%;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
-#theme button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px!important;flex:1;border-radius:0;min-height:56px;background:#fff;color:#1c1412}
-#theme button[data-v=dark]{background:#17110f;color:#f6ede4}
+#theme button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px!important;flex:1;border-radius:0;min-height:52px}
+#theme button[aria-pressed=true]{background:var(--ink);color:var(--inv)}
 #theme svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#theme button[data-v=light]{border-radius:13px 0 0 13px}#theme button[data-v=dark]{border-radius:0 13px 13px 0}
 #theme button[aria-pressed=true] svg{fill:#ff9a4a}
 #theme button:focus-visible{outline-color:currentColor;outline-offset:-8px}
 [data-theme=dark] #ctl{box-shadow:inset 0 2px 0 rgba(246,237,228,.14)}[data-theme=dark] .page header{border-bottom:2px solid rgba(246,237,228,.14)}[data-theme=dark] :is(#ask,#tip){box-shadow:0 0 0 2px rgba(246,237,228,.16)}
@@ -664,6 +671,52 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
   :is(#edit,#mled) section{padding-inline:clamp(18px,3vw,56px)}
 }
 @media(min-width:900px) and (min-height:760px) and (orientation:landscape){#src .in{position:sticky;top:20px}}
+/* Úroveň: začátečník (new), zkušený (pro) */
+#before h2{padding:0 34px}#fold{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:-8px 0;padding:0;background:none;font:inherit;color:inherit}
+#fold svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#fold[aria-expanded=false] svg{transform:rotate(-90deg)}
+#bef-l[hidden]{display:none}
+[data-lvl=pro] label>.tm{text-decoration:none;pointer-events:none}
+.hq{display:flex;align-items:center;justify-content:center;gap:4px}.hq h2{margin:0}
+.qm{width:44px;min-height:44px;height:44px;padding:0;background:none;display:grid;place-items:center}.qm span{width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 18px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--ink)}
+#lvls{gap:0!important;width:100%;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}#lvls button{flex:1;border-radius:0;min-height:52px;padding:10px 6px!important}#lvls button[aria-pressed=true]{background:var(--ink);color:var(--inv)}
+#lvl{width:min(400px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;box-sizing:border-box;margin:auto;border:0;border-radius:24px;padding:24px 18px 18px;background:var(--paper);color:var(--ink);text-align:center}
+#lvl::backdrop{background:rgba(28,20,18,.74)}#lvl h2{font-size:30px;line-height:1.1;margin:0;text-wrap:balance}#lvl p{font-size:17px;margin:12px 0 16px;text-wrap:pretty}
+#lvl button{display:grid;gap:3px;width:100%;padding:14px 12px;margin-top:10px}#lvl b{font:700 24px/1.1 'Barlow Condensed','Arial Narrow',sans-serif}#lvl span{font-size:16px;font-weight:500}
+@media(orientation:landscape) and (max-height:500px){#lvl{width:min(640px,calc(100% - 28px));padding:18px}#lvl button{display:inline-grid;width:calc(50% - 5px);margin:0}#lvl button+button{margin-left:6px}}
+[data-theme=dark] #lvl{box-shadow:0 0 0 2px rgba(246,237,228,.16)}
+/* Co je nového a přehled změn */
+#news{width:min(380px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;box-sizing:border-box;margin:auto;border:0;border-radius:24px;padding:22px 18px 18px;background:var(--paper);color:var(--ink);text-align:center}
+#news::backdrop{background:rgba(28,20,18,.74)}#news h2{font-size:22px;margin:0;opacity:.72}#nw-t{font:700 30px/1.1 'Barlow Condensed','Arial Narrow',sans-serif;margin:0;text-wrap:balance}#nw-p{font-size:17px;line-height:1.4;margin:10px 0 0;min-height:4.2em;text-wrap:pretty}
+#nw-i{width:92px;height:92px;margin:16px auto 14px;border-radius:26px;background:#ff9a4a;color:#1c1412;display:grid;place-items:center}#nw-i svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+#nw-d{display:flex;justify-content:center;gap:7px;margin:10px 0 14px;min-height:12px}#nw-d i{width:8px;height:8px;border-radius:50%;border:2px solid var(--ink);box-sizing:content-box}#nw-d i.on{background:var(--ink)}
+#news .gb{display:flex;gap:8px}#news .gb button{flex:1;min-height:52px}#news .gb [hidden]{display:none}[data-theme=dark] #news{box-shadow:0 0 0 2px rgba(246,237,228,.16)}
+#gl-t .pn dt{font:700 19px/1.2 'Barlow Condensed','Arial Narrow',sans-serif}#gl-t .pn dd{font-size:15px}
+@media(orientation:landscape) and (max-height:500px){#news{width:min(560px,calc(100% - 28px));padding:14px 18px}#nw-b{display:grid;grid-template-columns:76px 1fr;column-gap:16px;text-align:left}#nw-i{grid-row:1/3;width:76px;height:76px;margin:10px 0}#nw-t{align-self:end}#nw-p{min-height:0;margin-top:6px}}
+/* Pojmy s vysvětlením */
+.tm{display:inline-block;position:relative;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;border-radius:4px;padding:0;margin:0;min-height:0;width:auto;text-align:inherit;text-decoration:underline dotted 2px;text-underline-offset:.2em;cursor:help}
+.tm::after{content:'';position:absolute;inset:-9px -5px}#bar .tm::after{inset:-3px -2px}
+label>.tm{justify-self:start}
+#gls{width:min(400px,calc(100% - 28px));max-height:calc(100% - 40px);box-sizing:border-box;margin:auto;border:0;border-radius:24px;padding:22px 18px 18px;background:var(--paper);color:var(--ink);text-align:center}
+#gls[open]{display:flex;flex-direction:column}#gls::backdrop{background:rgba(28,20,18,.74)}
+#gl-c{margin:0 0 4px;font-size:14px;opacity:.72}#gl-c:empty{display:none}#gls h2{font-size:28px;line-height:1.1;margin:0}
+#gl-t{overflow:auto;min-height:0;margin:10px 0 16px}#gl-t p{font-size:17px;line-height:1.42;margin:0;text-wrap:pretty}
+#gl-t h3{font:700 22px/1.1 'Barlow Condensed','Arial Narrow',sans-serif;margin:20px 0 6px;text-align:left}#gl-t h3:first-child{margin-top:4px}
+#gl-t dl{margin:0;text-align:left}#gl-t dt{font-weight:700;font-size:17px;margin-top:12px}#gl-t dd{margin:2px 0 0;font-size:16px;line-height:1.38}
+#gls .gb{display:flex;gap:8px}#gls .gb button{flex:1;min-height:52px}#gls .gb [hidden]{display:none}
+[data-theme=dark] #gls{box-shadow:0 0 0 2px rgba(246,237,228,.16)}
+/* Animace k políčku Než začneš */
+#before{position:relative}#before h2{padding:0 40px}
+#how5{position:absolute;top:10px;right:10px;width:44px;min-height:44px;height:44px;padding:0;background:none;display:grid;place-items:center}
+#how5 span{width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 19px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--ink)}
+#film{width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);box-sizing:border-box;margin:auto;border:0;border-radius:24px;padding:20px 18px 18px;background:var(--paper);color:var(--ink);text-align:center;overflow:auto}
+#film::backdrop{background:rgba(28,20,18,.74)}#film h2{font-size:28px;margin:0 40px}
+#fm-x{position:absolute;top:12px;right:12px;width:44px;min-height:44px;height:44px;padding:0;background:none;color:var(--ink);display:grid;place-items:center}#fm-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round}
+#fm-v{display:block;width:100%;max-height:46vh;margin:4px 0}
+#fm-d{display:flex;justify-content:center;gap:7px}#fm-d i{width:8px;height:8px;border-radius:50%;border:2px solid var(--ink);box-sizing:content-box}#fm-d i.on{background:var(--ink)}
+#fm-p{font-size:17px;line-height:1.35;margin:12px 0 14px;min-height:5.4em;text-wrap:pretty}
+#fm-b{display:flex;gap:8px}#fm-b button{flex:1;min-height:52px}
+[data-theme=dark] #film{box-shadow:0 0 0 2px rgba(246,237,228,.16)}
+@media(orientation:landscape) and (max-height:500px){#film{width:min(700px,calc(100% - 24px));display:none;grid-template-columns:1fr 1fr;gap:0 18px;padding:14px}#film[open]{display:grid}#fm-v{grid-column:1;grid-row:1/5;max-height:calc(100vh - 60px);margin:0}#film :is(h2,#fm-d,#fm-p,#fm-b){grid-column:2}#fm-p{min-height:0;align-self:center}}
 /* Řetěz mezi kávou a vodou: čára vede k políčkům, šipka ukazuje na to, které se přepočítá, tečka na to, které to řídí */
 #link{position:relative;display:flex;align-items:center;width:100%;height:32px;min-height:0;padding:0 11%;margin:-12px 0 -14px;background:none;color:var(--ink)}
 #link::before{content:'';position:absolute;inset:-6px 0}
@@ -677,6 +730,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #link .to::after{border:solid currentColor;border-width:0 2.200px 2.200px 0}
 #link i.to:first-child::after{transform:translateX(-50%) rotate(45deg)}#link i.to:last-child::after{transform:translateX(50%) rotate(45deg)}
 #link i.from::after{background:currentColor;border-radius:50%}
+#link[data-l=water] svg{stroke-width:3}#link[data-l=water] span{font-weight:700;font-size:15px}#link[data-l=water] i{border-top-width:3.500px}#link[data-l=water] i:first-child{border-left-width:3.500px}#link[data-l=water] i:last-child{border-right-width:3.500px}#link[data-l=water] .to::after{border-width:0 3.500px 3.500px 0;width:9px;height:9px}#link[data-l=water] i.from::after{width:11px;height:11px}
 #link .off{display:none}#link[data-l=none] .off{display:inline}#link[data-l=none] .on{display:none}#link[data-l=none] i{opacity:.4;border-style:dashed}
 @media(max-width:350px){#cups button,#cups>div{flex-shrink:0}#link span{font-size:13px}}
 </style>
@@ -696,7 +750,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Start a Hotovo": "Start and Done",
 "Po Startu máš 3 sekundy na přípravu, pak tě stopky povedou krok za krokem. Až voda proteče, zmáčkni Hotovo. Pak klepneš, jak káva chutná, a recept se na příště sám upraví.": "After Start you have 3 seconds to get ready, then the timer guides you step by step. When the water has drained, press Done. Then tap how the coffee tastes and the recipe adjusts itself for next time.",
 "Hodnocení a poznámky": "Rating and notes",
-"Ohodnoť kávu od 0 do 10 a napiš si, co příště zkusit jinak. Podle hodnocení pak můžeš kávy řadit.": "Rate the coffee from 0 to 10 and write down what to try next time. You can then sort your coffees by rating.",
+"Klepni na Ohodnotit kávu, dej jí 0 až 10 bodů a napiš si, co příště zkusit jinak. Podle hodnocení pak můžeš kávy řadit.": "Tap Rate this coffee, give it 0 to 10 points and note what to try next time. You can then sort your coffees by rating.",
 "Zasuň kartu zpátky": "File the card back",
 "Klepni na záhlaví nebo ho stáhni dolů a karta se vrátí do kartotéky.": "Tap the header or pull it down and the card goes back into the box.",
 "Tady přepneš jazyk i vzhled, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle prohlížeči.": "Switch the language and appearance, load ready-made coffees, copy a backup and replay this guide here. Back up now and then, your data is only in this browser.",
@@ -731,7 +785,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "{0} {1}, za {2} s": "{0} {1}, in {2} s",
 "Postup, {0} g vody": "Steps, {0} g of water",
 "Větší dávka teče pomaleji, zkus mlít o něco hruběji.": "A bigger dose drains more slowly, try grinding a little coarser.",
-"Hario doporučuje nejvýš 720 g i pro největší V60 (03), radši to uvař nadvakrát.": "Hario recommends at most 720 g even for the largest V60 (03), better brew it in two goes.",
+"Hario doporučuje nejvýš 720 g i pro největší V60 (03), raději kávu připrav nadvakrát.": "Hario recommends at most 720 g even for the largest V60 (03), better brew it in two goes.",
 "Na víc než 480 g vody doporučuje Hario velikost 03.": "For more than 480 g of water Hario recommends size 03.",
 "Zkontroluj kroky: aspoň jeden musí mít vodu a každý musí trvat 1 až 900 s.": "Check the steps: at least one needs water and each must last 1 to 900 s.",
 "Kroky dohromady můžou trvat nejvýš 30 minut.": "All steps together can last at most 30 minutes.",
@@ -746,7 +800,6 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Trvání (s)": "Duration (s)",
 "Posunout nahoru": "Move up",
 "Posunout dolů": "Move down",
-"Bloom (spaření)": "Bloom",
 "Zahodit vlastní kroky?": "Discard your own steps?",
 "Kroky, které sis poskládal, se smažou a plán se zase spočítá sám.": "The steps you put together will be deleted and the plan will be worked out automatically again.",
 "Zahodit": "Discard",
@@ -806,8 +859,8 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "přidání":"date added",
 "hodnocení":"rating",
 "abeceda":"name",
-"poslední vaření":"last brewed",
-"počet vaření":"times brewed",
+"poslední příprava":"last brewed",
+"počet příprav":"times brewed",
 "čerstvost":"freshness",
 "Zobrazit":"Show",
 "Hledat":"Search",
@@ -922,10 +975,10 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Nic nevybráno":"Nothing chosen",
 "Plán lití":"Pour plan",
 "Než začneš":"Before you start",
-"Spař filtr a vodu vylij.":"Rinse the filter and discard the water.",
+"Propláchni filtr horkou vodou, nejlépe hned po varu, a pak ji vylij.":"Rinse the filter with hot water, ideally just off the boil, then discard it.",
 "Nasyp kávu a srovnej ji.":"Add the coffee and level it.",
 "Vynuluj váhu.":"Tare the scale.",
-"Vezmi konvici a zmáčkni Start. Po odpočtu 3 sekund začni lít.":"Pick up the kettle and press Start. After a 3 second countdown, start pouring.",
+"Vezmi konvici a zmáčkni Start. Po odpočtu 3 sekund udělej bloom. Lij pomalu krouživým pohybem od středu ven a zpátky.":"Pick up the kettle and press Start. After a 3 second countdown, do the bloom. Pour slowly in a spiral, from the center outward and back.",
 "Hodnocení kávy":"Coffee rating",
 "Hodnocení kávy od 0 do 10":"Coffee rating from 0 to 10",
 "0 bodů":"0 points",
@@ -939,7 +992,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Předchozí šálky":"Previous cups",
 "Zrušit":"Cancel",
 "Hotovo":"Done",
-"Uvařit znovu":"Brew again",
+"Připravit znovu":"Brew again",
 "Jiný mlýnek":"Other grinder",
 "oranžová":"orange",
 "fialová":"purple",
@@ -968,7 +1021,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Moc ostrá":"Too sharp",
 "Málo ovocná":"Not fruity enough",
 "Moc likérová":"Too boozy",
-"Washed: plná teplota, tenký proud a víc promíchat.":"Washed: full temperature, a thin stream and more mixing.",
+"Washed: plná teplota, tenký proud a důkladné zakroužení.":"Washed: full temperature, a thin stream and more mixing.",
 "Honey: o stupeň chladnější voda než u washed.":"Honey: water one degree cooler than for washed.",
 "Červená nebo černá honey: víc cukrů z dužiny, chladnější voda.":"Red or black honey: more sugars from the fruit, cooler water.",
 "Natural: chladnější voda a jemnější lití, aby káva zůstala čistá.":"Natural: cooler water and gentler pours to keep the cup clean.",
@@ -996,8 +1049,8 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Etiopie: často víc prachu, který ucpává filtr. Když teče pomalu, mel hruběji.":"Ethiopia: often more fines that clog the filter. If it drains slowly, grind coarser.",
 "Obří zrna: před mletím zkontroluj, že je mlýnek bere rovnoměrně.":"Giant beans: check that your grinder feeds them evenly.",
 "Nízko nad kávou a jemně":"Low over the coffee and gently",
-"Tenkým proudem o něco výš, spirálovitě":"Thin stream, a little higher, in spirals",
-"Jemně, spirálovitě":"Gently, in spirals",
+"Tenkým proudem o něco výš, krouživým pohybem":"Thin stream, a little higher, in spirals",
+"Jemně, krouživým pohybem":"Gently, in spirals",
 "bez kofeinu":"decaf",
 "jasmín, černý čaj s citronem, sušená meruňka":"jasmine, black tea with lemon, dried apricot",
 "ostružina, černý rybíz, šípek":"blackberry, blackcurrant, rosehip",
@@ -1027,7 +1080,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Datum pražení je v budoucnosti, zkontroluj ho.":"The roast date is in the future, please check it.",
 "Ještě odpočívá, lepší bude od {0}. dne.":"Still resting, better from day {0}.",
 "Přes 6 týdnů, aroma může slábnout.":"Over 6 weeks, the aroma may be fading.",
-"Odpočinutá je dost.":"It has rested long enough.",
+"Po pražení je dost odpočatá.":"It has rested long enough.",
 "Upraženo dnes. ":"Roasted today. ",
 "Mlýnek: {0}, {1}":"Grinder: {0}, {1}",
 "Hodnocení {0} z 10":"Rated {0} out of 10",
@@ -1071,6 +1124,25 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Každá zvlášť":"Separate",
 "Řetěz mezi kávou a vodou":"The chain between coffee and water",
 "Klepáním na řetěz měníš, co se přepočítá samo. Šipka míří na to, co se dopočítá podle druhého. Na začátku voda mění i kávu. Když řetěz rozpojíš, měníš každou zvlášť.":"Tap the chain to change what recalculates by itself. The arrow points to what is worked out from the other one. At first, water sets the coffee. When you break the chain, you change each one separately.",
+"Ukázat kroky v animaci":"Show the steps in an animation",
+"Zavřít":"Close",
+"95 °C a víc":"95 °C or more",
+"Celý slovníček":"All terms","Slovníček":"Glossary","Slovníček kávových pojmů":"Glossary of coffee terms","Příprava":"Brewing","Odrůdy":"Varieties",
+"Neznáš nějaký pojem?":"Not sure about a word?",
+"Klepni na slovo podtržené tečkami a dozvíš se, co znamená. Všechny pojmy pohromadě najdeš v Nastavení ve slovníčku.":"Tap a word with a dotted underline to see what it means. All the terms together are in the glossary in Settings.",
+"Ohodnotit kávu":"Rate this coffee","Změnit hodnocení":"Change rating","Zatím bez hodnocení":"Not rated yet",
+"Zkušenost s V60":"V60 experience","Začínám":"I am new to it","Už to umím":"I know my way","Co se změní":"What changes","Jak dobře znáš přípravu na V60?":"How well do you know V60 brewing?",
+"Podle toho ti aplikace bude víc, nebo míň napovídat. Recept je vždycky stejný a v Nastavení to kdykoliv změníš.":"The app will guide you more or less based on this. The recipe is always the same and you can change this any time in Settings.",
+"Celé pokyny a vysvětlené pojmy":"Full instructions and terms explained","Stručné pokyny bez vysvětlování":"Short prompts without explanations",
+"Stejné pro oba":"The same for both",
+"Než začneš je na začátku rozbalené. Při lití uvidíš celé pokyny a odborná slova jdou rozkliknout.":"Before you start is open at first. While pouring you see full instructions, and coffee terms can be tapped.",
+"Než začneš je na začátku sbalené. Při lití uvidíš jen krátké pokyny s ikonkou. Rozkliknout jdou jen odrůdy, ostatní pojmy zůstanou ve slovníčku.":"Before you start is folded at first. While pouring you see only short prompts with an icon. Only varieties can be tapped, the other terms stay in the glossary.",
+"Recept, stopky, rady po přípravě i všechny funkce.":"The recipe, the timer, the advice after brewing and all the features.",
+"Vezmi konvici":"Pick up the kettle","Potom Hotovo":"Then press Done","Krouživě, výš":"Spiral, higher","Krouživě, jemně":"Spiral, gently","Nízko, jemně":"Low, gently","Jemně, párkrát":"Gently, a few times","Jednou zakruž":"Swirl once","Lžičkou":"With a spoon",
+"Víc kávy na stejné množství vody udělá kávu silnější.":"More coffee for the same water makes it stronger.","Míň kávy na stejné množství vody udělá kávu slabší.":"Less coffee for the same water makes it weaker.",
+"Hrubší mletí vytáhne z kávy míň hořkých látek.":"A coarser grind draws out fewer bitter compounds.","Jemnější mletí vytáhne z kávy víc sladkosti, která kyselost vyváží.":"A finer grind draws out more sweetness, which balances the acidity.","Jemnější mletí vytáhne z kávy víc chuti.":"A finer grind draws out more flavor.",
+"Chladnější voda vytáhne z kávy míň hořkých a ostrých látek.":"Cooler water draws out fewer bitter and harsh compounds.","Teplejší voda vytáhne z kávy víc sladkosti, která kyselost vyváží.":"Hotter water draws out more sweetness, which balances the acidity.","Teplejší voda vytáhne z kávy víc chuti.":"Hotter water draws out more flavor.",
+"Co je nového":"What’s new","Rozumím":"Got it","Přehled změn":"List of changes","Verze {0}":"Version {0}",
 "Moc slabá":"Too weak",
 "Moc silná":"Too strong",
 "Moc kyselá":"Too sour",
@@ -1094,7 +1166,6 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "PDF je načtené":"PDF loaded",
 "Text je načtený":"Text loaded",
 "Claude údaje doplnil":"Claude filled in the details",
-"Verze {0}":"Version {0}",
 "Zkontrolovat údaje":"Check the details",
 "Vyplnit ručně":"Fill in by hand",
 "Údaje o kávě jsem nerozpoznal.":"I could not recognise any coffee details.",
@@ -1222,7 +1293,7 @@ const CNAME=['oranžová','fialová','limetková','růžovočervená','medová',
 // Pravidla receptu. Teplota a čas vychází z pražení, ostatní je posouvá.
 // Zpracování: [teplota, mletí, čas, typická vada, g kávy na g vody, 1 = lít nízko a nemíchat, název, vysvětlení]
 const BASE={
- washed:[0,0,0,'Trpká',.06,0,'washed','Washed: plná teplota, tenký proud a víc promíchat.'],
+ washed:[0,0,0,'Trpká',.06,0,'washed','Washed: plná teplota, tenký proud a důkladné zakroužení.'],
  honey:[-1,0,-5,'Těžká, nečistá',.06,0,'honey','Honey: o stupeň chladnější voda než u washed.'],
  honeydark:[-2,0,-5,'Těžká, nečistá',.06,0,'honey','Červená nebo černá honey: víc cukrů z dužiny, chladnější voda.'],
  natural:[-2,0,-5,'Těžká, nečistá',.06,0,'natural','Natural: chladnější voda a jemnější lití, aby káva zůstala čistá.'],
@@ -1318,7 +1389,7 @@ function line(x,stir,how){
     add(S[i+1]?'wait':'drain',cut,nx-cut,to,to,S[i+1]?(i?'':'Káva nasakuje'):'END')});
   return Q;
 }
-const build=(y,one)=>{const x=sized(okSteps(y.steps)?y:{...y,steps:null},one);const B=BASE[x.p]||BASE[''],soft=!!(x.soft||B[5]||x.s==='liberica'),how=soft?'Nízko nad kávou a jemně':x.p==='washed'?'Tenkým proudem o něco výš, spirálovitě':'Jemně, spirálovitě',q=line(x,!soft,how),s=q.filter(z=>z.to>z.from).map(z=>[z.a,z.d,z.to]),end=x.steps?q[q.length-1].a+q[q.length-1].d:x.e;
+const build=(y,one)=>{const x=sized(okSteps(y.steps)?y:{...y,steps:null},one);const B=BASE[x.p]||BASE[''],soft=!!(x.soft||B[5]||x.s==='liberica'),how=soft?'Nízko nad kávou a jemně':x.p==='washed'?'Tenkým proudem o něco výš, krouživým pohybem':'Jemně, krouživým pohybem',q=line(x,!soft,how),s=q.filter(z=>z.to>z.from).map(z=>[z.a,z.d,z.to]),end=x.steps?q[q.length-1].a+q[q.length-1].d:x.e;
   return {...x,q,ch:x.steps?q:q.filter(z=>z.to>z.from),c:PAL.includes(x.col)?x.col:PAL[0],temp:x.t,end,s,stir:!soft,how,bad:x.bad||(x.r==='dark'?'Popelová, spálená':x.s==='robusta'?'Drsná, gumová':B[3]),pn:[B[6],x.s==='robusta'?'robusta':x.s==='liberica'?'liberica':'',x.k?'bez kofeinu':''].filter(Boolean).join(', '),fix:x.fix||x.t-2}};
 let R=[];
 // Hotové kávy. Novou přidej na konec s novým id, stávající id neměň.
@@ -1334,7 +1405,7 @@ const SEED=[
 const KEY='v60-moje';
 // Úložiště u účtu Claude (soukromé pro každého). Prohlížeč drží jen rychlou kopii
 const CL={col:null,uid:null,sent:{},skip:new Set(),busy:false,t:0,snap:null,wait:false,state:'local',at:0};
-let db={set:{},log:{},snd:true,list:[],mill:{id:'timemore',base:17},mills:[],bases:{},got:[],sub:false,rate:{},cnt:{},note:{},orig:{},sort:'add',show:'all',lang:'cs',theme:'light',link:'water',tour:false};let had=false;
+let db={set:{},log:{},snd:true,list:[],mill:{id:'timemore',base:17},mills:[],bases:{},got:[],sub:false,rate:{},cnt:{},note:{},orig:{},sort:'add',show:'all',lang:'cs',theme:'light',link:'water',lvl:'',ver:'',fold:false,tour:false};let had=false;
 try{
   const d=JSON.parse(localStorage.getItem(KEY)),o=d?null:JSON.parse(localStorage.getItem('v60-origin'));
   had=!!(d||o);if(had)db.tour=true;
@@ -1369,9 +1440,91 @@ const el=()=>acc+(run?(Date.now()-t0)/1000:0);
 // Hodnocení 0 až 10, null = zatím bez hodnocení
 const rated=id=>{const v=db.rate[id];return Number.isInteger(v)&&v>=0&&v<=10?v:null};
 const WORD=['Nepitelná','Hodně špatná','Špatná','Slabá','Podprůměrná','Průměrná','Docela dobrá','Dobrá','Skvělá','Výborná','Nejlepší'];
+// Slovníček: klíč: [skupina, česky, vysvětlení, anglicky, vysvětlení, co hledat v textech aplikace]
+// Skupiny: b příprava, p zpracování, r pražení, s druh, v odrůda. Vysvětlení píše obecné znalosti, u odrůd podle katalogu World Coffee Research
+const GL={
+bloom:['b','Bloom','První malé zalití. Čerstvá káva při něm uvolní oxid uhličitý, který v ní zůstal po pražení, nabobtná a začne bublat. Česky se říká, že káva kvete. Další voda se pak do ní dostane rovnoměrněji.','Bloom','The first small pour. Fresh coffee releases the carbon dioxide left from roasting, swells and bubbles. The next water then soaks in more evenly.','bloom'],
+dripper:['b','Dripper','Kužel, do kterého se vkládá papírový filtr a sype káva. V60 je dripper od japonské značky Hario.','Dripper','The cone that holds the paper filter and the coffee. The V60 is a dripper made by the Japanese brand Hario.','dripper(?:em|u|y)?'],
+swirl:['b','Zakroužení (swirl)','Vezmi dripper do ruky a jemně s ním zakruž, jako když se točí víno ve sklence. Všechna káva se smočí a její povrch se srovná.','Swirl','Hold the dripper and move it gently in a circle, like wine in a glass. All the coffee gets wet and its surface levels out.','zakruž|swirl'],
+spiral:['b','Lití krouživým pohybem','Lij tenkým proudem v kruzích od středu ven a zase zpátky. Voda se dostane ke vší kávě. Na papír nelij, stekla by kolem kávy rovnou dolů.','Pouring in a spiral','Pour a thin stream from the center outward and back again. The water reaches all the coffee. Avoid the paper, the water would run past the coffee straight down.','krouživým pohybem|in a spiral|in spirals'],
+rinse:['b','Propláchnutí filtru','Prolij horkou vodou prázdný papírový filtr, ještě než do něj nasypeš kávu. Smyje se tím chuť papíru a předehřeje se dripper i nádoba. Tu vodu pak vylij.','Rinsing the filter','Running hot water through the empty paper filter. It washes away the paper taste and warms the dripper and the server. Discard that water.','propláchni filtr|rinse the filter'],
+tare:['b','Vynulování váhy','Zmáčkni na váze tlačítko, často označené T nebo tare. Ukáže 0, i když na ní všechno stojí, a pak měří jen vodu, kterou přileješ.','Taring the scale','Press the button on the scale, often marked T or tare. It shows 0 even with everything on it, and then weighs only the water you pour.','vynuluj váhu|tare the scale'],
+grind:['b','Mletí a kliky','Jak hrubě je káva namletá. U ručního mlýnku se to počítá na kliky, tedy cvaknutí od úplného utažení. Víc kliků je hrubší mletí a voda proteče rychleji.','Grind and clicks','How coarse the coffee is ground. Hand grinders count it in clicks from fully closed. More clicks mean a coarser grind and the water drains faster.',''],
+fines:['b','Kávový prach (fines)','Úplně nejjemnější částečky, které při mletí vznikají vždycky. Když je jich hodně, ucpou papír a voda teče pomalu.','Fines','The very finest particles, every grinder makes some. When there are too many, they clog the paper and the water drains slowly.','prachu|fines'],
+washed:['p','Washed (promytá)','Dužina se ze zrna odstraní a zbytek se smyje ještě před sušením. Chuť bývá čistá, svěží a víc kyselá.','Washed','The fruit is removed and rinsed off the bean before drying. The taste tends to be clean, fresh and more acidic.','washed'],
+natural:['p','Natural (suchá)','Zrno se suší uvnitř celé kávové třešně. Chuť bývá sladší, plnější a hodně ovocná.','Natural','The bean dries inside the whole coffee cherry. The taste tends to be sweeter, fuller and very fruity.','natural'],
+honey:['p','Honey','Slupka se odstraní, ale na zrnu zůstane při sušení část lepkavé dužiny. S medem nemá nic společného. Čím tmavší název (bílá, žlutá, červená, černá), tím víc se obvykle podobá naturalu. Pulped natural je skoro totéž.','Honey','The skin is removed, but some of the sticky fruit stays on the bean while it dries. There is no honey in it. The darker the name (white, yellow, red, black), the closer it usually is to a natural. Pulped natural is nearly the same.','honey'],
+anaerobic:['p','Anaerobic','Káva fermentuje, tedy kvasí, v uzavřené nádobě bez přístupu vzduchu. Vznikají výrazné, neobvyklé chutě, třeba po likéru nebo koření.','Anaerobic','The coffee ferments in a sealed tank without air. It creates bold, unusual flavors, such as liqueur or spice.','anaerobic'],
+carbonic:['p','Carbonic maceration','Celé kávové třešně fermentují v nádobě naplněné oxidem uhličitým. Postup pochází z výroby vína.','Carbonic maceration','Whole coffee cherries ferment in a tank filled with carbon dioxide. The method comes from winemaking.','carbonic'],
+coferment:['p','Co-ferment','Káva fermentuje společně s něčím dalším, třeba s ovocem. Chuť je pak hodně výrazná.','Co-ferment','The coffee ferments together with something else, such as fruit. The flavor is then very intense.','co-ferment'],
+infused:['p','Infused','Do kávy se aroma přidalo, třeba z ovoce nebo koření. Chuť tedy nepochází jen ze samotného zrna.','Infused','An aroma was added to the coffee, for example from fruit or spices. The flavor does not come from the bean alone.','infused'],
+thermal:['p','Thermal shock','Zrno se při zpracování střídavě omyje teplou a studenou vodou. Má to v něm udržet víc aroma.','Thermal shock','During processing the beans are washed with warm and then cold water. It is meant to keep more aroma in them.','thermal shock'],
+wethulled:['p','Wet-hulled','Zrno se loupe ještě vlhké a dosuší se až potom. Typické pro Indonésii. Chuť bývá těžká, zemitá a málo kyselá.','Wet-hulled','The bean is hulled while still damp and finishes drying afterwards. Typical of Indonesia. The taste tends to be heavy, earthy and low in acidity.','wet-hulled'],
+monsooned:['p','Monsooned','Zelená káva se v Indii nechá týdny ve vlhkém monzunovém větru. Nabobtná, ztratí kyselost a chutná zemitě.','Monsooned','Green coffee is left for weeks in the humid monsoon wind in India. It swells, loses acidity and tastes earthy.','monsooned'],
+aged:['p','Zrálá v sudu','Zelená káva ležela před pražením v sudu, často po rumu nebo whisky, a natáhla jeho vůni.','Barrel aged','Before roasting, the green coffee rested in a barrel, often from rum or whisky, and took on its aroma.','zrálá v sudu|barrel aged'],
+ultra:['r','Velmi světlé (nordic)','Nejsvětlejší pražení, známé ze severských zemí. Víc kyselosti a ovoce. Potřebuje hodně horkou vodu.','Very light (nordic)','The lightest roast, known from the Nordic countries. More acidity and fruit. It needs very hot water.',''],
+filtr:['r','Na filtr','Světlé pražení pro překapávanou kávu, tedy i pro V60. Nechá vyniknout chuť samotné kávy.','Filter roast','A light roast for filter coffee, including the V60. It lets the coffee itself stand out.',''],
+omni:['r','Omni','Střední pražení, které má fungovat na filtr i na espresso.','Omni','A medium roast meant to work for both filter and espresso.',''],
+espresso:['r','Na espresso','Středně tmavé pražení, víc do čokolády a karamelu, míň kyselé. Na V60 jde taky, jen s chladnější vodou.','Espresso roast','A medium dark roast, more chocolate and caramel, less acidity. It works on a V60 too, just with cooler water.',''],
+dark:['r','Tmavé','Hodně upražená káva, hořčí a s kouřovými tóny. Extrahuje se snadno, proto chce chladnější vodu.','Dark','A heavily roasted coffee, more bitter, with smoky notes. It extracts easily, so it needs cooler water.',''],
+arabica:['s','Arabika','Nejrozšířenější druh kávy. Proti robustě má jemnější chuť, víc kyselosti a míň kofeinu.','Arabica','The most common coffee species. Compared with robusta it is finer in taste, more acidic and lower in caffeine.',''],
+robusta:['s','Robusta (canephora)','Odolnější druh kávy. Je hořčí, má plnější tělo a víc kofeinu než arabika.','Robusta (canephora)','A hardier coffee species. It is more bitter, fuller and has more caffeine than arabica.','robusta'],
+liberica:['s','Liberica a excelsa','Vzácné druhy s velkými zrny a netradiční chutí, často po zralém ovoci a dřevu.','Liberica and excelsa','Rare species with large beans and an unusual taste, often of ripe fruit and wood.','liberica|excelsa'],
+decaf:['s','Bezkofeinová','Skoro všechen kofein se odstranil ještě před pražením. Malý zbytek v kávě zůstává.','Decaf','Almost all the caffeine was removed before roasting. A small amount remains.','bezkofeinová|bez kofeinu|decaf|caffeine free'],
+altitude:['s','Nadmořská výška','Výš je chladněji, třešně dozrávají pomaleji a zrno bývá tvrdší a chuťově bohatší.','Altitude','Higher up it is cooler, the cherries ripen more slowly and the beans tend to be harder and richer in flavor.',''],
+bourbon:['v','Bourbon','Jedna ze základních odrůd arabiky, ceněná pro výbornou chuť. Red nebo Yellow označuje barvu zralých třešní.','Bourbon','One of the founding arabica varieties, prized for its excellent taste. Red or Yellow refers to the color of the ripe cherries.','(?:(?:red|yellow|orange|white) )?bourbon'],
+typica:['v','Typica','Spolu s Bourbonem jedna ze dvou odrůd, ze kterých pochází většina arabiky ve světě.','Typica','Together with Bourbon one of the two varieties most of the world\'s arabica comes from.','typica'],
+caturra:['v','Caturra','Nízká přirozená mutace Bourbonu objevená v Brazílii. Rozšířená hlavně v Latinské Americe.','Caturra','A short natural mutation of Bourbon found in Brazil. Common mainly in Latin America.','caturra'],
+catuai:['v','Catuai','Brazilský kříženec odrůd Mundo Novo a Caturra. Nízký a výnosný.','Catuai','A Brazilian cross of Mundo Novo and Caturra. Short and productive.','catuai'],
+castillo:['v','Castillo','Kolumbijská odrůda vyšlechtěná v tamním výzkumném středisku Cenicafé, aby odolala kávové rzi.','Castillo','A Colombian variety bred at the national research center Cenicafé to resist coffee leaf rust.','castillo'],
+tabi:['v','Tabi','Kolumbijský kříženec Typicy, Bourbonu a Timorského hybridu. Odolává rzi a drží dobrou chuť.','Tabi','A Colombian cross of Typica, Bourbon and the Timor Hybrid. It resists rust and keeps a good taste.','tabi'],
+sl28:['v','SL 28','Keňská odrůda vybraná ve Scott Laboratories, odtud SL. Vynikající chuť, ale náchylná k chorobám.','SL 28','A Kenyan variety selected at Scott Laboratories, hence SL. Outstanding taste, but prone to disease.','sl ?28'],
+sl34:['v','SL 34','Keňská odrůda ze Scott Laboratories, odtud SL. Vynikající chuť, ale náchylná k chorobám.','SL 34','A Kenyan variety from Scott Laboratories, hence SL. Outstanding taste, but prone to disease.','sl ?34'],
+batian:['v','Batian','Novější keňská odrůda. Dává hodně kávy, líp odolává chorobám a chutná dobře.','Batian','A newer Kenyan variety. It yields a lot, handles disease better and tastes good.','batian'],
+ruiru:['v','Ruiru 11','Nízká keňská odrůda vyšlechtěná hlavně kvůli odolnosti proti chorobám.','Ruiru 11','A short Kenyan variety bred mainly for resistance to disease.','ruiru ?11'],
+geisha:['v','Geisha (Gesha)','Odrůda původem z Etiopie, proslavila se v Panamě. Bývá květinová, jemná a drahá.','Geisha (Gesha)','A variety originally from Ethiopia, made famous in Panama. It tends to be floral, delicate and expensive.','geisha|gesha'],
+pacamara:['v','Pacamara','Kříženec ze Salvadoru s velmi velkými zrny.','Pacamara','A cross from El Salvador with very large beans.','pacamara'],
+kurume:['v','Kurume a Welicho','Místní názvy tradičních etiopských odrůd z jihu země. Etiopie jich má obrovské množství.','Kurume and Welicho','Local names of traditional Ethiopian varieties from the south of the country. Ethiopia has a huge number of them.','kurume|welicho|wolisho'],
+heirloom:['v','Heirloom, landrace','Souhrnný název pro místní, často přesně neurčené odrůdy, hlavně z Etiopie.','Heirloom, landrace','An umbrella name for local varieties, often not precisely identified, mainly from Ethiopia.','heirloom|landrace'],
+jarc:['v','Číselné odrůdy (74…)','Etiopské odrůdy vybrané ve výzkumném středisku v Jimmě (JARC). Místo jména mají číslo. 74110 se říká taky Gibirinna a 74112 Serto.','Numbered varieties (74…)','Ethiopian varieties selected at the research center in Jimma (JARC). They carry a number instead of a name. 74110 is also called Gibirinna and 74112 Serto.','(?:jarc[ -]?)?74[01][0-9]{2}|jarc|serto|gibirr?inn?a'],
+pink:['v','Pink Bourbon','Oblíbená odrůda z Kolumbie, květinová a ovocná. Navzdory jménu to podle novějších testů Bourbon nejspíš není, má blíž k etiopským odrůdám.','Pink Bourbon','A popular variety from Colombia, floral and fruity. Despite the name, newer tests suggest it is probably not a Bourbon but closer to Ethiopian varieties.','pink bourbon'],
+pacas:['v','Pacas','Nízká přirozená mutace Bourbonu, objevená v roce 1949 v Salvadoru na farmě rodiny Pacasových.','Pacas','A short natural mutation of Bourbon, found in 1949 on the Pacas family farm in El Salvador.','pacas'],
+sarchi:['v','Villa Sarchi','Nízká přirozená mutace Bourbonu z Kostariky. Hodí se do nejvyšších poloh a snese silný vítr.','Villa Sarchi','A short natural mutation of Bourbon from Costa Rica. It suits the highest altitudes and copes with strong wind.','villa sarchi'],
+mundonovo:['v','Mundo Novo','Přirozený kříženec Typicy a Bourbonu z Brazílie. Silná, výnosná rostlina, rozšířená v Jižní Americe.','Mundo Novo','A natural cross of Typica and Bourbon from Brazil. A strong, productive plant common in South America.','mundo novo'],
+maragogype:['v','Maragogype','Přirozená mutace Typicy, objevená v roce 1870 u brazilského města Maragogipe. Má obří zrna, proto se jí říká sloní káva.','Maragogype','A natural mutation of Typica, found in 1870 near the Brazilian town of Maragogipe. Its beans are huge, hence the name elephant bean.','maragog[iy]p\\p{L}*'],
+maracaturra:['v','Maracaturra','Kříženec Maragogype a Caturry. Má velká zrna, pěstuje se hlavně v Nikaragui, Salvadoru a Brazílii.','Maracaturra','A cross of Maragogype and Caturra. It has large beans and grows mainly in Nicaragua, El Salvador and Brazil.','maracaturra'],
+catimor:['v','Catimor','Kříženci Caturry a Timorského hybridu, který má v sobě i robustu. Dávají hodně kávy a dobře odolávají rzi.','Catimor','Crosses of Caturra and the Timor Hybrid, which carries some robusta. They yield a lot and resist rust well.','catimor'],
+parainema:['v','Parainema','Odrůda z Hondurasu, odolná proti rzi a vhodná do středních poloh.','Parainema','A variety from Honduras, resistant to rust and suited to medium altitudes.','parainema'],
+java:['v','Java','Odrůda s etiopskými předky, která se rozšířila přes ostrov Jáva, odtud jméno. Chutná výborně a dobře odolává chorobám.','Java','A variety with Ethiopian ancestors that spread through the island of Java, hence the name. It tastes excellent and handles disease well.','java'],
+mibirizi:['v','Mibirizi','Stará odrůda ze Rwandy a Burundi, nejspíš nejstarší ve Rwandě. Vynikající chuť, snese sucho, ale ne choroby.','Mibirizi','An old variety from Rwanda and Burundi, probably the oldest in Rwanda. Outstanding taste, tolerant of drought but not of disease.','mibirizi'],
+sidra:['v','Sidra','Vzácná odrůda z Ekvádoru, oblíbená na soutěžích. Bývá sladká, květinová a ovocná. O jejím původu se odborníci přou.','Sidra','A rare variety from Ecuador, popular at competitions. It tends to be sweet, floral and fruity. Experts still argue about its origin.','sidra'],
+wushwush:['v','Wush Wush','Odrůda pojmenovaná podle oblasti v Etiopii, dnes se pěstuje i v Kolumbii. Bývá ovocná a květinová.','Wush Wush','A variety named after a region in Ethiopia, now also grown in Colombia. It tends to be fruity and floral.','wush ?wush'],
+sudanrume:['v','Sudan Rume','Stará odrůda s výbornou chutí, ale malou úrodou. Často slouží ke křížení, má ji v rodokmenu třeba Batian nebo Ruiru 11.','Sudan Rume','An old variety with an excellent taste but a small crop. It is often used for breeding, Batian and Ruiru 11 have it in their family tree.','sudan rume'],
+laurina:['v','Laurina (Bourbon Pointu)','Přirozená mutace Bourbonu z ostrova Réunion. Má od přírody míň kofeinu, jemnou chuť a špičatá zrna.','Laurina (Bourbon Pointu)','A natural mutation of Bourbon from the island of Réunion. It is naturally lower in caffeine, delicate in taste and has pointed beans.','laurina|bourbon pointu'],
+variety:['v','Odrůda','Je to název odrůdy kávovníku. Tuhle ale aplikace zatím nezná. Jestli tě zajímá víc, zkus si její jméno vyhledat, nebo se zeptej v pražírně.','Variety','This is the name of a coffee plant variety. The app does not know this one yet. If you are curious, try looking its name up or ask the roastery.','']};
+const GG={b:'Příprava',p:'Zpracování',r:'Pražení',s:'Druh',v:'Odrůdy'};
+const GRE=Object.entries(GL).filter(x=>x[1][5]).map(([k,x])=>[k,new RegExp('^(?:'+x[5]+')$','iu')]),GALL=new RegExp('(^|[^\\p{L}\\d])('+Object.values(GL).map(x=>x[5]).filter(Boolean).join('|')+')(?![\\p{L}\\d])','giu');
+const gkey=t=>(GRE.find(x=>x[1].test(t))||[])[0];
+// Zkušenému se vysvětlují jen odrůdy, zbytek najde ve slovníčku
+const pro=()=>db.lvl==='pro';
+const term=(t,k)=>pro()&&!(GL[k]&&GL[k][0]==='v')?esc(t):`<button type="button" class="tm" data-tm="${k}">${esc(t)}</button>`;
+// Označí v textu první výskyt každého pojmu
+const words=t=>{let o='',i=0;const seen={};for(const m of String(t).matchAll(GALL)){const k=gkey(m[2]),a=m.index+m[1].length;if(!k||seen[k])continue;seen[k]=1;o+=esc(t.slice(i,a))+term(m[2],k);i=a+m[2].length}return o+esc(t.slice(i))};
+const glName=k=>GL[k][db.lang==='en'?3:1],glText=k=>GL[k][db.lang==='en'?4:2];
+// k = jeden pojem, nebo skupina s hvězdičkou (*p), nebo * pro celý slovníček. on = pojem, který má být ve skupině první
+function gloss(k,on,name){
+  const all=k[0]==='*',one=!all&&GL[k];if(!all&&!one)return;
+  const row=q=>`<dt>${esc(glName(q))}</dt><dd>${esc(glText(q))}</dd>`,of=g=>Object.keys(GL).filter(q=>GL[q][0]===g&&q!=='variety').sort((a,b)=>(b===on)-(a===on));
+  $('gl-c').textContent=k==='variety'?glName(k):one?T(GG[one[0]]):'';$('gl-h').textContent=one?(k==='variety'&&name||glName(k)):k==='*'?T('Slovníček'):T(GG[k[1]]);
+  $('gl-t').innerHTML=one?`<p>${esc(glText(k))}</p>`:k==='*'?Object.keys(GG).map(g=>`<h3>${esc(T(GG[g]))}</h3><dl>${of(g).map(row).join('')}</dl>`).join(''):`<dl>${of(k[1]).map(row).join('')}</dl>`;
+  $('gl-a').hidden=k==='*';if(!$('gls').open)$('gls').showModal();$('gl-t').scrollTop=0;$('gl-x').focus({preventScroll:true});
+  ani($('gls'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:200});
+}
+const FORM={'*p':()=>({honeydark:'honey'}[$('f-p').value]||$('f-p').value),'*r':()=>$('f-r').value,'*s':()=>({'':'arabica',blend:'robusta'}[$('f-s').value]??$('f-s').value)};
+const tap=e=>{const b=e.target.closest('.tm');if(!b)return false;const k=b.dataset.tm;gloss(k,FORM[k]&&FORM[k](),b.textContent);return true};
 function headline(){ // záhlaví vypadá stejně jako karta v seznamu
   if(!r||!open)return;if(!tabs.length&&R.length)tabs=tools().map(x=>x.id);$('bar').style.setProperty('--t',Math.max(0,tabs.indexOf(r.id))%5);const g=cfg(r);
-  $('name').textContent=cname(r);$('tend').textContent=mm(r.end);$('sub').innerHTML=about(r);
+  $('name').textContent=cname(r);$('tend').textContent=mm(r.end);$('sub').innerHTML=about(r,true);
   $('tset').innerHTML=esc(deg(g.temp))+'<br>'+esc(kl(g.clk));$('tmini').innerHTML=mini(isDemo()?8:rated(r.id));
 }
 // Popis kávy jako na kartotéčním lístku: zpracování, linka a pod ní chutě
@@ -1380,17 +1533,19 @@ const NAMES=['Earl Grey','Darjeeling','Assam','Granny Smith','Pink Lady','Coca-C
 const tastes=f=>{let t=String(f||'').trim().toLowerCase();for(const n of NAMES)t=t.replace(new RegExp('(^|[^\\p{L}])'+n.toLowerCase()+'(?!\\p{L})','gu'),'$1'+n);return t.replace(/\p{L}/u,c=>c.toUpperCase())};
 // Odrůda z pole Země a odrůda, bez názvu země
 const variety=x=>String(x.o||'').split(',').map(y=>y.trim()).filter(Boolean).map(y=>{const v=(y.match(VAR)||[]).join(' ');if(v.length===y.length||!Object.values(LAND).some(q=>q.test(y)))return y;return v}).filter(Boolean).join(', ');
-function about(x){
-  const p=pname(x),f=tastes(T(x.f))||'',v=variety(x);
-  return (p||v?`<span class="pr">${esc(p)}${v?`<i>${esc(v)}</i>`:''}</span>`:'')+(f?`<span class="fl">${esc(f)}</span>`:'');
+function about(x,tm){ // tm = pojmy jdou rozkliknout, jen v záhlaví otevřené kávy
+  const p=pname(x),f=tastes(T(x.f))||'',v=variety(x),L=(t,d)=>tm?t.split(', ').map(y=>{const k=gkey(y)||(gkey(y.split(' ')[0]))||d;return k?term(y,k):esc(y)}).join(', '):esc(t);
+  return (p||v?`<span class="pr"><span>${L(p)}</span>${v?`<i>${L(v,'variety')}</i>`:''}</span>`:'')+(f?`<span class="fl">${esc(f)}</span>`:'');
 }
 const mini=n=>n==null?'':`<span class="mini" role="img" aria-label="${T('Hodnocení {0} z 10',n)}">${Array.from({length:10},(_,i)=>`<svg${i<n?' class="on"':''}><use href="#cup"/></svg>`).join('')}<b>${n}/10</b></span>`;
+// Hodnocení je zamčené, aby se nezměnilo náhodným klepnutím. Odemkne ho tlačítko, zamkne se samo po ohodnocení, klepnutím jinam nebo odchodem
+let rateOn=false,rateKey='';
 function rateView(){
-  const v=r?rated(r.id):null;
+  const v=r?rated(r.id):null,key=(r?r.id:'')+view+st;if(key!==rateKey){rateKey=key;rateOn=false}
   document.querySelectorAll('.rate').forEach(b=>{
-    b.querySelector('.val').textContent=v==null?'':v;b.querySelector('.word').textContent=v==null?T('Klepni na šálek'):T(WORD[v]);
+    b.querySelector('.val').textContent=v==null?'':v;b.querySelector('.word').textContent=v==null?T(rateOn?'Klepni na šálek':'Zatím bez hodnocení'):T(WORD[v]);
     b.querySelectorAll('.bars svg').forEach((c,i)=>c.classList.toggle('on',v!=null&&i<v));
-    const n=b.querySelector('input');n.value=v==null?0:v;n.setAttribute('aria-valuetext',v==null?T('bez hodnocení'):T('{0} z 10, {1}',v,T(WORD[v])));
+    const n=b.querySelector('input');n.value=v==null?0:v;n.disabled=!rateOn;b.classList.toggle('open',rateOn);b.querySelector('.ends').hidden=!rateOn;b.querySelector('.re').hidden=rateOn;b.querySelector('.re').textContent=T(v==null?'Ohodnotit kávu':'Změnit hodnocení');n.setAttribute('aria-valuetext',v==null?T('bez hodnocení'):T('{0} z 10, {1}',v,T(WORD[v])));
     b.querySelector('[data-v=""]').hidden=v==null;
   });
 }
@@ -1421,7 +1576,7 @@ function rested(x){
   const n=new Date(),d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(+m[1],m[2]-1,+m[3]))/864e5),min=Math.max((RST[x.r]||RST.filtr)[3],x.s==='robusta'?7:0);
   if(d<0)return T('Datum pražení je v budoucnosti, zkontroluj ho.');
   const a=d===0?T('Upraženo dnes. '):db.lang==='en'?`Roasted ${d} ${d===1?'day':'days'} ago. `:`Od pražení ${d===1?'uplynul 1 den':d<5?'uplynuly '+d+' dny':'uplynulo '+d+' dní'}. `;
-  return a+(d<min?T('Ještě odpočívá, lepší bude od {0}. dne.',min):d>42?T('Přes 6 týdnů, aroma může slábnout.'):T('Odpočinutá je dost.'));
+  return a+(d<min?T('Ještě odpočívá, lepší bude od {0}. dne.',min):d>42?T('Přes 6 týdnů, aroma může slábnout.'):T('Po pražení je dost odpočatá.'));
 }
 // Vzorová káva: ukáže se jen v prázdném seznamu, nikam se neukládá
 const RAW={id:'vzor',n:'Vzorová káva',o:'Bourbon',p:'washed',f:'jasmín, broskev, med',col:'#8fcbe0',d:15,w:250,t:95,e:180,pc:3,off:0,r:'filtr'},DEMO=build(RAW);
@@ -1485,7 +1640,7 @@ function plan(){
 function show(){
   document.documentElement.style.setProperty('--c',r&&open?r.c:'#ff9a4a');
   $('list').hidden=view!=='list';$('edit').hidden=view!=='edit';$('sett').hidden=view!=='sett';$('mills').hidden=view!=='mills';$('mled').hidden=view!=='mled';$('brew').hidden=!(r&&open);
-  if(!open||!r){cards();return}
+  if(!open||!r){rateOn=false;cards();return}
   $('brew').className=st;headline();
   for(const k of ['prep','run','done'])$(k).hidden=st!==k;
   $('water').hidden=st!=='run';
@@ -1496,8 +1651,8 @@ function show(){
   if(st==='prep'){
     const g=cfg(r),l=(db.log[r.id]||[])[0];
     $('dose').textContent=num(r.d)+' g';$('wat').textContent=r.w+' g';$('wat').classList.toggle('big',r.w>999);$('cups').querySelectorAll('button').forEach(b=>{const m=+b.dataset.m;b.setAttribute('aria-pressed',m===r.m);b.disabled=near(r.w0*r.kk*m,5)>MAXW});
-    $('big').textContent=r.w<=300?'':T('Větší dávka teče pomaleji, zkus mlít o něco hruběji.')+(r.w>720?' '+T('Hario doporučuje nejvýš 720 g i pro největší V60 (03), radši to uvař nadvakrát.'):r.w>480?' '+T('Na víc než 480 g vody doporučuje Hario velikost 03.'):'');$('tosteps').hidden=isDemo();brewArt();
-    if(!Object.hasOwn(LINK,db.link))db.link='water';{const e=$('link'),l=db.link,t=T(LINK[l]);e.dataset.l=l;e.setAttribute('aria-label',T('Přepočet kávy a vody')+': '+t);$('linkt').textContent=t;e.children[0].className=l==='none'?'':l==='dose'?'from':'to';e.lastElementChild.className=l==='none'?'':l==='water'?'from':'to'}$('pomer').innerHTML=esc(T('Poměr kávy a vody'))+' <b class="num">1 : '+num(Math.round(r.w/r.d*10)/10)+'</b>';$('temp').textContent=deg(g.temp);$('clk').textContent=num(g.clk);$('ml').textContent=mill().u?T('Mletí (kliky)'):T('Mletí');$('page').hidden=!/^https:\/\//.test(r.link||'');$('page').href=/^https:\/\//.test(r.link||'')?r.link:'#';
+    $('big').textContent=r.w<=300?'':T('Větší dávka teče pomaleji, zkus mlít o něco hruběji.')+(r.w>720?' '+T('Hario doporučuje nejvýš 720 g i pro největší V60 (03), raději kávu připrav nadvakrát.'):r.w>480?' '+T('Na víc než 480 g vody doporučuje Hario velikost 03.'):'');$('tosteps').hidden=isDemo();$('bef-l').hidden=db.fold&&step<0;$('fold').setAttribute('aria-expanded',!$('bef-l').hidden);brewArt();
+    if(!Object.hasOwn(LINK,db.link))db.link='water';{const e=$('link'),l=db.link,t=T(LINK[l]);e.dataset.l=l;e.setAttribute('aria-label',T('Přepočet kávy a vody')+': '+t);$('linkt').textContent=t;e.children[0].className=l==='none'?'':l==='dose'?'from':'to';e.lastElementChild.className=l==='none'?'':l==='water'?'from':'to'}$('pomer').innerHTML=esc(T('Poměr kávy a vody'))+' <b class="num">1 : '+num(Math.round(r.w/r.d*10)/10)+'</b>';$('temp').textContent=deg(g.temp);$('clk').textContent=num(g.clk);$('ml').innerHTML=term(mill().u?T('Mletí (kliky)'):T('Mletí'),'grind');$('page').hidden=!/^https:\/\//.test(r.link||'');$('page').href=/^https:\/\//.test(r.link||'')?r.link:'#';
     $('orig').hidden=g.temp===r.temp&&g.off===r.off&&Math.abs(r.kk-1)<.001&&r.v===1&&!edited(r);$('planh').textContent=T(r.steps?'Postup, {0} g vody':'Plán lití, {0} g vody',r.w);
     $('last').textContent=l?T('Naposledy {0}',mm(l.t))+(l.k?', '+T(l.k).toLowerCase():'')+'.':'';
     $('rest').textContent=isDemo()?T('Tohle je jen vzor na vyzkoušení. Zmizí, jakmile si přidáš první kávu.'):rested(r);$('toedit').textContent=isDemo()?T('Přidat vlastní kávu'):T('Upravit kávu');$('water').style.height='0';plan();
@@ -1508,6 +1663,8 @@ function show(){
   enter();
 }
 let open=false,view='list',eid=null;
+// Zkušenému stačí při lití jedno dvě slova
+const SHORT={'Zalij všechnu kávu':'Bloom','Tenkým proudem o něco výš, krouživým pohybem':'Krouživě, výš','Jemně, krouživým pohybem':'Krouživě, jemně','Nízko nad kávou a jemně':'Nízko, jemně','Párkrát jemně zakruž dripperem, ať se vše namočí':'Jemně, párkrát','Jednou jemně zakruž dripperem':'Jednou zakruž','Zamíchej lžičkou':'Lžičkou'};
 function tick(){
   if(st!=='run')return;
   const t=el(),p=phase(t),sec=Math.floor(t),over=t>=r.end;
@@ -1528,7 +1685,8 @@ function tick(){
   else n=over?T('Cíl {0} překročen o {1} s',mm(r.end),Math.floor(t-r.end)):T('Cíl {0}, zbývá {1}',mm(r.end),mm(Math.ceil(r.end-t)));
   {const i=over?'drain':c.i;if($('sic').dataset.i!==i){$('sic').dataset.i=i;$('sic').innerHTML=ic(i);ani($('sic'),[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{duration:300})}}
   if($('do').textContent!==a)$('do').textContent=a;
-  if($('how').textContent!==h){$('how').textContent=h;hug()}$('next').textContent=n;
+  if(pro())h=wait?T('Vezmi konvici'):over||c.h==='END'?T('Potom Hotovo'):SHORT[c.h]?T(SHORT[c.h]):h;
+  if($('how').textContent!==h){$('how').innerHTML=words(h);hug()}$('next').textContent=n;
   {const off=!p.ready;if($('fin').disabled&&!off)ani($('fin'),[{transform:'none'},{transform:'scale(1.07)'},{transform:'none'},{transform:'scale(1.07)'},{transform:'none'}],{duration:900});$('fin').disabled=off}
   [...$('marks').children].forEach((b,i)=>{const q=r.ch[i],now=t>=q.a&&t<q.a+q.d;b.classList.toggle('past',t>=q.a+q.d);if(now&&r.steps&&!b.classList.contains('now')){const m=$('marks');m.scrollTo({left:b.offsetLeft-(m.clientWidth-b.offsetWidth)/2,behavior:calm()?'auto':'smooth'})}b.classList.toggle('now',now)});
   if(run&&sec!==seen){
@@ -1553,9 +1711,18 @@ function result(){
   $('diff').textContent=Math.abs(d)<=20?T('Cíl byl {0}, čas sedí.',mm(r.end)):T(d<0?'Cíl byl {0}, o {1} s rychleji.':'Cíl byl {0}, o {1} s pomaleji.',mm(r.end),Math.abs(d));
   $('taste').innerHTML=[...new Set(['Sedí','Moc slabá','Moc silná','Moc kyselá','Moc hořká',r.bad])].map(k=>`<button data-k="${esc(k)}" aria-pressed="${cur.k===k}">${esc(T(k))}</button>`).join('');
   $('adv').textContent=!cur.k?'':cur.k==='Sedí'?T('Nic neměň, příště stejně.'):cur.to&&cur.to.g?(cur.to.g===cur.g?T('Dál už kávu měnit nejde, jsi na kraji rozsahu. Zkus upravit mletí.'):T('Příště {0} g kávy místo {1} g, vody nech stejně. Recept je už přenastavený.',num(cur.to.g),num(cur.g))):cur.to&&cur.to.clk===cur.clk&&cur.to.temp===cur.temp?T('Dál už to měnit nejde, jsi na kraji rozsahu. Zkus jiné množství kávy.'):cur.to?T('Příště {0} místo {1}. Recept je už přenastavený.',cur.to.clk!==cur.clk?kl(cur.to.clk):deg(cur.to.temp),cur.to.clk!==cur.clk?num(cur.clk):cur.temp):'';
+  {const w=reason();if(w)$('adv').textContent+=' '+w}
   const L=(db.log[r.id]||[]).filter(x=>x!==cur).slice(0,4);
   $('hbox').hidden=!L.length;
   $('hist').innerHTML=L.map(x=>`<li>${new Date(x.d).toLocaleDateString(db.lang==='en'?'en-GB':'cs-CZ',{day:'numeric',month:'numeric'})} ${mm(+x.t)}, ${deg(+x.temp)}, ${kl(+x.clk)}${+x.g>0?', '+num(+x.g)+' g':''}</li>`).join('');
+}
+// Proč se recept mění právě takhle
+function reason(){
+  const a=cur,b=cur.to,sour=a.k==='Moc kyselá';if(!a.k||a.k==='Sedí'||!b)return '';
+  if(b.g)return b.g===a.g?'':T(b.g>a.g?'Víc kávy na stejné množství vody udělá kávu silnější.':'Míň kávy na stejné množství vody udělá kávu slabší.');
+  if(b.clk!==a.clk&&'off' in b&&b.off!==a.off)return T(b.off>a.off?'Hrubší mletí vytáhne z kávy míň hořkých látek.':sour?'Jemnější mletí vytáhne z kávy víc sladkosti, která kyselost vyváží.':'Jemnější mletí vytáhne z kávy víc chuti.');
+  if(b.temp!==a.temp)return T(b.temp<a.temp?'Chladnější voda vytáhne z kávy míň hořkých a ostrých látek.':sour?'Teplejší voda vytáhne z kávy víc sladkosti, která kyselost vyváží.':'Teplejší voda vytáhne z kávy víc chuti.');
+  return '';
 }
 function advise(k){
   const d=cur.t-r.end;let temp=cur.temp,off=cur.off;
@@ -1566,7 +1733,7 @@ function advise(k){
   if(k!=='Sedí'&&(temp>99||temp<80)&&Math.min(99,Math.max(80,temp))===cur.temp)off+=temp>99?-1:1;
   temp=Math.min(99,Math.max(80,temp));off=Math.min(8,Math.max(-8,off));const clk=grind(off);
   cur.k=k;
-  cur.to={temp,clk};
+  cur.to={temp,clk,off};
   // Síla: chuť je v rovnováze, jen je jí málo nebo moc. Mění se káva o jeden krok poměru (1:16 na 1:15), voda a mletí zůstávají
   const s={...db.set[r.id],temp,off},n=k==='Moc slabá'?-1:k==='Moc silná'?1:0;if(!('v' in cur))cur.v=s.v||0;if(!cur.g){cur.g=r.d;cur.w=r.w}
   let v=cur.v;if(n){const a=cur.g,q=strong({...r,d:a},n<0?Math.max(a+.5,cur.w/(cur.w/a-1)):Math.min(a-.5,cur.w/(cur.w/a+1)));v=q.d===a?v:q.v;cur.to.g=q.d}
@@ -1623,7 +1790,8 @@ const TOUR=[
  {card:true,at:()=>[$('link'),...[...$('prep').querySelectorAll('.set>div')].slice(0,2)],h:'Řetěz mezi kávou a vodou',p:'Klepáním na řetěz měníš, co se přepočítá samo. Šipka míří na to, co se dopočítá podle druhého. Na začátku voda mění i kávu. Když řetěz rozpojíš, měníš každou zvlášť.'},
  {card:true,at:()=>[$('planh'),$('plan2'),$('tosteps')],h:'Poskládej si vlastní kroky',p:'U svých káv tu najdeš Upravit kroky. Přidáš bloom, lití, čekání, zakroužení, zamíchání nebo vlastní krok. Každému dáš název, délku, pořadí i ikonku nebo emoji.'},
  {card:true,at:()=>$('go'),h:'Start a Hotovo',p:'Po Startu máš 3 sekundy na přípravu, pak tě stopky povedou krok za krokem. Až voda proteče, zmáčkni Hotovo. Pak klepneš, jak káva chutná, a recept se na příště sám upraví.'},
- {card:true,at:()=>[$('prep').querySelector('.rate'),$('note-1').closest('.note')],h:'Hodnocení a poznámky',p:'Ohodnoť kávu od 0 do 10 a napiš si, co příště zkusit jinak. Podle hodnocení pak můžeš kávy řadit.'},
+ {card:true,at:()=>[$('prep').querySelector('.rate'),$('note-1').closest('.note')],h:'Hodnocení a poznámky',p:'Klepni na Ohodnotit kávu, dej jí 0 až 10 bodů a napiš si, co příště zkusit jinak. Podle hodnocení pak můžeš kávy řadit.'},
+ {card:true,at:()=>$('sub').querySelector('.pr')||$('bar'),h:'Neznáš nějaký pojem?',p:'Klepni na slovo podtržené tečkami a dozvíš se, co znamená. Všechny pojmy pohromadě najdeš v Nastavení ve slovníčku.'},
  {card:true,at:()=>$('bar'),h:'Zasuň kartu zpátky',p:'Klepni na záhlaví nebo ho stáhni dolů a karta se vrátí do kartotéky.'},
  {at:()=>$('toset'),h:'Nastavení a záloha',p:'Tady přepneš jazyk i vzhled, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle zařízení.',c:'Tady přepneš jazyk i vzhled, načteš hotové kávy, zkopíruješ zálohu a znovu pustíš průvodce. Všechno se samo ukládá k tvému účtu Claude.'}];
 const tourCard=()=>document.querySelector('#cards button');
@@ -1681,7 +1849,7 @@ async function tourStep(n){
   place(true);setTimeout(()=>{if(step===n&&!touring)place()},350);ani($('ring'),[{opacity:0},{opacity:1}],{duration:260});ani($('tip'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:240});
   if(q.at&&q.at()===$('tomill'))spin($('tomill'));$('tip').focus({preventScroll:true});
 }
-function tourEnd(){step=-1;$('tip').style.visibility='';if(view==='brew')location.hash='kavy';db.tour=true;save();const t=$('tour'),a=ani(t,[{opacity:1},{opacity:0}],{duration:180,fill:'both'}),end=()=>{t.hidden=true;a&&a.cancel()};a?a.finished.then(end,end):end()}
+function tourEnd(){step=-1;$('tip').style.visibility='';if(view==='brew')location.hash='kavy';if(!db.tour)db.ver=VER;db.tour=true;save();const t=$('tour'),a=ani(t,[{opacity:1},{opacity:0}],{duration:180,fill:'both'}),end=()=>{t.hidden=true;a&&a.cancel();setTimeout(askLvl,calm()?0:350)};a?a.finished.then(end,end):end()}
 
 // Kartotéka: klepnutá karta se vytáhne zpoza karet před ní a otevře se přes celou obrazovku
 let pull=null,listY=0;
@@ -1769,7 +1937,7 @@ function web(v){
 }
 function auto(){
   const w=Math.min(MAXW,Math.max(100,fn('w')||250)),g=suggest({p:fv('p'),r:fv('r'),w,n:fv('n'),o:fv('o'),s:fv('s'),k:fv('k'),a:fn('a')||0});
-  $('why').innerHTML=g.why.map(y=>`<li>${esc(y)}</li>`).join('');$('again2').hidden=!Object.keys(hand).length;
+  $('why').innerHTML=g.why.map(y=>`<li>${words(y)}</li>`).join('');$('again2').hidden=!Object.keys(hand).length;
   const v={d:g.d,t:g.t,e:mm(g.e),c:g.c,g:grind(g.off)};
   for(const k in v)if(!hand[k])$('f-'+k).value=v[k];
 }
@@ -1787,7 +1955,7 @@ function stepView(){
   $('s-list').innerHTML=steps.map((z,i)=>{const cur=z.i||KIND[z.y][1],water=z.y==='bloom'||z.y==='pour'||z.y==='own';return `<li data-i="${i}"><div class="s1"><button type="button" data-a="pick" aria-expanded="${picked===i}" aria-label="${T('Změnit ikonku')}">${ic(cur)}</button><input data-k="n" maxlength="40" autocomplete="off" value="${esc(z.n||'')}" placeholder="${esc(T(KIND[z.y][0]))}" aria-label="${T('Název kroku')}"><button type="button" data-a="del" aria-label="${T('Smazat krok')}">${arrow('M6 6l12 12M18 6L6 18')}</button></div>
     ${picked===i?`<div class="s3">${Object.keys(ICON).map(k=>`<button type="button" data-ic="${k}" aria-pressed="${k===cur}" aria-label="${T('Ikonka')} ${k}">${ic(k)}</button>`).join('')}<label>${T('Nebo vlož vlastní emoji')}<input data-k="i" maxlength="16" autocomplete="off" value="${Object.hasOwn(ICON,cur)?'':esc(cur)}"></label></div>`:''}
     <div class="s2">${water?`<label>${T('Přilít (g)')}<input data-k="g" type="number" inputmode="numeric" min="0" max="1200" value="${z.g||''}"></label>`:''}<label>${T('Trvání (s)')}<input data-k="s" type="number" inputmode="numeric" min="1" max="900" value="${z.s||''}"></label><button type="button" data-a="up" ${i?'':'disabled'} aria-label="${T('Posunout nahoru')}">${arrow('M12 19V5M6 11l6-6 6 6')}</button><button type="button" data-a="dn" ${i<steps.length-1?'':'disabled'} aria-label="${T('Posunout dolů')}">${arrow('M12 5v14M6 13l6 6 6-6')}</button></div></li>`}).join('');
-  $('s-add').innerHTML=Object.keys(KIND).map(k=>`<button type="button" data-y="${k}" class="line" ${steps.length>=30?'disabled':''}>${ic(KIND[k][1])}${T({bloom:'Bloom (spaření)'}[k]||KIND[k][0])}</button>`).join('');
+  $('s-add').innerHTML=Object.keys(KIND).map(k=>`<button type="button" data-y="${k}" class="line" ${steps.length>=30?'disabled':''}>${ic(KIND[k][1])}${T(KIND[k][0])}</button>`).join('');
 }
 function stepsOn(){
   const p=fv('p'),w=Math.min(MAXW,Math.max(100,Math.round(fn('w'))||250)),old=db.list.find(x=>x.id===eid),soft=!!((old&&old.soft)||(BASE[p]||BASE[''])[5]||fv('s')==='liberica');
@@ -1800,7 +1968,7 @@ function form(q){
   for(const k of ['o','s','k','a','rd','link','text','n','p','f'])$('f-'+k).value='';
   $('f-r').value='filtr';$('f-w').value=250;$('f-photo').value='';$('f-pdf').value='';fileName($('f-photo'));fileName($('f-pdf'));doc='';tell('say','');unmark($('edit'));$('err').textContent='';
   $('ai').textContent=T('Zpřesnit pomocí Claude');
-  if(q){const g=cfg(q);q=build(db.list.find(x=>x.id===q.id),true);const v={o:q.o||'',s:q.s||'',k:q.k?'1':'',a:q.a||'',rd:q.rd||'',link:q.link||'',n:q.n,p:q.p,r:q.r,f:T(q.f),w:q.w,d:q.d,t:g.temp,e:mm(q.e),c:q.pc,g:g.clk};for(const k in v)$('f-'+k).value=v[k];hand={d:1,t:1,e:1,c:1,g:1};if(q.steps)steps=scaled(q).map(z=>({...z}))}
+  if(q){const g=cfg(q),raw=db.list.find(x=>x.id===q.id);q=build(raw,true);const v={o:q.o||'',s:raw.s||'',k:q.k?'1':'',a:q.a||'',rd:q.rd||'',link:q.link||'',n:q.n,p:q.p,r:q.r,f:T(q.f),w:q.w,d:q.d,t:g.temp,e:mm(q.e),c:q.pc,g:g.clk};for(const k in v)$('f-'+k).value=v[k];hand={d:1,t:1,e:1,c:1,g:1};if(q.steps)steps=scaled(q).map(z=>({...z}))}
   auto();stepView();
   $('f-col').value=q?q.c:freeCol();colors();
   $('et').textContent=q?T('Upravit kávu'):T('Přidat kávu');$('del').hidden=$('f-orig').hidden=!q;$('del').textContent=T('Smazat kávu');
@@ -1822,7 +1990,7 @@ const ROAST=[['ultra',/nordic|ultra[ -]?light|velmi světl\p{L}*/iu],['espresso'
 // Jednoznačné výrazy. Samotná slova filtr, omni a espresso bývají i v menu e-shopu
 const SURE=[ROAST[0],ROAST[1],ROAST[2],['omni',/medium roast|střední pražení|středně pražen\p{L}*/iu],['filtr',/light roast|světl\p{L}* pražen\p{L}*/iu]];
 const LAND={Etiopie:/ethiop|etiop/i,Keňa:/keny|keň|kenia/i,Rwanda:/rwand/i,Burundi:/burundi/i,Uganda:/ugand/i,Tanzanie:/tanzan/i,Kongo:/congo|kongo/i,Jemen:/yemen|jemen/i,Kolumbie:/colombia|kolumbi/i,Brazílie:/brazil|brazíl|brasil/i,Peru:/\bperu/i,Bolívie:/bolivi|bolívi/i,Ekvádor:/ecuador|ekv[aá]dor/i,Guatemala:/guatemal/i,Honduras:/hondura/i,Salvador:/salvador/i,Nikaragua:/nicaragua|nikaragu/i,Kostarika:/costa rica|kostari/i,Panama:/panam/i,Mexiko:/mexic|mexik/i,Indonésie:/indon[eé]s|sumatr|sulawes|\bjava\b|mandheling|gayo/i,'Papua Nová Guinea':/papua/i,Indie:/\bindia\b|\bindie\b|malabar/i,Vietnam:/vietnam/i,Čína:/\bchina\b|yunnan|čín[ay]\b/i,Thajsko:/thailand|thajsk/i,Havaj:/hawai|havaj|\bkona\b/i};
-const VAR=/geisha|gesha|(?:(?:red|pink|yellow|orange|white) )?bourbon|(?:\bjarc[ -]?)?\b74[01]\d\d\b|mibirizi|\bserto\b|gibirinna|caturra|catuai|castillo|typica|pacamara|maragogyp\p{L}*|maragogip\p{L}*|maracaturra|sidra|sl ?28|sl ?34|batian|ruiru ?11|heirloom|landrace|kurume|welicho|catimor|mundo novo|sudan rume|wush wush|java|laurina|pacas|villa sarchi|parainema|\btabi\b/giu;
+const VAR=/geisha|bourbon pointu|chiroso|gesha|(?:(?:red|pink|yellow|orange|white) )?bourbon|(?:\bjarc[ -]?)?\b74[01]\d\d\b|mibirizi|\bserto\b|gibirinna|caturra|catuai|castillo|typica|pacamara|maragogyp\p{L}*|maragogip\p{L}*|maracaturra|sidra|sl ?28|sl ?34|batian|ruiru ?11|heirloom|landrace|kurume|welicho|catimor|mundo novo|sudan rume|wush wush|java|laurina|pacas|villa sarchi|parainema|\btabi\b/giu;
 const pick=(L,t)=>(L.find(x=>x[1].test(t))||[])[0];
 const clean=t=>t.replace(/(^|[^\p{L}\d])(kopie|zrnkov\p{L}*|výběrov\p{L}*|káv[aayu]|coffee|filtr|filter|espresso|omni( roast)?|washed|natural|honey|anaerob\p{L}*|\d+ ?k?g)(?=$|[^\p{L}\d])/giu,'$1').replace(/[()\[\],:]+/g,' ').replace(/\s+/g,' ').replace(/^[\s\-–|]+|[\s\-–|]+$/g,'').slice(0,60);
 // Nejdřív štítek typu "Zpracování: natural", pak název, nakonec text, jen když zmiňuje jedinou možnost
@@ -1977,7 +2145,7 @@ $('add').onclick=()=>{location.hash='pridat'};$('toset').onclick=()=>{ani($('tos
 $('tomill').onclick=()=>{location.hash='mlynky'}; // klička se točí až na stránce Mlýnek, jinak by to byly dvě otočky
 $('toedit').onclick=()=>{location.hash=isDemo()?'pridat':'upravit-'+r.id};
 let mwait=null; // vybraný mlýnek, který čeká na číslo
-function msett(){$('ver').textContent=T('Verze {0}','1.7.2');syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
+function msett(){$('ver').textContent=T('Verze {0}',VER);syncText();instBtn();$('madet').innerHTML=T('Vytvořil {0} s pomocí {1}','<b>Mini0n</b>','<b>Claude</b>');
   mwait=null;$('m-id').innerHTML=millOpts(own(),db.mill.id==='other'?`<option value="other">${esc(T('Jiný mlýnek'))}</option>`:'');
   $('m-id').value=db.mill.id;$('m-base').value=db.mill.base;$('m-hint').innerHTML=millTip(db.mill.id,true);
   $('m-lab').textContent=T('Tvoje běžné nastavení na V60')+(mill().u?T(' (kliky)'):'');
@@ -2079,7 +2247,7 @@ $('bk').onclick=async()=>{const t=JSON.stringify(db);$('bt').value=t;try{await n
 const okc=x=>x&&(/^kava-[a-z0-9]+$/.test(x.id)||SEED.some(y=>y.id===x.id))&&typeof x.n==='string'&&['w','d','t','e','off'].every(k=>Number.isFinite(x[k]))&&x.w>=100&&x.w<=1200&&(x.p in BASE)&&(!x.steps||okSteps(x.steps));
 function tidyData(v){
     const mm2=(Array.isArray(v.mills)?v.mills:[]).filter(x=>x&&/^mlynek-[a-z0-9]+$/.test(x.id)&&typeof x.n==='string'&&x.base>0&&Number.isFinite(x.step)&&x.step!==0);
-    const o={tour:true,lang:db.lang,theme:db.theme,link:typeof v.link==='string'&&Object.hasOwn(LINK,v.link)?v.link:db.link||'water',set:v.set||{},log:v.log||{},snd:v.snd!==false,list:v.list,mills:mm2,bases:{},got:Array.isArray(v.got)?v.got:[],sub:!!v.sub,rate:v.rate&&typeof v.rate==='object'?v.rate:{},cnt:v.cnt&&typeof v.cnt==='object'?v.cnt:{},note:v.note&&typeof v.note==='object'?v.note:{},orig:v.orig&&typeof v.orig==='object'?Object.fromEntries(Object.entries(v.orig).filter(([k,x])=>okc(x)&&x.id===k)):{},sort:String(v.sort||'add'),show:'all',mill:v.mill&&(Object.hasOwn(MILL,v.mill.id)||mm2.some(x=>x.id===v.mill.id))&&v.mill.base>0?{id:v.mill.id,base:+v.mill.base}:{id:'timemore',base:17}};
+    const o={tour:true,lang:db.lang,theme:db.theme,link:typeof v.link==='string'&&Object.hasOwn(LINK,v.link)?v.link:db.link||'water',lvl:v.lvl==='new'||v.lvl==='pro'?v.lvl:db.lvl||'',ver:/^\d+\.\d+\.\d+$/.test(v.ver||'')&&newer(v.ver,db.ver||'0')?v.ver:db.ver||'',fold:!!v.fold,set:v.set||{},log:v.log||{},snd:v.snd!==false,list:v.list,mills:mm2,bases:{},got:Array.isArray(v.got)?v.got:[],sub:!!v.sub,rate:v.rate&&typeof v.rate==='object'?v.rate:{},cnt:v.cnt&&typeof v.cnt==='object'?v.cnt:{},note:v.note&&typeof v.note==='object'?v.note:{},orig:v.orig&&typeof v.orig==='object'?Object.fromEntries(Object.entries(v.orig).filter(([k,x])=>okc(x)&&x.id===k)):{},sort:String(v.sort||'add'),show:'all',mill:v.mill&&(Object.hasOwn(MILL,v.mill.id)||mm2.some(x=>x.id===v.mill.id))&&v.mill.base>0?{id:v.mill.id,base:+v.mill.base}:{id:'timemore',base:17}};
     for(const k in v.bases||{})if(+v.bases[k]>0)o.bases[k]=+v.bases[k];
     return o;
 }
@@ -2091,16 +2259,22 @@ $('rs').onclick=async()=>{
   }catch(e){$('setmsg').textContent=T('Tohle není platná záloha. Nic se nezměnilo.')}
 };
 document.querySelectorAll('.rate').forEach(b=>{
+  const lock=()=>{if(rateOn){rateOn=false;rateView()}};
+  b.querySelector('.re').onclick=()=>{rateOn=true;rateView();b.querySelector('input').focus({preventScroll:true});ani(b.querySelector('.bars'),[{transform:'none'},{transform:'scale(1.05)'},{transform:'none'}],{duration:260})};
   const n=b.querySelector('input');
   // Klepnutí na šálek dá jeho číslo, tah plynule mění hodnotu.
   const at=e=>{const q=b.querySelector('.bars').getBoundingClientRect();return Math.min(10,Math.max(1,Math.ceil((e.clientX-q.left)/q.width*10)))};
-  let on=false;
-  n.addEventListener('pointerdown',e=>{on=true;try{n.setPointerCapture(e.pointerId)}catch(x){}setRate(at(e));e.preventDefault()});
+  // Prst drží hodnocení, dokud se nepustí, i když sjede mimo šálky. Stránka se při tom neposouvá
+  let on=false,was=null;for(const k of ['touchstart','touchmove'])n.addEventListener(k,e=>{if(rateOn&&e.cancelable)e.preventDefault()},{passive:false});
+  n.addEventListener('pointerdown',e=>{on=true;was=r?rated(r.id):null;try{n.setPointerCapture(e.pointerId)}catch(x){}setRate(at(e));e.preventDefault()});
   n.addEventListener('pointermove',e=>{if(on)setRate(at(e))});
-  for(const k of ['pointerup','pointercancel'])n.addEventListener(k,()=>{on=false});
+  n.addEventListener('pointerup',()=>{if(on){on=false;lock()}});
+  n.addEventListener('pointercancel',()=>{if(on){on=false;setRate(was)}}); // přerušil to systém, třeba hovor
+  n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape')lock()});
+  document.addEventListener('pointerdown',e=>{if(rateOn&&b.offsetParent&&!b.contains(e.target)&&!e.target.closest('dialog'))lock()});
   n.addEventListener('input',()=>{if(!on)setRate(+n.value)});
-  b.querySelector('.ends').onclick=e=>{const v=e.target.dataset.v;if(v===undefined||!r)return;if(v!==''){setRate(0);return}
-    if(db.rate[r.id]!=null)ask(T('Smazat hodnocení?'),T('Hodnocení kávy {0} se smaže. Nepůjde to vrátit.',r.n),T('Smazat')).then(y=>{if(y)setRate(null)})};
+  b.querySelector('.ends').onclick=e=>{const v=e.target.dataset.v;if(v===undefined||!r)return;if(v!==''){setRate(0);lock();return}
+    if(db.rate[r.id]!=null)ask(T('Smazat hodnocení?'),T('Hodnocení kávy {0} se smaže. Nepůjde to vrátit.',r.n),T('Smazat')).then(y=>{if(y)setRate(null);lock()})};
 });
 for(const e of [$('note-1'),$('note-2')])e.addEventListener('input',()=>{if(!r)return;if(e.value.trim())db.note[r.id]=e.value;else delete db.note[r.id];save();grow(e);notes(e)});
 $('o-sort').onchange=()=>{db.sort=$('o-sort').value;save();cards();deal()};
@@ -2148,7 +2322,7 @@ $('back').onclick=()=>goBack();
     e.addEventListener('mousedown',v=>{if(v.button)return;down(v.clientX,v.clientY,v.timeStamp);
       const mv=w=>{if(move(w.clientX,w.clientY,w.timeStamp))w.preventDefault()},end=w=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',end);up(false,w.timeStamp)};addEventListener('mousemove',mv);addEventListener('mouseup',end)});
   }
-  $('bar').onclick=()=>{if(moved){moved=false;return}goBack()};
+  $('bar').onclick=e=>{if(moved){moved=false;return}if(!tap(e))goBack()};
 }
 $('snd').onclick=()=>{db.snd=!db.snd;save();audio();show();beep(880,.15)};
 $('go').onclick=start;$('rst').onclick=async()=>{if(el()<0){reset();return}if(await ask(T('Zrušit přípravu?'),T('Naměřený čas se smaže a neuloží do historie. Stopky zatím běží dál.'),T('Zrušit přípravu'),T('Pokračovat'))&&st==='run')reset()};$('fin').onclick=finish;$('again').onclick=reset;
@@ -2179,6 +2353,72 @@ $('taste').onclick=e=>{const b=e.target.closest('button');if(b)advise(b.dataset.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run){awake();tick()}});
 addEventListener('hashchange',route);
 
+// Animace k políčku Než začneš: izometrická scéna z SVG, záměrně jen 10 snímků za sekundu. Běží jen při otevřeném okně
+const FILM={T:[9,5.5,4.5,10,6.500],still:[.57,.4,.8,.7,.45],n:0,t:0,id:0};
+const scene=(n,t)=>{
+  const X=160,Y=178,K=(a,b)=>{const v=Math.min(1,Math.max(0,(t-a)/(b-a)));return v*v*(3-2*v)},f=v=>v.toFixed(1),O='stroke="var(--ink)" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"';
+  const q=(x,y,z)=>[X+(x-y)*.866,Y+(x+y)*.5-z],pt=a=>a.map(v=>v.map(f).join()).join(' '),poly=(a,c,e=O)=>`<polygon points="${pt(a.map(v=>q(...v)))}" fill="${c}" ${e}/>`;
+  const W='#8fcbe0',C='var(--c)',G='#8a5a3c',B='var(--paper)',S='var(--soft)';
+  // plášť rotačního tělesa mezi výškami a a b
+  const el=(z,r,c,e=O)=>`<ellipse cx="${X}" cy="${f(Y-z)}" rx="${f(r*1.2247)}" ry="${f(r*.7071)}" fill="${c}" ${e}/>`;
+  const tube=(a,ra,b,rb,c,e=O)=>{const x=ra*1.2247,u=rb*1.2247;return `<path d="M${f(X-u)} ${f(Y-b)}L${f(X-x)} ${f(Y-a)}A${f(x)} ${f(ra*.7071)} 0 0 0 ${f(X+x)} ${f(Y-a)}L${f(X+u)} ${f(Y-b)}" fill="${c}" ${e}/>`};
+  // stav scény v daném kroku
+  // první krok začíná velkou konvicí, ve které se vaří voda, teprve pak najede scéna
+  const t0=t,boil=n?0:1-K(.22,.32);if(!n)t=Math.max(0,(t-.28)/.72);
+  const steam=(x,y,k)=>[-13,0,13].map((v,i)=>{const a=Math.floor(t0*70+i*2)%5,u=y-a*4*k;return `<path d="M${f(x+v*k)} ${f(u)}q${f(-5*k)} ${f(-6*k)} 0 ${f(-12*k)}t0 ${f(-12*k)}" fill="none" stroke="var(--ink)" stroke-width="${f(2+k*.4)}" stroke-linecap="round" opacity="${f(.62-a*.11)}"/>`}).join('');
+  let ket=0,tilt=0,pour=0,wet=0,bed=0,mound=0,liq=0,srv=0,sc=C,drip=0,lift=0,out=0,run=0,disp='0',tare=0,ph=null,shake=0,zoom=0,scoop=0,lc=W,sx=0,sy=0,trail=[],near2=0;
+  if(n===0){ket=1-K(.5,.6);tilt=K(.12,.18)*(1-K(.44,.5));pour=t>.16&&t<.47;wet=K(.16,.4);liq=.5*K(.18,.3)*(1-K(.46,.58));srv=.42*K(.24,.56)*(1-K(.74,.86));sc=W;drip=t>.22&&t<.6;if(pour){const a=(t-.16)*32;sx=Math.cos(a)*26;sy=Math.sin(a)*13}lift=K(.58,.66)*(1-K(.9,.98));out=K(.64,.74)*(1-K(.87,.94));run=t>.73&&t<.86;disp=String(Math.round(190*K(.16,.47)*(1-K(.6,.64))))}
+  else if(n===1){wet=1;scoop=K(0,.14)*(1-K(.5,.62));const g=K(.2,.5);bed=.42*g;mound=g*(1-K(.64,.86));shake=t>.64&&t<.88?Math.sin(t*110)*4:0;disp=num(Math.round(150*g)/10)}
+  else if(n===2){wet=1;bed=.42;zoom=K(.05,.3)*(1-K(.88,1));tare=t>.42&&t<.62?1:0;disp=t<.54?'328':'0'}
+  else if(n===3){wet=1;bed=.42;ph=t<.13?['Start','']:t<.42?['',String(3-Math.min(2,Math.floor((t-.13)/.0967)))]:['0:0'+Math.min(5,Math.floor((t-.42)*10)),''];tare=t>.06&&t<.13?2:0;near2=K(.42,.5)*(1-K(.9,.98));ket=K(.2,.38)*(1-K(.94,1));tilt=K(.38,.43)*(1-K(.9,.94));pour=t>.42&&t<.92;liq=.72*K(.42,.9);lc='#a8744f';srv=.12*K(.6,1);drip=t>.6;disp=String(Math.round(50*K(.42,.92)));
+    // spirála: od středu ven a zpátky, na papír se nelije
+    const r=13+24*liq,at=u=>{const m=(u<.6?u/.6:1-(u-.6)/.4)*.74,a=u*22-1;return [Math.cos(a)*r*1.2247*m,Math.sin(a)*r*.7071*m]},u=Math.min(1,Math.max(0,(t-.42)/.5));
+    if(pour){[sx,sy]=at(u);for(let v=Math.max(0,u-.3);v<=u;v+=.012)trail.push(at(v))}}
+  else{wet=1;bed=.42;const d=K(0,.55);liq=.8*(1-d);lc='#a8744f';srv=.34+.2*d;drip=t<.4||t<.6&&Math.floor(t*25)%3===0;disp='250';ph=t<.82?['Hotovo','']:['ok',''];tare=t>.7&&t<.82?2:0}
+  let h=(boil?`<g opacity="${f(1-boil)}">`:'')+poly([[-50,-50,0],[52,-50,0],[52,70,0],[-50,70,0]],'var(--ink)','opacity=".08"');
+  // váha
+  h+=poly([[-44,60,16],[44,60,16],[44,60,0],[-44,60,0]],S)+poly([[44,-44,16],[44,60,16],[44,60,0],[44,-44,0]],S)+poly([[-44,-44,16],[44,-44,16],[44,60,16],[-44,60,16]],B);
+  {const [a,b]=q(-44,60,16);h+=`<g transform="matrix(.866 .5 0 1 ${f(a)} ${f(b)})"><rect x="14" y="2.500" width="42" height="11.500" rx="2" fill="#1c1412"/><text x="52" y="12" text-anchor="end" font-size="11" font-weight="700" fill="#fff" font-family="Barlow Condensed,Arial Narrow,sans-serif">${disp} g</text><circle cx="70" cy="8" r="4" fill="${tare===1?'#ff9a4a':'var(--paper)'}" stroke="var(--ink)" stroke-width="1.800"/>${tare===1?'<circle cx="70" cy="8" r="7.500" fill="none" stroke="#ff9a4a" stroke-width="2"/>':''}</g>`}
+  // nádoba
+  {const y=17+50*srv,r=31-9*srv,m=out;let g=(srv>.01?tube(17,31,y,r,sc,'')+el(y,r,sc,'')+el(y,r,'#fff','opacity=".28"'):'')+tube(17,32,68,22,'none')+el(68,22,'none');
+  if(run)h+=`<path d="M264 158V262" stroke="${W}" stroke-width="5" stroke-linecap="round"/>`;
+  h+=`<g transform="translate(${f(m*70)} ${f(-m*2)}) rotate(${f(m*72)} ${X} 136)">${g}</g>`}
+  if(drip&&!lift)h+=`<path d="M${X} ${Y-72}V${f(Y-17-50*srv)}" stroke="${n===0?W:C}" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5" stroke-dashoffset="${-Math.floor(t*60)%3*4}"/>`;
+  // V60 s filtrem
+  let d=tube(70,28,73,28,B)+el(73,28,B)+`<path d="M203 78c24-6 30 22 -8 24" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><path d="M203 78c24-6 30 22 -8 24" fill="none" stroke="var(--paper)" stroke-width="2.500" stroke-linecap="round"/>`+tube(74,11,112,35,B)+[-20,0,20].map(v=>`<path d="M${X+v} ${v?88:92}L${X+v*.55} 101" ${O} opacity=".45"/>`).join('')+el(112,35,B)+tube(108,34.500,119,37,'#fffaf3',O)+el(119,37,wet?`color-mix(in srgb,#8fcbe0 ${f(wet*22)}%,#fffaf3)`:'#fffaf3');
+  d+='<clipPath id="fm-c"><ellipse cx="160" cy="59" rx="44" ry="25"/></clipPath><g clip-path="url(#fm-c)">';
+  d+=`<path d="M160 59L132 40M160 62L188 40M160 60V36" stroke="var(--ink)" stroke-width="1.500" opacity=".16"/>`;
+  if(bed>.01){const z=78+41*bed,r=12+24*bed;d+=el(z,r,G,'');if(mound>.02)d+=`<path d="M${f(X-r*1.1)} ${f(Y-z)}Q${X} ${f(Y-z-34*mound)} ${f(X+r*1.1)} ${f(Y-z)}z" fill="${G}"/>`;d+=[[-9,-5],[6,-8],[13,0],[-15,1],[0,-2]].map(v=>`<circle cx="${f(X+v[0]*bed*2.300)}" cy="${f(Y-z+v[1]-10*mound)}" r="1.300" fill="#5b3620"/>`).join('')}
+  if(liq>.02){const z=80+39*liq,r=13+24*liq;d+=el(z,r,lc,'')+el(z,r*.6,'#fff','opacity=".22"');if(trail.length>1)d+=`<polyline points="${pt(trail.map(v=>[X+v[0],Y-z+v[1]]))}" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>`}
+  d+='</g><clipPath id="fm-s"><path d="M0 -40H320V59H0z"/><ellipse cx="160" cy="59" rx="43" ry="24"/></clipPath>';
+  h+=`<g transform="translate(${f(shake-lift*46)} ${f(-lift*16)})">${d}</g>`;
+  if(boil)h+='</g>';
+  // odměrka s kávou
+  if(scoop>.01){const a=scoop,on=t>.18&&t<.5;if(on)for(let i=0;i<9;i++){const v=(t*9+i/9)%1;h+=`<circle cx="${f(168+Math.sin(i*7)*7-v*6)}" cy="${f(24+v*42)}" r="2" fill="${G}"/>`}
+  h+=`<g opacity="${f(a)}" transform="translate(${f(196+(1-a)*70)} ${f(12-(1-a)*10)}) rotate(${f(-62*K(.12,.2)*(1-K(.5,.58)))})"><path d="M-20 -12L-16 18A16 8 0 0016 18L20 -12" fill="${B}" ${O}/><ellipse cy="-12" rx="20" ry="9" fill="${t<.45?G:B}" ${O}/></g>`}
+  // konvice s husím krkem
+  if(ket>.01){if(pour)h+=`<path clip-path="url(#fm-s)" d="M${f(160+sx)} ${f(27+sy)}V${f((n===3?Y-80-39*liq:66)+sy)}" stroke="${W}" stroke-width="4.500" stroke-linecap="round"/>`;
+  h+=`<g opacity="${f(Math.min(1,ket*1.600))}" transform="translate(${f(159-(1-ket)*90+boil*126+sx)} ${f(24-(1-ket)*14+boil*112+sy)}) rotate(${f(tilt*13-6+boil*6)}) scale(${f(1+boil*.6)})"><path d="M-102 -8C-132 -14 -130 32 -106 27" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M-52 24C-26 24 -36 -10 -4 -5L0 0" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-52 24C-26 24 -36 -10 -4 -5L0 0" fill="none" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-102 -12L-109 27A31 14 0 00-47 27L-54 -12" fill="${S}" ${O}/><g transform="translate(0 ${boil>.9&&Math.floor(t0*90)%2?-2.500:0})"><ellipse cx="-78" cy="-12" rx="24" ry="10" fill="${B}" ${O}/><circle cx="-78" cy="-16" r="4" fill="var(--ink)"/></g></g>`;
+  if(boil>.05)h=`<ellipse cx="160" cy="184" rx="66" ry="30" fill="#ff9a4a" opacity="${f(boil*.35)}"/><ellipse cx="160" cy="184" rx="66" ry="30" fill="none" stroke="#ff9a4a" stroke-width="4" opacity="${f(boil)}"/>`+h;
+  if(boil>.5)h+=steam(160,74,1.5);else if(pour)h+=steam(172,40,.9)}
+  // teplota vody při spařování
+  if(!n&&t<.5){const x=240+boil*24,y=12+boil*18,w=boil>.5?34:52;h+=`<g transform="translate(${f(x)} ${f(y)})"><rect x="${-w}" y="-15" width="${w*2}" height="30" rx="10" fill="#ff9a4a" ${O}/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#1c1412" font-family="Barlow Condensed,Arial Narrow,sans-serif">${boil>.5?'100 °C':esc(T('95 °C a víc'))}</text></g>`}
+  // telefon s aplikací
+  if(ph){const [a,b]=q(62,-56,5),ok=ph[0]==='ok',w=ph[0],m=z=>`transform="matrix(.866 .5 -.866 .5 ${f(a)} ${f(b+z)})"`,R='<rect width="58" height="98" rx="8" fill="#1c1412" ',btn=tare===2?'#ff9a4a':C;
+  h+=`<g ${m(5)}>${R}stroke="var(--ink)" stroke-width="2.500"/></g><g ${m(0)} font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" text-anchor="middle" fill="#1c1412">${R}stroke="var(--ink)" stroke-width="2.500"/><rect x="4" y="5" width="50" height="88" rx="5" fill="#fff"/><path d="M4 22V10a5 5 0 015-5h40a5 5 0 015 5v12z" fill="${C}"/>${ph[1]?`<text x="29" y="74" font-size="52">${ph[1]}</text>`:ok?`<path d="M14 58l11 12 20-26" fill="none" stroke="#1c1412" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`:/:/.test(w)?`<text x="29" y="67" font-size="25">${w}</text>`:`<rect x="8" y="62" width="42" height="24" rx="7" fill="${btn}"/><text x="29" y="79" font-size="13.500">${esc(T(w))}</text>`}${tare===2?'<circle cx="29" cy="74" r="22" fill="none" stroke="#ff9a4a" stroke-width="3"/>':''}</g>`}
+  return [h,`${f(76*zoom+80*near2)} ${f(-24+158*zoom+10*near2)} ${f(320-190*zoom-150*near2)} ${f(300-178*zoom-140.600*near2)}`]};
+const filmDraw=()=>{const [h,v]=scene(FILM.n,FILM.t);$('fm-v').setAttribute('viewBox',v);$('fm-v').innerHTML=h};
+const filmGo=(n,by)=>{FILM.n=n;FILM.t=calm()?FILM.still[n]:0;if(by)FILM.hand=true;$('fm-p').textContent=$('before').querySelectorAll('li')[n].textContent;$('fm-d').querySelectorAll('i').forEach((e,i)=>e.className=i===n?'on':'');$('fm-a').disabled=!n;$('fm-n').textContent=T(n===4?'Zavřít':'Další');filmDraw()};
+const filmOff=()=>{clearInterval(FILM.id);FILM.id=0;if($('film').open)$('film').close()};
+// Sama jde dál, dokud člověk neklepne na Další nebo Zpět. Pak se opakuje jen zvolený krok
+$('how5').onclick=()=>{FILM.hand=false;$('film').showModal();filmGo(0);$('fm-n').focus({preventScroll:true});ani($('film'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:220});clearInterval(FILM.id);
+  if(!calm())FILM.id=setInterval(()=>{if(document.hidden)return;FILM.t+=.1/FILM.T[FILM.n];if(FILM.t>=1){if(FILM.hand)FILM.t=0;else return filmGo((FILM.n+1)%5)}filmDraw()},100)};
+$('fm-n').onclick=()=>{if(FILM.n===4)filmOff();else filmGo(FILM.n+1,true)};$('fm-a').onclick=()=>filmGo(FILM.n-1,true);
+$('fm-x').onclick=filmOff;$('film').onclose=filmOff;$('film').onclick=e=>{if(e.target===$('film'))filmOff()};addEventListener('hashchange',filmOff);
+// Klepnutí na pojem kdekoliv mimo záhlaví karty, to má vlastní obsluhu kvůli tažení
+document.addEventListener('click',e=>{if(!e.target.closest('#bar'))tap(e)});
+$('gl-x').onclick=()=>$('gls').close();$('gls').onclick=e=>{if(e.target===$('gls'))$('gls').close()};$('gl-a').onclick=()=>gloss('*');$('glall').onclick=()=>gloss('*');addEventListener('hashchange',()=>{if($('gls').open)$('gls').close()});
+
 // Pevné texty stránky: zapamatuje si českou verzi a podle jazyka ji přepíše
 const FIX=[];
 {const w=document.createTreeWalker(document.body,4);for(let n;n=w.nextNode();){const t=n.data.trim();if(t&&Object.hasOwn(EN,t)&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))FIX.push([v=>{n.data=n.data.replace(n.data.trim(),v)},t])}
@@ -2192,7 +2432,70 @@ function theme(){
 $('theme').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===db.theme)return;db.theme=b.dataset.v;save();theme();
   ani($('sett'),[{opacity:.25},{opacity:1}],{duration:320});ani(b.querySelector('svg'),[{transform:'rotate(-90deg) scale(.5)'},{transform:'none'}],{duration:420})};
 theme();
-function language(){if(db.lang!=='en')db.lang='cs';document.documentElement.lang=db.lang;for(const [set,t] of FIX)set(T(t))}
+const STEPS=[...document.querySelectorAll('#before li')].map(e=>[e,e.textContent]);
+$('fold').onclick=()=>{db.fold=!db.fold;save();show();if(!db.fold)ani($('bef-l'),[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:220})};
+// Úroveň člověka. Mění jen nápovědu, recept nikdy
+function level(v){if(v){db.lvl=v;db.fold=v==='pro';save()}document.documentElement.dataset.lvl=db.lvl||'';document.querySelectorAll('label>.tm').forEach(b=>{b.disabled=pro()});$('lvls').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===db.lvl));for(const [e,t] of STEPS)e.innerHTML=words(T(t))}
+const askLvl=()=>{if(db.lvl||$('lvl').open||document.querySelector('dialog[open]'))return;$('lvl').showModal();ani($('lvl'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:240})};
+$('lvl').onclick=e=>{const b=e.target.closest('[data-lv]');if(b){level(b.dataset.lv);$('lvl').close();show()}};
+$('lvls').onclick=e=>{const b=e.target.closest('[data-lv]');if(b&&b.dataset.lv!==db.lvl){level(b.dataset.lv);show()}};
+$('lvlq').onclick=()=>{$('gl-c').textContent='';$('gl-h').textContent=T('Co se změní');$('gl-a').hidden=true;
+  $('gl-t').innerHTML=`<dl>${[['Začínám','Než začneš je na začátku rozbalené. Při lití uvidíš celé pokyny a odborná slova jdou rozkliknout.'],['Už to umím','Než začneš je na začátku sbalené. Při lití uvidíš jen krátké pokyny s ikonkou. Rozkliknout jdou jen odrůdy, ostatní pojmy zůstanou ve slovníčku.'],['Stejné pro oba','Recept, stopky, rady po přípravě i všechny funkce.']].map(x=>`<dt>${esc(T(x[0]))}</dt><dd>${esc(T(x[1]))}</dd>`).join('')}</dl>`;
+  $('gls').showModal();$('gl-x').focus({preventScroll:true});ani($('gls'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:200})};
+// Přehled změn: [verze, česky, anglicky, okénka Co je nového]. Nejnovější nahoře, první řádek je verze aplikace (kontroluje ho build.py).
+// Okénka [ikona, nadpis, text, heading, text] mají jen verze s nulou na konci a ukážou se jednou po aktualizaci
+const NEWS=[
+['1.8.0','Animace přípravy, slovníček pojmů, režimy Začínám a Už to umím, zamčené hodnocení, Co je nového a přehled změn. Než začneš jde sbalit a rada po přípravě vysvětlí proč.','Brewing animation, glossary, New to it and I know my way modes, locked rating, What’s new and the list of changes. Before you start can be folded and the advice after brewing explains why.',[
+ ['play','Příprava v animaci','V políčku Než začneš klepni na otazníček a uvidíš celý postup krok za krokem.','Brewing in motion','Tap the question mark in Before you start to see the whole process step by step.'],
+ ['book','Slovníček pojmů','Klepni na slovo podtržené tečkami, třeba washed nebo bloom, a dozvíš se, co znamená.','Glossary','Tap a word with a dotted underline, such as washed or bloom, to see what it means.'],
+ ['user','Začínám, nebo už to umím','Vyber si, jak moc ti má aplikace napovídat. Kdykoliv to změníš v Nastavení.','New to it, or know your way','Choose how much the app should guide you. You can change it any time in Settings.'],
+ ['lock','Hodnocení bez omylů','Šálky reagují až po klepnutí na Ohodnotit kávu, takže hodnocení nezměníš náhodou.','No accidental ratings','The cups respond only after you tap Rate this coffee, so you cannot change a rating by accident.']]],
+['1.7.2','Úspornější řetěz a okénko o něm v průvodci.','A more compact chain and a guide step about it.'],
+['1.7.1','Přepočet kávy a vody jako řetěz.','Coffee and water link shown as a chain.'],
+['1.7.0','Volitelný přepočet kávy a vody.','Optional link between coffee and water.',[
+ ['chain','Káva a voda na řetězu','Klepáním na řetěz nad gramy určíš, jestli voda mění kávu, káva vodu, obojí, nebo nic.','Coffee and water on a chain','Tap the chain above the grams to choose whether water sets coffee, coffee sets water, both or neither.']]],
+['1.6.1','Poměr kávy a vody u receptu.','Coffee to water ratio in the recipe.'],
+['1.6.0','Po přípravě jde zvolit Moc slabá a Moc silná, recept upraví gramy kávy. Nápověda v poli zálohy.','After brewing you can choose Too weak or Too strong and the recipe adjusts the coffee. A hint in the backup field.',[
+ ['cup','Moc slabá, nebo moc silná?','Po přípravě to řekni aplikaci a ta příště sama upraví gramy kávy.','Too weak or too strong?','Tell the app after brewing and it adjusts the grams of coffee for next time.']]],
+['1.5.4','Gramy kávy jdou měnit nezávisle na vodě.','Grams of coffee can change independently of the water.'],
+['1.5.3','Jasnější text u káv s připraveným receptem.','Clearer text for coffees with a ready recipe.'],
+['1.5.1 a 1.5.2','Číslo verze v Nastavení.','Version number in Settings.','1.5.1 and 1.5.2'],
+['1.5.0','Aplikace se aktualizuje sama.','The app updates itself.',[]],
+['1.4.2','Lepší čtení PDF: patičky stránek, etiopské odrůdy, stupeň pražení.','Better PDF reading: page footers, Ethiopian varieties, roast level.'],
+['1.4.1','Z PDF se poznají i číselné a neznámé odrůdy.','PDF reading recognizes numbered and unknown varieties.'],
+['1.4.0','Vrácení kávy do původního nastavení, opravy pro iPhone.','Reset a coffee to its original settings, iPhone fixes.',[]],
+['1.3.8','Tlačítko Přidat kávu bez okraje.','Add coffee button without a border.'],
+['1.3.3 až 1.3.7','Klidnější otáčení kličky mlýnku.','Calmer grinder crank animation.','1.3.3 to 1.3.7'],
+['1.3.2','Odrůda na kartách káv.','Variety on coffee cards.'],
+['1.3.1','První chuť na kartě velkým písmenem.','First taste on a card is capitalized.'],
+['1.3.0','Jasné potvrzení po nahrání PDF, nový vzhled před první kávou.','Clear confirmation after a PDF upload, a new look before the first coffee.',[]],
+['1.2.6','Návody rozdělené podle zařízení.','Guides split by device.'],
+['1.2.4 a 1.2.5','Nová ikonka mlýnku.','New grinder icon.','1.2.4 and 1.2.5'],
+['1.2.2 a 1.2.3','Karty se záložkami jako v kartotéce.','Cards with tabs like in a card file.','1.2.2 and 1.2.3'],
+['1.2.1','Nové logo.','New logo.'],
+['1.2.0','Výběr hotových mlýnků.','Choice of ready-made grinders.',[]],
+['1.1.1 až 1.1.3','Doladění přepínače vzhledu a tlačítka Přidat kávu.','Polished appearance switch and Add coffee button.','1.1.1 to 1.1.3'],
+['1.1.0','Světlý a tmavý režim.','Light and dark mode.',[]],
+['1.0.1 až 1.0.3','Bloom se zakrouží místo míchání, ikonka kroku u textu, upravená slova hodnocení.','Bloom is swirled instead of stirred, step icon next to the text, adjusted rating words.','1.0.1 to 1.0.3'],
+['1.0.0','První samostatný web.','First standalone web app.',[]]];
+const VER=NEWS[0][0],newer=(a,b)=>{const p=v=>String(v).split('.').map(Number),x=p(a),y=p(b);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);return false};
+// Kdo aplikaci používal před zavedením novinek, nemá verzi uloženou. Uvidí novinky od 1.7.0
+const fresh0=()=>NEWS.filter(n=>Array.isArray(n[3])&&n[3].length&&newer(n[0],db.ver||'1.6.1')).flatMap(n=>n[3].map(x=>[n[0],...x])).slice(0,6);
+const NIC={play:'M12 3a9 9 0 100 18 9 9 0 000-18zM10 8.500l5.500 3.500-5.500 3.500z',book:'M4 5.500c3-1.500 6-1 8 .8 2-1.800 5-2.300 8-.8V19c-3-1.500-6-1-8 .8-2-1.800-5-2.300-8-.8zM12 6.500v13',user:'M12 3.500a4 4 0 100 8 4 4 0 000-8zM4.500 20.500c.5-4.500 3.500-6.500 7.500-6.500s7 2 7.500 6.500',lock:'M6 10.500h12v10H6zM8.500 10.500V7.500a3.500 3.500 0 017 0v3M12 14.500v2.500',chain:'M9.500 7H7a5 5 0 000 10h2.500M14.500 7H17a5 5 0 010 10h-2.500M8 12h8',cup:ICON.cup};
+let nList=[],nAt=0;
+function newsView(){const x=nList[nAt],e=db.lang==='en',last=nAt===nList.length-1;$('nw-i').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${NIC[x[1]]||NIC.cup}"/></svg>`;$('nw-t').textContent=x[e?4:2];$('nw-p').textContent=x[e?5:3];
+  $('nw-d').innerHTML=nList.length>1?nList.map((_,i)=>`<i class="${i===nAt?'on':''}"></i>`).join(''):'';$('nw-s').hidden=last;$('nw-n').textContent=T(last?'Rozumím':'Další');ani($('nw-b'),[{opacity:.1,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:220})}
+// Po otevření: průvodce novým lidem, novinky po aktualizaci a pak otázka na zkušenost
+let loaded=false;
+const intro=()=>{if(!loaded||view!=='list'||step>=0||st==='run'||document.querySelector('dialog[open]'))return;if(!db.tour){tourStep(0);return}
+  nList=fresh0();if(nList.length){nAt=0;newsView();$('news').showModal();$('nw-n').focus({preventScroll:true});ani($('news'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:240});return}
+  if(db.ver!==VER){db.ver=VER;save()}askLvl()};
+$('nw-n').onclick=()=>{if(nAt<nList.length-1){nAt++;newsView()}else $('news').close()};$('nw-s').onclick=()=>$('news').close();
+$('news').onclose=()=>{db.ver=VER;save();setTimeout(intro,calm()?0:250)};
+addEventListener('hashchange',()=>setTimeout(intro,calm()?60:600));
+$('notes').onclick=()=>{const e=db.lang==='en';$('gl-c').textContent=T('Verze {0}',VER);$('gl-h').textContent=T('Přehled změn');$('gl-a').hidden=true;$('gl-t').innerHTML=`<dl class="pn">${NEWS.map(n=>`<dt>${esc(e&&typeof n[3]==='string'?n[3]:n[0])}</dt><dd>${esc(n[e?2:1])}</dd>`).join('')}</dl>`;
+  $('gls').showModal();$('gl-t').scrollTop=0;$('gl-x').focus({preventScroll:true});ani($('gls'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:200})};
+function language(){if(db.lang!=='en')db.lang='cs';document.documentElement.lang=db.lang;for(const [set,t] of FIX)set(T(t));level()}
 $('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;db.lang=b.dataset.l;save();language();ani($('sett').querySelector('section'),[{opacity:.2},{opacity:1}]);$('setmsg').textContent='';refresh();msett();show();rateView()};
 language();
 
@@ -2295,7 +2598,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   sw.register('sw.js',{updateViaCache:'none'}).then(g=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden){g.update().catch(()=>{});renew()}})}).catch(()=>{});
   addEventListener('hashchange',()=>setTimeout(renew,700));
 }
-const start0=async boot2=>{boot(boot2);syncText();await cloud();instBtn();if(phone&&!alone()&&!db.tour)await install();if(!db.tour&&view==='list')setTimeout(()=>{if(view==='list'&&step<0)tourStep(0)},calm()?0:550)};
+const start0=async boot2=>{boot(boot2);syncText();await cloud();instBtn();if(phone&&!alone()&&!db.tour)await install();loaded=true;setTimeout(intro,calm()?0:550)};
 if(hot&&hot.ready)hot.ready(start0);else start0(hot&&hot.data);
 }
 </script>
