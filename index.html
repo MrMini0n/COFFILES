@@ -317,7 +317,7 @@ a{color:inherit}
         <p id="last"></p>
         <div><h2 id="planh"></h2><div id="plan2" class="plan"></div><button id="tosteps" class="link">Upravit kroky</button></div>
         </div><div class="col">
-        <div class="card" id="before"><button id="how5" aria-label="Ukázat kroky v animaci"><span aria-hidden="true">?</span></button><h2><button id="fold" aria-controls="bef-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span>Než začneš</span></button></h2><ol id="bef-l"><li>Propláchni filtr horkou vodou, nejlépe hned po varu, a pak ji vylij.</li><li>Nasyp kávu a srovnej ji.</li><li>Vynuluj váhu.</li><li>Vezmi konvici a zmáčkni „Start“. Po odpočtu 3 sekund udělej bloom. Lij pomalu krouživým pohybem od středu ven a zpátky.</li><li>Až voda proteče a přestane kapat, zmáčkni „Hotovo“. Uloží se čas a dostaneš radu na příště.</li></ol></div>
+        <div class="card" id="before"><button id="how5" aria-label="Ukázat kroky v animaci"><span aria-hidden="true">?</span></button><h2><button id="fold" aria-controls="bef-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg><span>Než začneš</span></button></h2><ol id="bef-l"><li>Propláchni filtr horkou vodou, nejlépe hned po varu, a pak ji vylij.</li><li>Nasyp kávu a srovnej ji.</li><li>Vynuluj váhu.</li><li>Vezmi konvici a zmáčkni „Start“. Po odpočtu 3 sekund udělej bloom a počkej, až ti stopky řeknou, že máš lít dál.</li><li>Zbytek vody přilévej podle stopek, pomalu krouživým pohybem od středu ven a zpátky.</li><li>Až voda proteče a přestane kapat, zmáčkni „Hotovo“. Uloží se čas a dostaneš radu na příště.</li></ol></div>
         <div class="rate" data-r="1"><h2 style="font-size:26px;margin:0">Hodnocení kávy</h2><div class="top"><span class="num val"></span><span class="word"></span></div>
           <div class="bars"><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><svg aria-hidden="true"><use href="#cup"/></svg><input id="rate-1" type="range" min="0" max="10" step="1" aria-label="Hodnocení kávy od 0 do 10"></div>
           <div class="ends"><button data-v="0">0 bodů</button><button data-v="">Zrušit hodnocení</button></div><button class="line re"></button></div>
@@ -485,7 +485,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 <dialog id="gls" aria-labelledby="gl-h"><p id="gl-c"></p><h2 id="gl-h"></h2><div id="gl-t"></div><div class="gb"><button id="gl-a" class="line">Celý slovníček</button><button id="gl-x" class="dark">Zavřít</button></div></dialog>
 <dialog id="lvl" aria-labelledby="lv-h"><h2 id="lv-h">Jak dobře znáš přípravu na V60?</h2><p>Podle toho ti bude aplikace víc, nebo míň napovídat. Recept je vždycky stejný a v Nastavení to kdykoliv změníš.</p><button data-lv="new" class="line"><b>Začínám</b><span>Celé pokyny a vysvětlené pojmy</span></button><button data-lv="pro" class="line"><b>Už to umím</b><span>Stručné pokyny bez vysvětlování</span></button></dialog>
 <dialog id="news" aria-labelledby="nw-h"><button id="nw-s" class="link">Přeskočit</button><h2 id="nw-h">Co je nového</h2><div id="nw-b"><div id="nw-i"></div><h3 id="nw-t"></h3><p id="nw-p"></p></div><div id="nw-d" aria-hidden="true"></div><div class="gb"><button id="nw-z" class="line">Zpět</button><button id="nw-n" class="dark"></button></div></dialog>
-<dialog id="film" aria-labelledby="fm-h"><button id="fm-x" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="fm-h">Než začneš</h2><svg id="fm-v" viewBox="0 -24 320 300" aria-hidden="true"></svg><div id="fm-d" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="fm-p"></p><div id="fm-b"><button id="fm-a" class="line">Zpět</button><button id="fm-n" class="dark">Další</button></div></dialog>
+<dialog id="film" aria-labelledby="fm-h"><button id="fm-x" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 id="fm-h">Než začneš</h2><svg id="fm-v" viewBox="0 -24 320 300" aria-hidden="true"></svg><div id="fm-d" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="fm-p"></p><div id="fm-b"><button id="fm-a" class="line">Zpět</button><button id="fm-n" class="dark">Další</button></div></dialog>
 <dialog id="inst" aria-labelledby="in-h"><img src="icon-192.png" width="84" height="84" alt=""><h2 id="in-h"></h2><p id="in-p"></p><ol id="in-l"></ol><div><button id="in-go" class="dark"></button><button id="in-no" class="line"></button></div></dialog>
 <dialog id="ask" aria-labelledby="ask-h"><h2 id="ask-h"></h2><p id="ask-p"></p><div><button id="ask-no" class="line"></button><button id="ask-ok" class="dark"></button></div></dialog>
 <div id="tour" hidden><div id="dim"></div><div id="ring"></div><div id="tip" role="dialog" aria-modal="true" aria-labelledby="t-h" tabindex="-1">
@@ -993,7 +993,7 @@ const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Z
 "Propláchni filtr horkou vodou, nejlépe hned po varu, a pak ji vylij.":"Rinse the filter with hot water, ideally just off the boil, then discard it.",
 "Nasyp kávu a srovnej ji.":"Add the coffee and level it.",
 "Vynuluj váhu.":"Tare the scale.",
-"Vezmi konvici a zmáčkni „Start“. Po odpočtu 3 sekund udělej bloom. Lij pomalu krouživým pohybem od středu ven a zpátky.":"Pick up the kettle and press “Start”. After a 3 second countdown, do the bloom. Pour slowly in a spiral, from the center outward and back.",
+"Vezmi konvici a zmáčkni „Start“. Po odpočtu 3 sekund udělej bloom a počkej, až ti stopky řeknou, že máš lít dál.":"Pick up the kettle and press “Start”. After a 3 second countdown, do the bloom, then wait until the timer tells you to pour again.","Zbytek vody přilévej podle stopek, pomalu krouživým pohybem od středu ven a zpátky.":"Pour the rest of the water as the timer tells you, slowly in a spiral, from the center outward and back.",
 "Hodnocení kávy":"Coffee rating",
 "Hodnocení kávy od 0 do 10":"Coffee rating from 0 to 10",
 "0 bodů":"0 points",
@@ -2396,9 +2396,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run){awak
 addEventListener('hashchange',route);
 
 // Animace k políčku Než začneš: izometrická scéna z SVG, záměrně jen 10 snímků za sekundu. Běží jen při otevřeném okně
-// Kroky 5 a 6 jsou samostatné animace k pojmům bloom a krouživý pohyb, CLIP říká, který pojem má kterou
+// ORD: který záběr patří ke kterému kroku v políčku. Záběry 5 a 6 jsou jen k pojmům bloom a krouživý pohyb, CLIP říká, který pojem má kterou
+const ORD=[0,1,2,3,7,4];
 const CLIP={rinse:0,tare:2,bloom:5,spiral:6};
-const FILM={T:[9,5.5,4.5,10,6.500,8,5],still:[.57,.4,.8,.7,.45,.72,.55],n:0,t:0,id:0};
+const FILM={T:[9,5.5,4.5,13,6.500,8,5,11],still:[.57,.4,.8,.76,.45,.72,.55,.34],n:0,s:0,t:0,id:0};
 const scene=(n,t)=>{
   const X=160,Y=178,K=(a,b)=>{const v=Math.min(1,Math.max(0,(t-a)/(b-a)));return v*v*(3-2*v)},f=v=>v.toFixed(1),O='stroke="var(--ink)" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"';
   const q=(x,y,z)=>[X+(x-y)*.866,Y+(x+y)*.5-z],pt=a=>a.map(v=>v.map(f).join()).join(' '),poly=(a,c,e=O)=>`<polygon points="${pt(a.map(v=>q(...v)))}" fill="${c}" ${e}/>`;
@@ -2407,7 +2408,7 @@ const scene=(n,t)=>{
   const el=(z,r,c,e=O)=>`<ellipse cx="${X}" cy="${f(Y-z)}" rx="${f(r*1.2247)}" ry="${f(r*.7071)}" fill="${c}" ${e}/>`;
   const tube=(a,ra,b,rb,c,e=O)=>{const x=ra*1.2247,u=rb*1.2247;return `<path d="M${f(X-u)} ${f(Y-b)}L${f(X-x)} ${f(Y-a)}A${f(x)} ${f(ra*.7071)} 0 0 0 ${f(X+x)} ${f(Y-a)}L${f(X+u)} ${f(Y-b)}" fill="${c}" ${e}/>`};
   // stav scény v daném kroku
-  const alone6=n===6,puff=n===5?K(.36,.7)*(1-K(.93,1)):0;if(alone6){n=3;t=.42+.47*t}
+  const puff=n===5?K(.36,.7)*(1-K(.93,1)):n===3?K(.55,.74):n===7?1-K(.1,.2):0;
   // první krok začíná velkou konvicí, ve které se vaří voda, teprve pak najede scéna
   const t0=t,boil=n?0:1-K(.22,.32);if(!n)t=Math.max(0,(t-.28)/.72);
   const steam=(x,y,k)=>[-13,0,13].map((v,i)=>{const a=Math.floor(t0*70+i*2)%5,u=y-a*4*k;return `<path d="M${f(x+v*k)} ${f(u)}q${f(-5*k)} ${f(-6*k)} 0 ${f(-12*k)}t0 ${f(-12*k)}" fill="none" stroke="var(--ink)" stroke-width="${f(2+k*.4)}" stroke-linecap="round" opacity="${f(.62-a*.11)}"/>`}).join('');
@@ -2417,11 +2418,16 @@ const scene=(n,t)=>{
   else if(n===2){wet=1;bed=.42;zoom=K(.05,.3)*(1-K(.88,1));tare=t>.42&&t<.62?1:0;disp=t<.54?'328':'0'}
   else if(n===5){wet=1;near2=1;ket=1-K(.36,.46);tilt=1-K(.32,.38);pour=t<.34;bed=.42+.1*puff;mound=.55*puff;liq=.62*K(0,.32)*(1-K(.36,.6));lc='#a8744f';srv=.1*K(.3,1);drip=t>.35;disp=String(Math.round(50*K(0,.34)));
     const a=t*70,m=Math.sin(Math.min(1,t/.34)*Math.PI)*.8;if(pour){sx=Math.cos(a)*24*m;sy=Math.sin(a)*14*m}}
-  else if(n===3){wet=1;bed=.42;ph=t<.13?['Start','']:t<.42?['',String(3-Math.min(2,Math.floor((t-.13)/.0967)))]:['0:0'+Math.min(5,Math.floor((t-.42)*10)),''];tare=t>.06&&t<.13?2:0;near2=K(.42,.5)*(1-K(.9,.98));ket=K(.2,.38)*(1-K(.94,1));tilt=K(.38,.43)*(1-K(.9,.94));pour=t>.42&&t<.92;liq=.72*K(.42,.9);lc='#a8744f';srv=.12*K(.6,1);drip=t>.6;disp=String(Math.round(50*K(.42,.92)));
+  // odpočet, bloom a čekání: káva nabobtná a stopky běží
+  else if(n===3){wet=1;ph=t<.1?['Start','']:t<.32?['',String(3-Math.min(2,Math.floor((t-.1)/.0734)))]:['0:'+String(Math.round(t<.55?(t-.32)*40:9+(t-.55)*80)).padStart(2,'0'),''];tare=t>.04&&t<.1?2:0;near2=K(.32,.38)*(1-K(.8,.87));ket=K(.15,.29)*(1-K(.55,.63));tilt=K(.28,.33)*(1-K(.5,.55));pour=t>.32&&t<.52;bed=.42+.1*puff;mound=.55*puff;liq=.62*K(.32,.5)*(1-K(.54,.7));lc='#a8744f';srv=.1*K(.48,.95);drip=t>.52;disp=String(Math.round(50*K(.32,.52)));
+    if(pour){const a=t*110,m=Math.sin((t-.32)/.2*Math.PI)*.8;sx=Math.cos(a)*24*m;sy=Math.sin(a)*14*m}}
+  // zbytek vody: dvě lití krouživým pohybem, mezi nimi pauza. Záběr 6 je jen krouživý pohyb zblízka
+  else if(n>5){const six=n===6,p1=t>.18&&t<.46,p2=t>.58&&t<.86;wet=1;bed=.42+.1*puff;mound=.55*puff;lc='#a8744f';
+    if(six){near2=ket=tilt=1;pour=1;liq=.72*(.15+.85*K(0,1));srv=.12*K(.35,1);drip=t>.35;disp=String(Math.round(50*K(0,1)))}
+    else{near2=K(.1,.18)*(1-K(.87,.95));ket=K(0,.13)*(1-K(.88,.96));tilt=K(.13,.18)*(1-K(.46,.5))+K(.54,.58)*(1-K(.86,.9));pour=p1||p2;liq=.62*K(.18,.45)-.3*K(.46,.58)+.48*K(.58,.86);srv=.1+.24*K(.22,1);drip=1;disp=String(Math.round(50+100*K(.18,.46)+100*K(.58,.86)));const c=Math.round(45+t*75);ph=[Math.floor(c/60)+':'+String(c%60).padStart(2,'0'),'']}
     // spirála: od středu ven a zpátky, na papír se nelije
-    const r=13+24*liq,at=u=>{const m=(u<.6?u/.6:1-(u-.6)/.4)*.74,a=u*22-1;return [Math.cos(a)*r*1.2247*m,Math.sin(a)*r*.7071*m]},u=Math.min(1,Math.max(0,(t-.42)/.5));
-    if(pour){[sx,sy]=at(u);for(let v=Math.max(0,u-.3);v<=u;v+=.012)trail.push(at(v))}
-    if(alone6){ph=null;near2=1;tilt=1;ket=1}}
+    const r=13+24*liq,at=u=>{const m=(u<.6?u/.6:1-(u-.6)/.4)*.74,a=u*22-1;return [Math.cos(a)*r*1.2247*m,Math.sin(a)*r*.7071*m]},u=six?t:p1?(t-.18)/.28:(t-.58)/.28;
+    if(pour){[sx,sy]=at(u);for(let v=Math.max(0,u-.3);v<=u;v+=.012)trail.push(at(v))}}
   else{wet=1;bed=.42;const d=K(0,.55);liq=.8*(1-d);lc='#a8744f';srv=.34+.2*d;drip=t<.4||t<.6&&Math.floor(t*25)%3===0;disp='250';ph=t<.82?['Hotovo','']:['ok',''];tare=t>.7&&t<.82?2:0}
   let h=(boil?`<g opacity="${f(1-boil)}">`:'')+poly([[-50,-50,0],[52,-50,0],[52,70,0],[-50,70,0]],'var(--ink)','opacity=".08"');
   // váha
@@ -2447,7 +2453,7 @@ const scene=(n,t)=>{
   if(scoop>.01){const a=scoop,on=t>.18&&t<.5;if(on)for(let i=0;i<9;i++){const v=(t*9+i/9)%1;h+=`<circle cx="${f(168+Math.sin(i*7)*7-v*6)}" cy="${f(24+v*42)}" r="2" fill="${G}"/>`}
   h+=`<g opacity="${f(a)}" transform="translate(${f(196+(1-a)*70)} ${f(12-(1-a)*10)}) rotate(${f(-62*K(.12,.2)*(1-K(.5,.58)))})"><path d="M-20 -12L-16 18A16 8 0 0016 18L20 -12" fill="${B}" ${O}/><ellipse cy="-12" rx="20" ry="9" fill="${t<.45?G:B}" ${O}/></g>`}
   // konvice s husím krkem
-  if(ket>.01){if(pour)h+=`<path clip-path="url(#fm-s)" d="M${f(160+sx)} ${f(27+sy)}V${f((n===3?Y-80-39*liq:66)+sy)}" stroke="${W}" stroke-width="4.500" stroke-linecap="round"/>`;
+  if(ket>.01){if(pour)h+=`<path clip-path="url(#fm-s)" d="M${f(160+sx)} ${f(27+sy)}V${f((n===6||n===7?Y-80-39*liq:66)+sy)}" stroke="${W}" stroke-width="4.500" stroke-linecap="round"/>`;
   h+=`<g opacity="${f(Math.min(1,ket*1.600))}" transform="translate(${f(159-(1-ket)*90+boil*126+sx)} ${f(24-(1-ket)*14+boil*112+sy)}) rotate(${f(tilt*13-6+boil*6)}) scale(${f(1+boil*.6)})"><path d="M-102 -8C-132 -14 -130 32 -106 27" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M-52 24C-26 24 -36 -10 -4 -5L0 0" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-52 24C-26 24 -36 -10 -4 -5L0 0" fill="none" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-102 -12L-109 27A31 14 0 00-47 27L-54 -12" fill="${S}" ${O}/><g transform="translate(0 ${boil>.9&&Math.floor(t0*90)%2?-2.500:0})"><ellipse cx="-78" cy="-12" rx="24" ry="10" fill="${B}" ${O}/><circle cx="-78" cy="-16" r="4" fill="var(--ink)"/></g></g>`;
   if(boil>.05)h=`<ellipse cx="160" cy="184" rx="66" ry="30" fill="#ff9a4a" opacity="${f(boil*.35)}"/><ellipse cx="160" cy="184" rx="66" ry="30" fill="none" stroke="#ff9a4a" stroke-width="4" opacity="${f(boil)}"/>`+h;
   if(boil>.5)h+=steam(160,74,1.5);else if(pour)h+=steam(172,40,.9)}
@@ -2457,14 +2463,14 @@ const scene=(n,t)=>{
   if(ph){const [a,b]=q(62,-56,5),ok=ph[0]==='ok',w=ph[0],m=z=>`transform="matrix(.866 .5 -.866 .5 ${f(a)} ${f(b+z)})"`,R='<rect width="58" height="98" rx="8" fill="#1c1412" ',btn=tare===2?'#ff9a4a':C;
   h+=`<g ${m(5)}>${R}stroke="var(--ink)" stroke-width="2.500"/></g><g ${m(0)} font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" text-anchor="middle" fill="#1c1412">${R}stroke="var(--ink)" stroke-width="2.500"/><rect x="4" y="5" width="50" height="88" rx="5" fill="#fff"/><path d="M4 22V10a5 5 0 015-5h40a5 5 0 015 5v12z" fill="${C}"/>${ph[1]?`<text x="29" y="74" font-size="52">${ph[1]}</text>`:ok?`<path d="M14 58l11 12 20-26" fill="none" stroke="#1c1412" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`:/:/.test(w)?`<text x="29" y="67" font-size="25">${w}</text>`:`<rect x="8" y="62" width="42" height="24" rx="7" fill="${btn}"/><text x="29" y="79" font-size="13.500">${esc(T(w))}</text>`}${tare===2?'<circle cx="29" cy="74" r="22" fill="none" stroke="#ff9a4a" stroke-width="3"/>':''}</g>`}
   return [h,`${f(76*zoom+80*near2)} ${f(-24+158*zoom+10*near2)} ${f(320-190*zoom-150*near2)} ${f(300-178*zoom-140.600*near2)}`]};
-const filmDraw=()=>{const [h,v]=scene(FILM.n,FILM.t);$('fm-v').setAttribute('viewBox',v);$('fm-v').innerHTML=h};
-const filmGo=(n,by)=>{FILM.n=n;FILM.t=calm()?FILM.still[n]:0;if(by)FILM.hand=true;$('fm-h').firstChild.data=FILM.k?glName(FILM.k):T('Než začneš');$('film').classList.toggle('solo',!!FILM.k);$('fm-p').textContent=FILM.k?glText(FILM.k):$('before').querySelectorAll('li')[n].textContent;$('fm-d').querySelectorAll('i').forEach((e,i)=>e.className=i===n?'on':'');$('fm-a').disabled=!n;$('fm-n').textContent=T(FILM.k||n===4?'Zavřít':'Další');filmDraw()};
+const filmDraw=()=>{const [h,v]=scene(FILM.s,FILM.t);$('fm-v').setAttribute('viewBox',v);$('fm-v').innerHTML=h};
+const filmGo=(n,by)=>{FILM.n=n;FILM.s=FILM.k?n:ORD[n];FILM.t=calm()?FILM.still[FILM.s]:0;if(by)FILM.hand=true;$('fm-h').firstChild.data=FILM.k?glName(FILM.k):T('Než začneš');$('film').classList.toggle('solo',!!FILM.k);$('fm-p').textContent=FILM.k?glText(FILM.k):$('before').querySelectorAll('li')[n].textContent;$('fm-d').querySelectorAll('i').forEach((e,i)=>e.className=i===n?'on':'');$('fm-a').disabled=!n;$('fm-n').textContent=T(FILM.k||n===ORD.length-1?'Zavřít':'Další');filmDraw()};
 const filmOff=()=>{clearInterval(FILM.id);FILM.id=0;if($('film').open)$('film').close()};
 // Sama jde dál, dokud člověk neklepne na Další nebo Zpět. Pak se opakuje jen zvolený krok
 const filmShow=(n,k)=>{FILM.k=k||'';FILM.hand=!!k;$('film').showModal();filmGo(n);$('fm-n').focus({preventScroll:true});ani($('film'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:220});clearInterval(FILM.id);
-  if(!calm())FILM.id=setInterval(()=>{if(document.hidden)return;FILM.t+=.1/FILM.T[FILM.n];if(FILM.t>=1){if(FILM.hand)FILM.t=0;else return filmGo((FILM.n+1)%5)}filmDraw()},100)};
+  if(!calm())FILM.id=setInterval(()=>{if(document.hidden)return;FILM.t+=.1/FILM.T[FILM.s];if(FILM.t>=1){if(FILM.hand)FILM.t=0;else return filmGo((FILM.n+1)%ORD.length)}filmDraw()},100)};
 $('how5').onclick=()=>filmShow(0);
-$('fm-n').onclick=()=>{if(FILM.k||FILM.n===4)filmOff();else filmGo(FILM.n+1,true)};$('fm-a').onclick=()=>filmGo(FILM.n-1,true);
+$('fm-n').onclick=()=>{if(FILM.k||FILM.n===ORD.length-1)filmOff();else filmGo(FILM.n+1,true)};$('fm-a').onclick=()=>filmGo(FILM.n-1,true);
 $('fm-x').onclick=filmOff;$('film').onclose=filmOff;$('film').onclick=e=>{if(e.target===$('film'))filmOff()};addEventListener('hashchange',filmOff);
 // Klepnutí na pojem kdekoliv mimo záhlaví karty, to má vlastní obsluhu kvůli tažení
 document.addEventListener('click',e=>{if(!e.target.closest('#bar'))tap(e)});
@@ -2505,6 +2511,7 @@ level:['user','Začínám, nebo už to umím','Vyber si, jak moc ti má aplikace
 rating:['lock','Hodnocení bez omylů','Šálky reagují až po klepnutí na „Ohodnotit kávu“, takže hodnocení nezměníš náhodou.','No accidental ratings','The cups respond only after you tap “Rate this coffee”, so you cannot change a rating by accident.'],
 strength:['cup','Moc slabá, nebo moc silná?','Po přípravě to řekni aplikaci a ta příště sama upraví gramy kávy.','Too weak or too strong?','Tell the app after brewing and it adjusts the grams of coffee for next time.']};
 const NEWS=[
+['1.9.1','V políčku „Než začneš“ i v animaci je bloom s čekáním zvlášť a zbytek lití zvlášť.','In “Before you start” and its animation, the bloom with the wait and the rest of the pouring are separate steps.'],
 ['1.9.0','Záloha do souboru, animace k jednotlivým pojmům, potvrzení uložených poznámek. Káva a voda se na začátku mění navzájem. Rada k větší dávce. Názvy tlačítek v textech jsou v uvozovkách.','Backup to a file, animations for single terms, confirmation that notes are saved. Coffee and water now change each other by default. Advice for a bigger dose. Button names in texts are in quotes.',['backup','film','chain']],
 ['1.8.2','Opravené a uhlazené texty v češtině i angličtině.','Corrected and polished texts in Czech and English.'],
 ['1.8.1','V novinkách jde listovat i zpět a „Přeskočit“ je stranou.','You can go back in “What’s new” and “Skip” is off to the side.'],
