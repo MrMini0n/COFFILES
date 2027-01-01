@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 <style>
 #tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:0 18px 16px}
 #fq{grid-column:1/-1}
-#remind{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--ink);border-radius:var(--r);padding:6px 6px 6px 16px}#remind[hidden]{display:none}#remind span{flex:1;font-weight:600;font-size:18px}#rem-n{flex:none;width:auto;min-height:44px;padding:6px 14px}#remb{width:100%;padding:0}#remb[hidden]{display:none}
+#remind{display:flex;flex-wrap:wrap;gap:8px;width:100%;border:2px solid var(--ink);border-radius:var(--r);padding:12px}#remind[hidden]{display:none}#remind span{flex:1 0 100%;text-align:center;font-weight:600;font-size:18px}#remind button{flex:1;min-height:44px;padding:6px 8px}#remb{width:100%;padding:0}#remb[hidden]{display:none}
 #tobak{width:44px;height:44px;padding:0;background:none;color:inherit;flex:none;display:grid;place-items:center}#tobak svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :is(#toset,#tobak){position:relative}:is(#toset,#tobak).due::after{content:"";position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:#ff9a4a;border:2px solid var(--ink)}
 #none{flex:1;padding:24px 18px;display:grid;gap:14px;align-content:start;justify-items:start}
@@ -209,7 +209,7 @@ a{color:inherit}
 <main id="bak" class="page" hidden>
   <header><button class="home" aria-label="Zpět"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><h1>Záloha</h1><span></span></header>
   <section><div class="in">
-    <div id="remind" hidden><span>Je čas na zálohu</span><button id="rem-n" class="line">Odložit o týden</button></div>
+    <div id="remind" hidden><span>Je čas na zálohu</span><button id="rem-n" class="line">Odložit o týden</button><button id="rem-x" class="line">Nepřipomínat</button></div>
     <p id="sync" role="status"></p>
     <button id="bf" class="dark">Uložit zálohu jako soubor</button>
     <p id="bfi" style="font-size:15px"></p>
@@ -755,7 +755,7 @@ label>.tm{justify-self:start}
 {
 const $=i=>document.getElementById(i);
 const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Zálohu si občas ulož jako soubor, obnovíš ji i v jiném telefonu.": "Coffees, notes and grinders are stored only on this device. Save a backup file now and then, you can also restore it on another phone.", "Tady přepneš jazyk i vzhled, načteš hotové kávy, uložíš zálohu a znovu pustíš průvodce. Zálohuj si občas, data jsou jen v tomhle zařízení.": "Switch the language and appearance, load ready-made coffees, save a backup and replay this guide here. Back up now and then, your data is only on this device.", "Přidej si COFFILES na plochu": "Add COFFILES to your Home Screen", "Z ikony na ploše se otevře jako aplikace, funguje bez internetu a kávy v ní vydrží. Udělej to hned na začátku, aplikace na ploše má vlastní uložené kávy.": "From its icon it opens like an app, works offline and keeps your coffees. Do it first, the app on the Home Screen keeps its own coffees.", "Otevři tuhle stránku v Safari.": "Open this page in Safari.", "Klepni na „Sdílet“ (čtvereček se šipkou). Když ho nevidíš, je pod třemi tečkami.": "Tap “Share” (the square with an arrow). If you do not see it, look under the three dots.", "Vyber „Přidat na plochu“ a potvrď „Přidat“.": "Choose “Add to Home Screen” and confirm “Add”.", "Otevři COFFILES z nové ikony.": "Open COFFILES from the new icon.", "V nabídce prohlížeče vyber „Instalovat aplikaci“ nebo „Přidat na plochu“.": "In the browser menu choose “Install app” or “Add to Home screen”.", "Nainstalovat": "Install", "Pokračovat v prohlížeči": "Continue in the browser", "Zavřít": "Close", "Přidat na plochu": "Add to Home Screen",
-"Je čas na zálohu":"Time for a backup","Odložit o týden":"Snooze a week","Když je čas zálohovat, ukáže se na ozubeném kolečku tečka.":"When it is time to back up, a dot appears on the gear icon.","Připomínka zálohy":"Backup reminder","Jednou týdně":"Once a week","Vypnuto":"Off",
+"Je čas na zálohu":"Time for a backup","Odložit o týden":"Snooze a week","Nepřipomínat":"Don’t remind me","Připomínka je vypnutá. Zapneš ji tady níž.":"The reminder is off. You can turn it on below.","Když je čas zálohovat, ukáže se na ozubeném kolečku tečka.":"When it is time to back up, a dot appears on the gear icon.","Připomínka zálohy":"Backup reminder","Jednou týdně":"Once a week","Vypnuto":"Off",
 "Proč?":"Why?","Větší dávka, hrubší mletí":"Bigger dose, coarser grind",
 "Čím víc kávy je ve filtru, tím pomaleji jí voda protéká. Káva pak může být hořká. Zkus mlít o něco hruběji, voda proteče rychleji.":"The more coffee in the filter, the more slowly water drains through it. The coffee can then turn bitter. Try grinding a little coarser so the water drains faster.",
 "Video: James Hoffmann o tom, proč na hrubosti mletí záleží":"Video: James Hoffmann on why grind size matters","YouTube, anglicky, spustí se od 1:49":"YouTube, in English, starts at 1:49",
@@ -2298,8 +2298,9 @@ function remind(){if(!loaded)return;
   const on=!inClaude&&!db.bak.off&&db.list.length>0&&Date.now()-db.bak.t>=WEEK&&bakSig()!==db.bak.h;$('remind').hidden=!on;
   for(const k of ['toset','tobak']){$(k).classList.toggle('due',on);if(on)$(k).setAttribute('aria-description',T('Je čas na zálohu'));else $(k).removeAttribute('aria-description')}}
 $('rem-n').onclick=()=>{db.bak={...db.bak,t:Date.now()};save();remind()};
+$('rem-x').onclick=()=>{db.bak={...db.bak,off:true};save();remView();remind();$('setmsg').textContent=T('Připomínka je vypnutá. Zapneš ji tady níž.')};
 const remView=()=>{$('remb').hidden=inClaude;$('rems').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.r==='1')===!(db.bak&&db.bak.off)))};
-$('rems').onclick=e=>{const b=e.target.closest('button');if(!b)return;db.bak={...db.bak,off:b.dataset.r==='0'};save();remView();remind()};
+$('rems').onclick=e=>{const b=e.target.closest('button');if(!b)return;db.bak={...db.bak,off:b.dataset.r==='0'};save();$('setmsg').textContent='';remView();remind()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)remind()});addEventListener('hashchange',remind);
 $('b-file').addEventListener('change',async()=>{const i=$('b-file'),f=i.files[0];if(!f)return;$('rsmsg').textContent='';try{$('bt').value=f.size<2e7?(await f.text()).replace(/^\uFEFF/,'').trim():''}catch(e){$('bt').value=''}await restore();i.value='';fileName(i)});
 const okc=x=>x&&(/^kava-[a-z0-9]+$/.test(x.id)||SEED.some(y=>y.id===x.id))&&typeof x.n==='string'&&['w','d','t','e','off'].every(k=>Number.isFinite(x[k]))&&x.w>=100&&x.w<=1200&&(x.p in BASE)&&(!x.steps||okSteps(x.steps));
@@ -2535,6 +2536,7 @@ level:['user','Začínám, nebo už to umím','Vyber si, jak moc ti má aplikace
 rating:['lock','Hodnocení bez omylů','Šálky reagují až po klepnutí na „Ohodnotit kávu“, takže hodnocení nezměníš náhodou.','No accidental ratings','The cups respond only after you tap “Rate this coffee”, so you cannot change a rating by accident.'],
 strength:['cup','Moc slabá, nebo moc silná?','Po přípravě to řekni aplikaci a ta příště sama upraví gramy kávy.','Too weak or too strong?','Tell the app after brewing and it adjusts the grams of coffee for next time.']};
 const NEWS=[
+['1.9.3','Připomínku zálohy jde vypnout přímo tam, kde se ukáže.','The backup reminder can be turned off right where it appears.'],
 ['1.9.2','Záloha má v Nastavení vlastní ikonku a stránku. Webová verze ji jednou týdně připomene tečkou, jde to vypnout.','Backup has its own icon and page in Settings. The web version reminds you once a week with a dot, which you can turn off.'],
 ['1.9.1','V políčku „Než začneš“ i v animaci je bloom s čekáním zvlášť a zbytek lití zvlášť.','In “Before you start” and its animation, the bloom with the wait and the rest of the pouring are separate steps.'],
 ['1.9.0','Záloha do souboru, animace k jednotlivým pojmům, potvrzení uložených poznámek. Káva a voda se na začátku mění navzájem. Rada k větší dávce. Názvy tlačítek v textech jsou v uvozovkách.','Backup to a file, animations for single terms, confirmation that notes are saved. Coffee and water now change each other by default. Advice for a bigger dose. Button names in texts are in quotes.',['backup','film','chain']],
