@@ -1836,7 +1836,7 @@ let touring=false,quiet=false;
 async function visit(card){
   if(card?view==='brew':view==='list')return;
   const wait=ms=>new Promise(f=>setTimeout(f,ms)),e=card?tourCard():null;
-  $('tip').style.visibility='hidden';hole(null);quiet=true;
+  $('tip').style.visibility='hidden';hole(null);quiet=true;roll(0);
   try{location.hash=card?(e?e.dataset.id:(R[0]||DEMO).id):'kavy';for(let i=0;i<20&&(card?view!=='brew':view!=='list');i++)await wait(40);if(card?view!=='brew':view!=='list')route();await wait(80);
     // iPhone po změně délky stránky občas nechá pevně umístěné okénko viditelné, ale neklikací, proto se znovu vykreslí
     const t=$('tour');t.style.display='none';void t.offsetHeight;t.style.display=''}
@@ -1849,12 +1849,18 @@ function hole(b){
   d.style.clipPath=`path(evenodd,"M0 0H${W}V${H}H0Z M${x+q} ${y}H${x+w-q}A${q} ${q} 0 0 1 ${x+w} ${y+q}V${y+h-q}A${q} ${q} 0 0 1 ${x+w-q} ${y+h}H${x+q}A${q} ${q} 0 0 1 ${x} ${y+h-q}V${y+q}A${q} ${q} 0 0 1 ${x+q} ${y}Z")`;
 }
 let step=-1;
+// Průvodce neposouvá okno, ale odsadí obsah stránky nahoru. iPhone totiž posun okna během průvodce občas vrátil zpět:
+// rámeček pak neseděl a klepnutí mířilo jinam (snímky uživatele 1. 1. 2027). Okno proto stojí celou dobu na nule
+let rolled=0;
+function roll(y){const H=innerHeight,m=document.querySelector('main:not([hidden])');for(const e of document.querySelectorAll('main'))if(e!==m)e.style.marginTop='';
+  if(!m)return;m.style.marginTop='';const max=document.documentElement.scrollHeight-H;rolled=Math.max(0,Math.min(y,max));m.style.marginTop=rolled?-rolled+'px':'';if(scrollY)scrollTo(0,0)}
+addEventListener('scroll',()=>{if(step>=0&&!touring&&scrollY){scrollTo(0,0);place()}},{passive:true});
 function place(move){ // stránku posune jen jednou, při otevření okénka
   if(step<0)return;const q=TOUR[step];let E=(q.at?[].concat(q.at()):[]).filter(x=>x&&x.offsetParent);const e=E[0],t=$('tip'),H=innerHeight;
   if(!e){t.style.left=t.style.right='';hole(null);t.style.top=Math.max(12,(H-t.offsetHeight)/2)+'px';return}
   const box=()=>{const L=E.map(x=>x.getBoundingClientRect()),l=Math.min(...L.map(x=>x.left)),t=Math.min(...L.map(x=>x.top)),r=Math.max(...L.map(x=>x.right)),z=Math.max(...L.map(x=>x.bottom));return {left:l,top:t,right:r,bottom:z,width:r-l,height:z-t}};
   const wide=innerWidth>=600&&innerWidth>H;let b=box();const tight=()=>{if(E.length>1&&!wide&&b.bottom+t.offsetHeight+26>H&&b.top-t.offsetHeight-26<0){E=[e];b=box()}};
-  const foot=wide||['add','go','bar'].includes(e.id)?0:76;if(q.card&&!['go','bar'].includes(e.id)){if(move){scrollTo(0,Math.max(0,scrollY+b.top-16));b=box()}tight()}else if(move&&(b.top<0||b.bottom>H-foot)){scrollTo(0,q.card?0:Math.max(0,scrollY+(b.top<0?b.top-16:b.bottom-(H-foot-14))));b=box()}
+  const foot=wide||['add','go','bar'].includes(e.id)?0:76;if(q.card&&e.id!=='go'&&!e.closest('#bar')){if(move){roll(rolled+b.top-16);b=box()}tight()}else if(move&&(b.top<0||b.bottom>H-foot)){roll(q.card?0:rolled+(b.top<0?b.top-16:b.bottom-(H-foot-14)));b=box()}
   {const m=6,y=Math.max(3,b.top-m),x=Math.max(3,b.left-m);hole({x,y,w:Math.max(10,Math.min(innerWidth-3,b.right+m)-x),h:Math.max(10,Math.min(H-3,b.bottom+m)-y)})}
   t.style.left=t.style.right='';
   if(innerWidth>=600&&innerWidth>H){ // na šířku patří okénko vedle, ne pod
@@ -1894,7 +1900,7 @@ async function tourStep(n){
   place(true);setTimeout(()=>{if(step===n&&!touring)place()},350);ani($('ring'),[{opacity:0},{opacity:1}],{duration:260});ani($('tip'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:240});
   if(q.at&&q.at()===$('tomill'))spin($('tomill'));$('tip').focus({preventScroll:true});
 }
-function tourEnd(){step=-1;tourLock(false);$('tip').style.visibility='';if(view==='brew')location.hash='kavy';if(!db.tour)db.ver=VER;db.tour=true;save();const t=$('tour'),a=ani(t,[{opacity:1},{opacity:0}],{duration:180,fill:'both'}),end=()=>{t.hidden=true;a&&a.cancel();setTimeout(askLvl,calm()?0:350)};a?a.finished.then(end,end):end()}
+function tourEnd(){roll(0);step=-1;tourLock(false);$('tip').style.visibility='';if(view==='brew')location.hash='kavy';if(!db.tour)db.ver=VER;db.tour=true;save();const t=$('tour'),a=ani(t,[{opacity:1},{opacity:0}],{duration:180,fill:'both'}),end=()=>{t.hidden=true;a&&a.cancel();setTimeout(askLvl,calm()?0:350)};a?a.finished.then(end,end):end()}
 
 // Kartotéka: klepnutá karta se vytáhne zpoza karet před ní a otevře se přes celou obrazovku
 let pull=null,listY=0;
@@ -2652,7 +2658,7 @@ function merge(){
   if(!out.main)out.main=loc.main;
   if(canon(out)!==canon(loc)){
     const lang=db.lang,seenTour=db.tour;db=unpack(out);save();theme();if(db.lang!==lang)language();refresh();
-    if(db.tour&&!seenTour&&step>=0){step=-1;tourLock(false);$('tip').style.visibility='';$('tour').hidden=true}
+    if(db.tour&&!seenTour&&step>=0){roll(0);step=-1;tourLock(false);$('tip').style.visibility='';$('tour').hidden=true}
     const h=location.hash.slice(1);if(h&&!open&&byId(h))route();else if(view==='sett'||view==='bak'||view==='mills'){msett();show()}else show();
   }
   CL.live=true;state('cloud');queue(50);
