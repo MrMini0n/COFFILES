@@ -755,6 +755,7 @@ label>.tm{justify-self:start}
 {
 const $=i=>document.getElementById(i);
 const EN={"Kávy, poznámky i mlýnky jsou uložené jen v tomhle zařízení. Zálohu si občas ulož jako soubor, obnovíš ji i v jiném telefonu.": "Coffees, notes and grinders are stored only on this device. Save a backup file now and then, you can also restore it on another phone.", "Tady přepneš jazyk i vzhled, načteš hotové kávy a znovu pustíš průvodce. Zálohu najdeš uvnitř pod obláčkem se šipkou. Data jsou jen v tomhle zařízení, proto ti ji jednou týdně připomene tečka na kolečku. Když o to nestojíš, uvnitř ji vypneš.": "Switch the language and appearance, load ready-made coffees and replay this guide here. The backup is inside, under the cloud with an arrow. Your data is only on this device, so a dot on the gear reminds you once a week. If you do not want it, turn it off inside.", "Přidej si COFFILES na plochu": "Add COFFILES to your Home Screen", "Z ikony na ploše se otevře jako aplikace, funguje bez internetu a kávy v ní vydrží. Udělej to hned na začátku, aplikace na ploše má vlastní uložené kávy.": "From its icon it opens like an app, works offline and keeps your coffees. Do it first, the app on the Home Screen keeps its own coffees.", "Otevři tuhle stránku v Safari.": "Open this page in Safari.", "Klepni na „Sdílet“ (čtvereček se šipkou). Když ho nevidíš, je pod třemi tečkami.": "Tap “Share” (the square with an arrow). If you do not see it, look under the three dots.", "Vyber „Přidat na plochu“ a potvrď „Přidat“.": "Choose “Add to Home Screen” and confirm “Add”.", "Otevři COFFILES z nové ikony.": "Open COFFILES from the new icon.", "V nabídce prohlížeče vyber „Instalovat aplikaci“ nebo „Přidat na plochu“.": "In the browser menu choose “Install app” or “Add to Home screen”.", "Nainstalovat": "Install", "Pokračovat v prohlížeči": "Continue in the browser", "Zavřít": "Close", "Přidat na plochu": "Add to Home Screen",
+"Tady je celý postup krok za krokem, od propláchnutí filtru až po „Hotovo“. Otazníček ti ho ukáže v animaci. Klepnutím na nadpis políčko sbalíš nebo rozbalíš.":"Here is the whole process step by step, from rinsing the filter to “Done”. The question mark shows it as an animation. Tap the heading to fold or unfold the box.",
 "Je čas na zálohu":"Time for a backup","Odložit o týden":"Snooze a week","Nepřipomínat":"Don’t remind me","Připomínka je vypnutá. Zapneš ji tady níž.":"The reminder is off. You can turn it on below.","Když je čas zálohovat, ukáže se na ozubeném kolečku tečka.":"When it is time to back up, a dot appears on the gear icon.","Připomínka zálohy":"Backup reminder","Jednou týdně":"Once a week","Vypnuto":"Off",
 "Proč?":"Why?","Větší dávka, hrubší mletí":"Bigger dose, coarser grind",
 "Čím víc kávy je ve filtru, tím pomaleji jí voda protéká. Káva pak může být hořká. Zkus mlít o něco hruběji, voda proteče rychleji.":"The more coffee in the filter, the more slowly water drains through it. The coffee can then turn bitter. Try grinding a little coarser so the water drains faster.",
@@ -1823,6 +1824,7 @@ const TOUR=[
  {card:true,at:()=>[$('cups'),$('link'),$('prep').querySelector('.set')],h:'Kolik kávy chceš',p:'Zvol počet šálků nebo uprav gramy kávy a vody. Upravíš i teplotu a mletí a kdykoliv se vrátíš k původnímu nastavení.'},
  {card:true,at:()=>[$('link'),...[...$('prep').querySelectorAll('.set>div')].slice(0,2)],h:'Řetěz mezi kávou a vodou',p:'Klepáním na řetěz měníš, co se přepočítá samo. Šipka míří na to, co se dopočítá podle druhého. Na začátku se káva a voda mění navzájem. Když řetěz rozpojíš, měníš každou zvlášť.'},
  {card:true,at:()=>[$('planh'),$('plan2'),$('tosteps')],h:'Poskládej si vlastní kroky',p:'U svých káv tu najdeš „Upravit kroky“. Přidáš bloom, lití, čekání, zakroužení, zamíchání nebo vlastní krok. Každému dáš název, délku, pořadí i ikonku nebo emoji.'},
+ {card:true,at:()=>$('before'),h:'Než začneš',p:'Tady je celý postup krok za krokem, od propláchnutí filtru až po „Hotovo“. Otazníček ti ho ukáže v animaci. Klepnutím na nadpis políčko sbalíš nebo rozbalíš.'},
  {card:true,at:()=>$('go'),h:'Start a Hotovo',p:'Po zmáčknutí „Start“ máš 3 sekundy na přípravu, pak tě stopky povedou krok za krokem. Až voda proteče, zmáčkni „Hotovo“. Pak klepneš, jak káva chutná, a recept se na příště sám upraví.'},
  {card:true,at:()=>[$('prep').querySelector('.rate'),$('note-1').closest('.note')],h:'Hodnocení a poznámky',p:'Klepni na „Ohodnotit kávu“, dej jí 0 až 10 bodů a napiš si, co příště zkusit jinak. Podle hodnocení pak můžeš kávy řadit.'},
  {card:true,at:()=>$('sub').querySelector('.pr')||$('bar'),h:'Neznáš nějaký pojem?',p:'Klepni na slovo podtržené tečkami a dozvíš se, co znamená. Všechny pojmy pohromadě najdeš v Nastavení ve slovníčku.'},
@@ -1835,7 +1837,9 @@ async function visit(card){
   if(card?view==='brew':view==='list')return;
   const wait=ms=>new Promise(f=>setTimeout(f,ms)),e=card?tourCard():null;
   $('tip').style.visibility='hidden';hole(null);quiet=true;
-  try{location.hash=card?(e?e.dataset.id:(R[0]||DEMO).id):'kavy';for(let i=0;i<20&&(card?view!=='brew':view!=='list');i++)await wait(40);await wait(80)}
+  try{location.hash=card?(e?e.dataset.id:(R[0]||DEMO).id):'kavy';for(let i=0;i<20&&(card?view!=='brew':view!=='list');i++)await wait(40);if(card?view!=='brew':view!=='list')route();await wait(80);
+    // iPhone po změně délky stránky občas nechá pevně umístěné okénko viditelné, ale neklikací, proto se znovu vykreslí
+    const t=$('tour');t.style.display='none';void t.offsetHeight;t.style.display=''}
   finally{quiet=false;$('tip').style.visibility=''}
 }
 // Vyříznutý otvor ve ztmavení kolem vysvětlovaného místa
@@ -1856,7 +1860,9 @@ function place(move){ // stránku posune jen jednou, při otevření okénka
   if(innerWidth>=600&&innerWidth>H){ // na šířku patří okénko vedle, ne pod
     const L=b.left-34,P=innerWidth-b.right-34;if(Math.max(L,P)>=250){const w=Math.min(420,Math.max(L,P));if(P>=L){t.style.left=b.right+18+'px';t.style.right=innerWidth-b.right-18-w+'px'}else{t.style.right=innerWidth-b.left+18+'px';t.style.left=b.left-18-w+'px'}
       t.style.top=Math.max(12,Math.min(H-t.offsetHeight-12,b.top+b.height/2-t.offsetHeight/2))+'px';return}}
-  const h=t.offsetHeight,low=b.bottom+18,up=b.top-h-18;t.style.top=(low+h<H-8?low:up>8?up:Math.max(12,H-h-12))+'px';
+  const h=t.offsetHeight,low=b.bottom+18,up=b.top-h-18;const y=low+h<H-8?low:up>8?up:Math.max(12,H-h-12);t.style.top=y+'px';
+  // vysoké políčko se pod okénkem nesmí slít s ním, výřez proto končí nad ním
+  if(y<b.bottom&&y>b.top+90){const x=Math.max(3,b.left-6),g=Math.max(3,b.top-6);hole({x,y:g,w:Math.min(innerWidth-3,b.right+6)-x,h:y-12-g})}
 }
 function millForm(){
   const known=db.mill.id!=='other';
@@ -2190,6 +2196,8 @@ function msett(){bakUi();remView();$('ver').textContent=T('Verze {0}',VER);syncT
   $('m-edit').hidden=!own().some(x=>x.id===db.mill.id);
 }
 $('t-next').onclick=()=>{if(touring||step<0)return;if(TOUR[step].mill&&!saveMill())return;tourStep(step+1)};
+// Klepnutí na zvýrazněné místo dělá totéž co Další
+$('ring').onclick=()=>$('t-next').click();
 $('t-back').onclick=()=>{if(step>0)tourStep(step-1)};$('t-skip').onclick=tourEnd;
 $('t-lang').onclick=()=>{db.lang=db.lang==='en'?'cs':'en';save();language();refresh();show();tourStep(0)};
 $('t-id').onchange=()=>{const id=$('t-id').value,n=id==='new';$('t-nl').hidden=!n;$('t-base').value=n?'':id===db.mill.id?db.mill.base:+db.bases[id]||millOf(id).base||'';$('t-err').textContent='';tipMill();place()};
@@ -2536,7 +2544,7 @@ level:['user','Začínám, nebo už to umím','Vyber si, jak moc ti má aplikace
 rating:['lock','Hodnocení bez omylů','Šálky reagují až po klepnutí na „Ohodnotit kávu“, takže hodnocení nezměníš náhodou.','No accidental ratings','The cups respond only after you tap “Rate this coffee”, so you cannot change a rating by accident.'],
 strength:['cup','Moc slabá, nebo moc silná?','Po přípravě to řekni aplikaci a ta příště sama upraví gramy kávy.','Too weak or too strong?','Tell the app after brewing and it adjusts the grams of coffee for next time.']};
 const NEWS=[
-['1.9.2','Záloha má v Nastavení vlastní ikonku a stránku. Webová verze ji jednou týdně připomene tečkou, jde to vypnout.','Backup has its own icon and page in Settings. The web version reminds you once a week with a dot, which you can turn off.'],
+['1.9.2','Záloha má v Nastavení vlastní ikonku a stránku. Webová verze ji jednou týdně připomene tečkou, jde to vypnout. Průvodce ukazuje i políčko „Než začneš“.','Backup has its own icon and page in Settings. The web version reminds you once a week with a dot, which you can turn off. The guide also shows the “Before you start” box.'],
 ['1.9.1','V políčku „Než začneš“ i v animaci je bloom s čekáním zvlášť a zbytek lití zvlášť.','In “Before you start” and its animation, the bloom with the wait and the rest of the pouring are separate steps.'],
 ['1.9.0','Záloha do souboru, animace k jednotlivým pojmům, potvrzení uložených poznámek. Káva a voda se na začátku mění navzájem. Rada k větší dávce. Názvy tlačítek v textech jsou v uvozovkách.','Backup to a file, animations for single terms, confirmation that notes are saved. Coffee and water now change each other by default. Advice for a bigger dose. Button names in texts are in quotes.',['backup','film','chain']],
 ['1.8.2','Opravené a uhlazené texty v češtině i angličtině.','Corrected and polished texts in Czech and English.'],
@@ -2680,7 +2688,7 @@ $('toinst').onclick=()=>install();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 // Aktualizace: při otevření i návratu do aplikace se podívá po nové verzi a načte ji, jakmile tím nic nepřeruší
 let fresh=false;
-const idle=()=>st!=='run'&&!['edit','mled'].includes(view)&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+const idle=()=>step<0&&st!=='run'&&!['edit','mled'].includes(view)&&!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
 const renew=()=>{if(fresh&&idle()){fresh=false;location.reload()}};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1')){
   const sw=navigator.serviceWorker,had0=!!sw.controller;
