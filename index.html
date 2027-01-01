@@ -517,7 +517,7 @@ button{transition:transform .12s}button:active:not(:disabled){transform:scale(.9
 #ask div{display:flex;gap:8px}#ask button{flex:1;min-height:52px}
 #tour{position:fixed;inset:0;z-index:90;--c:#ff9a4a}
 #dim{position:absolute;inset:0;background:rgba(28,20,18,.74)}
-#ring{position:absolute;box-sizing:border-box;border-radius:22px;border:3px solid #fff}#ring.none{display:none}
+#ring{position:absolute;box-sizing:border-box;border-radius:22px;border:3px solid #fff}#ring.none{display:none}#tip{overscroll-behavior:contain}
 #tip{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--paper);border-radius:24px;padding:12px 18px 18px;display:grid;gap:12px;text-align:center;outline:0;max-height:calc(100% - 24px);overflow:auto}
 #t-top{display:flex;justify-content:space-between;align-items:center;margin-right:-6px}
 #t-dots{display:flex;gap:5px}#t-dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}#t-dots i.on{background:var(--ink)}
@@ -1878,9 +1878,14 @@ function saveMill(){
   }else if(id!==db.mill.id)useMill(id);
   db.mill.base=base;save();refresh();show();return true;
 }
+// Při průvodci je zbytek aplikace zamčený: nejde na něj klepnout, dostat se klávesou ani ho posunout. Průvodce si stránku posouvá sám
+const tourLock=on=>{for(const e of document.body.children)if(e.id!=='tour'&&!/^(SCRIPT|STYLE)$/.test(e.tagName))e.inert=on};
+{const t=$('tour'),free=e=>{const p=$('tip');return p.contains(e.target)&&p.scrollHeight>p.clientHeight+1};
+for(const k of ['touchmove','wheel'])t.addEventListener(k,e=>{if(e.cancelable&&!(e.touches&&e.touches.length>1)&&!free(e))e.preventDefault()},{passive:false});
+t.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)&&!/^(BUTTON|INPUT|SELECT)$/.test(e.target.tagName)&&!free(e))e.preventDefault()})}
 async function tourStep(n){
   if(touring)return;if(n>=TOUR.length){tourEnd();return}
-  step=n;const q=TOUR[n];$('tour').hidden=false;
+  step=n;const q=TOUR[n];$('tour').hidden=false;tourLock(true);
   touring=true;try{await visit(q.card)}finally{touring=false}if(step!==n)return;
   $('t-logo').toggleAttribute('hidden',n>0);$('t-h').textContent=T(q.h);$('t-p').textContent=T(q.c&&CL.col?q.c:q.p);$('t-mill').hidden=!q.mill;if(q.mill)millForm();
   $('t-dots').innerHTML=TOUR.map((_,i)=>`<i${i<=n?' class="on"':''}></i>`).join('');
@@ -1889,7 +1894,7 @@ async function tourStep(n){
   place(true);setTimeout(()=>{if(step===n&&!touring)place()},350);ani($('ring'),[{opacity:0},{opacity:1}],{duration:260});ani($('tip'),[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:240});
   if(q.at&&q.at()===$('tomill'))spin($('tomill'));$('tip').focus({preventScroll:true});
 }
-function tourEnd(){step=-1;$('tip').style.visibility='';if(view==='brew')location.hash='kavy';if(!db.tour)db.ver=VER;db.tour=true;save();const t=$('tour'),a=ani(t,[{opacity:1},{opacity:0}],{duration:180,fill:'both'}),end=()=>{t.hidden=true;a&&a.cancel();setTimeout(askLvl,calm()?0:350)};a?a.finished.then(end,end):end()}
+function tourEnd(){step=-1;tourLock(false);$('tip').style.visibility='';if(view==='brew')location.hash='kavy';if(!db.tour)db.ver=VER;db.tour=true;save();const t=$('tour'),a=ani(t,[{opacity:1},{opacity:0}],{duration:180,fill:'both'}),end=()=>{t.hidden=true;a&&a.cancel();setTimeout(askLvl,calm()?0:350)};a?a.finished.then(end,end):end()}
 
 // Kartotéka: klepnutá karta se vytáhne zpoza karet před ní a otevře se přes celou obrazovku
 let pull=null,listY=0;
@@ -2647,7 +2652,7 @@ function merge(){
   if(!out.main)out.main=loc.main;
   if(canon(out)!==canon(loc)){
     const lang=db.lang,seenTour=db.tour;db=unpack(out);save();theme();if(db.lang!==lang)language();refresh();
-    if(db.tour&&!seenTour&&step>=0){step=-1;$('tip').style.visibility='';$('tour').hidden=true}
+    if(db.tour&&!seenTour&&step>=0){step=-1;tourLock(false);$('tip').style.visibility='';$('tour').hidden=true}
     const h=location.hash.slice(1);if(h&&!open&&byId(h))route();else if(view==='sett'||view==='bak'||view==='mills'){msett();show()}else show();
   }
   CL.live=true;state('cloud');queue(50);
