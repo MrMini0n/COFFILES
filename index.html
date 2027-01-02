@@ -312,7 +312,7 @@ a{color:inherit}
 <path d="M35 72h50l9 44a8 8 0 01-8 10H34a8 8 0 01-8-10z" fill="none"/><path d="M80.500 90h4M82.500 100h4M84.500 110h4" stroke-width="2" opacity=".55"/>
 <path d="M88 22h9a11 11 0 010 22H82" fill="none"/><path d="M22 12h76L72 60H48z" fill="var(--paper)"/><path d="M31.500 28h57L72 60H48z" fill="var(--c)"/><path d="M22 12h76L72 60H48z" fill="none"/><path d="M45 20l9 32M60 20v32M75 20l-9 32" fill="none" stroke-width="2" opacity=".45"/><path d="M32 66h56" stroke-width="7"/><path d="M50 2c-2.500 2 2.500 4 0 7M64 2c-2.500 2 2.500 4 0 7" transform="translate(3 -1)" fill="none" stroke-width="2.200"/></g>
 <g transform="translate(96 79.800) scale(2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(24 79.800) scale(-2.1 2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(140 79.800) scale(2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g><g transform="translate(-20 79.800) scale(-2.1 2.1)"><g class="cp"><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5z" fill="var(--paper)"/><g clip-path="url(#ccup)"><path class="cl" d="M0 0q2.500-1 5 0t5 0 5 0 5 0V24H0z" fill="var(--c)"/></g><path d="M3.500 9h13v5.500a5 5 0 01-5 5h-3a5 5 0 01-5-5zM16.500 10.500h1.800a2.700 2.700 0 010 5.400h-2M2.500 22h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></svg>
-        <div class="sheet">
+        <div class="reclist">
         <div id="cups"><span id="cupl">Počet šálků</span><div role="group" aria-labelledby="cupl"><button data-m="1">1</button><button data-m="2">2</button><button data-m="3">3</button><button data-m="4">4</button></div></div>
         <button id="link"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 7H7a5 5 0 000 10h2.500M14.500 7H17a5 5 0 010 10h-2.500"/><path class="on" d="M8 12h8"/><path class="off" d="M9.500 19.500l5-15"/></svg><span id="linkt" role="status"></span><i></i></button>
         <div class="set">
@@ -753,13 +753,13 @@ label>.tm{justify-self:start}
 #link .off{display:none}#link[data-l=none] .off{display:inline}#link[data-l=none] .on{display:none}#link[data-l=none] i{opacity:.4;border-style:dashed}
 @media(max-width:350px){#cups button,#cups>div{flex-shrink:0}#link span,#link[data-l=both] span{font-size:13px;margin:0 6px 0 4px}#link{padding:0 9%}}
 /* Recept je jeden list s řádky, hlavní jsou čísla, tlačítka ustupují */
-.sheet{background:var(--paper);border-radius:var(--r);--ln:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
-.sheet #cups{background:none;border-radius:0;border-bottom:1px solid var(--ln);padding:12px 14px}
-.sheet #link{margin:12px 0 0;padding:0 15%}
-.sheet .set{gap:0}.sheet .set>div{background:none;border-radius:0;padding:10px 10px 14px}
-.sheet .set>div:nth-child(even){border-left:1px solid var(--ln)}.sheet .set>div:nth-child(n+3){border-top:1px solid var(--ln)}
-.sheet .set b{font-size:30px}.sheet .step button{background:color-mix(in srgb,var(--c) 30%,var(--paper));color:var(--ink);font-weight:600}.sheet .step button:focus-visible{outline-color:var(--ink)}
-.sheet #pomer{border-top:1px solid var(--ln);padding:12px}.sheet #pomer:empty{display:none}
+.reclist{background:var(--paper);border-radius:var(--r);--ln:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
+.reclist #cups{background:none;border-radius:0;border-bottom:1px solid var(--ln);padding:12px 14px}
+.reclist #link{margin:12px 0 0;padding:0 15%}
+.reclist .set{gap:0}.reclist .set>div{background:none;border-radius:0;padding:10px 10px 14px}
+.reclist .set>div:nth-child(even){border-left:1px solid var(--ln)}.reclist .set>div:nth-child(n+3){border-top:1px solid var(--ln)}
+.reclist .set b{font-size:30px}.reclist .step button{background:color-mix(in srgb,var(--c) 30%,var(--paper));color:var(--ink);font-weight:600}.reclist .step button:focus-visible{outline-color:var(--ink)}
+.reclist #pomer{border-top:1px solid var(--ln);padding:12px}.reclist #pomer:empty{display:none}
 /* Křivka lití */
 .graph{position:relative;height:104px;margin:32px 0 28px}.graph[hidden]{display:none}#cur+.plan{margin-bottom:6px}
 .graph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -770,8 +770,8 @@ label>.tm{justify-self:start}
 :is(#cur,#s-cur) .end{right:0}:is(#cur,#s-cur) .end :is(b,span){left:auto;right:0}
 #s-cur{background:var(--page);padding:30px 3px 26px;margin:-6px -3px}#s-cur .graph{height:84px;margin:0}li #s-cur{background:none;padding:28px 0 24px;margin:0;position:static!important}
 @media(min-height:501px){#s-cur.on{position:sticky;top:0;z-index:3}}
-@media(max-height:500px) and (orientation:landscape){.sheet .set b{font-size:22px}}
-@media(max-width:350px){.sheet .set b{font-size:22px}:is(#cur,#s-cur) p b{font-size:20px}:is(#cur,#s-cur) p{font-size:14px}.sheet #cups{padding:10px 8px}}
+@media(max-height:500px) and (orientation:landscape){.reclist .set b{font-size:22px}}
+@media(max-width:350px){.reclist .set b{font-size:22px}:is(#cur,#s-cur) p b{font-size:20px}:is(#cur,#s-cur) p{font-size:14px}.reclist #cups{padding:10px 8px}}
 </style>
 <script>
 {
@@ -1945,6 +1945,8 @@ const calm=()=>quiet||matchMedia('(prefers-reduced-motion: reduce)').matches||!d
 function layer(cls,node,y){
   const d=document.createElement('div');d.className='layer '+cls;d.inert=true;d.setAttribute('aria-hidden','true');
   if(node){const n=node.cloneNode(true);n.hidden=false;n.querySelectorAll('style').forEach(e=>e.remove());d.append(n);
+    // ořezy obrázku mají v kopii vlastní jména, jinak by hledaly originál, který je zrovna skrytý
+    n.querySelectorAll('clipPath').forEach(c=>{const o=c.id;c.id=o+'-k';n.querySelectorAll(`[clip-path="url(#${o})"]`).forEach(e=>e.setAttribute('clip-path',`url(#${o}-k)`))});
     const a=node.querySelectorAll('select,input'),b=n.querySelectorAll('select,input');a.forEach((e,i)=>{if(e.type!=='file')b[i].value=e.value})}
   document.body.append(d);d.scrollTop=y;return d;
 }
